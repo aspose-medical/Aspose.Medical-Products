@@ -2,6 +2,7 @@
 title: DICOM konvertálása TIFF-be C# .NET-ben | Aspose.Medical
 weight: 12000
 description: DICOM képek renderelése pixeladatokká C# .NET-ben, és mentés TIFF-be többoldalas támogatással többkeretes DICOM fájlok esetén. Használja a teljes DICOM LUT csővezetéket az Aspose.Medical API-val, és mentse TIFF-be bármely .NET képkönyvtár segítségével.
+draft: true
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}

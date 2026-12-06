@@ -2,6 +2,7 @@
 title: Конвертировать DICOM в TIFF на C# .NET | Aspose.Medical
 weight: 12000
 description: Отобразить изображения DICOM в пиксельные данные в C# .NET и сохранить в TIFF с поддержкой многостраничных файлов для многокадровых DICOM‑файлов. Используйте полноценный конвейер DICOM LUT через API Aspose.Medical и сохраняйте в TIFF любой .NET библиотекой обработки изображений.
+draft: true
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}

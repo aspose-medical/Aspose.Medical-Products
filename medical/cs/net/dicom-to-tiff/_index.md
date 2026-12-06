@@ -2,6 +2,7 @@
 title: Převést DICOM na TIFF v C# .NET | Aspose.Medical
 weight: 12000
 description: Vykreslete DICOM obrázky do pixelových dat v C# .NET a uložte do TIFF s podporou více stránek pro soubory DICOM s více snímky. Použijte kompletní DICOM LUT pipeline s Aspose.Medical API a uložte do TIFF pomocí libovolné .NET knihovny pro práci s obrazem.
+draft: true
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}

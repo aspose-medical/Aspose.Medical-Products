@@ -24,7 +24,7 @@ description: Pure .NET library for DICOM medical imaging. Read, write, anonymize
     <li>Read and edit any data element, including sequences and private tags, with character set handling for non-ASCII text.</li>
     <li>Anonymize DICOM files with the confidentiality profiles of DICOM PS 3.15, with options for retaining UIDs, dates, device and institution identifiers and patient characteristics.</li>
     <li>Transcode between transfer syntaxes: JPEG, JPEG-LS, JPEG 2000, HTJ2K, JPEG XL and RLE, with every codec implemented in .NET.</li>
-    <li>Render frames to BGRA pixels with the modality LUT, the VOI LUT (window and level) and overlays applied by the renderer.</li>
+    <li>Render frames with the modality LUT, the VOI LUT (window and level) and overlays applied, and save them as JPEG, PNG, BMP or JPEG XL images in one call.</li>
     <li>Serialize datasets to the DICOM JSON Model (PS3.18) and to DICOM XML (PS3.19) and back, including asynchronous streaming and pluggable bulk data loading.</li>
     <li>Communicate over DIMSE with a client and a server: C-ECHO, C-STORE, C-FIND, C-MOVE, C-GET, the N-services, and TLS.</li>
     <li>Query the modality worklist, report MPPS and hand out work with UPS-RS workitems, as a client and as a server.</li>
@@ -95,7 +95,7 @@ description: Pure .NET library for DICOM medical imaging. Read, write, anonymize
    </header>
    <ul>
     <li>
-     Frame Rendering to BGRA Pixels
+     DICOM Frames to JPEG, PNG, BMP and JPEG XL Images
     </li>
     <li>
      Modality LUT &amp; VOI LUT Applied
@@ -277,15 +277,15 @@ description: Pure .NET library for DICOM medical imaging. Read, write, anonymize
    <ul>
     <li>
      <b>
-      Pixels:
+      Image files:
      </b>
-     BGRA 32-bit buffers for any imaging library
+     JPEG, PNG, BMP, JPEG XL, PNM
     </li>
     <li>
      <b>
-      Built-in image file:
+      Pixels:
      </b>
-     PNM
+     BGRA 32-bit buffers for your own processing
     </li>
    </ul>
    <header>
@@ -367,7 +367,7 @@ description: Pure .NET library for DICOM medical imaging. Read, write, anonymize
     <em class="fa fa-picture-o ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Render frames to pixels for viewers, thumbnails and image export
+     Save frames as JPEG or PNG images for viewers, thumbnails and reports
     </p>
    </div>
    <div class="col-lg-4">
@@ -431,24 +431,24 @@ anonymized.Save("anonymized_scan.dcm");</code></pre>
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     Render DICOM Frames in .NET C#
+     Convert DICOM Frames to JPEG and PNG in .NET C#
     </h2>
     <p>
-     Aspose.Medical for .NET renders a DICOM frame into a 32-bit BGRA pixel image. The renderer applies the photometric interpretation, the modality LUT and the VOI LUT (window and level) from the dataset and draws the overlays, so the result matches what a viewer shows. The pixels are then yours: copy them into a buffer and pass them to any imaging library to save PNG, JPEG or TIFF. The only image encoder built into the library is PNM. The conversion pages show the full path for <a href="/medical/net/dicom-to-png/">PNG</a>, <a href="/medical/net/dicom-to-jpg/">JPEG</a> and <a href="/medical/net/dicom-to-tiff/">TIFF</a>.
+     Aspose.Medical for .NET renders a DICOM frame the way a viewer shows it. The renderer applies the photometric interpretation, the modality LUT and the VOI LUT (window and level) from the dataset and draws the overlays. One call then saves the frame as a JPEG, PNG, BMP or JPEG XL image, in a file or in a stream, and no other imaging library is needed. You can set your own window, scale the frame for a thumbnail and save every frame of a multi-frame file. The rendered frame is also available as a 32-bit BGRA pixel image for your own processing. The conversion pages show the options for <a href="/medical/net/dicom-to-jpg/">JPEG</a> and <a href="/medical/net/dicom-to-png/">PNG</a>.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      Render a DICOM frame - C#
+      Save a DICOM frame as PNG and JPEG - C#
      </h3>
      <pre><code class="cs">// Load the DICOM file
 DicomFile dicomFile = DicomFile.Open("chest_xray.dcm");
 
-// Render the first frame; LUTs and overlays are applied by the renderer
-using PixelImage&lt;Bgra32&gt; image = dicomFile.RenderImage(0);
+// Render the first frame and save it; the extension selects the format
+dicomFile.SaveImage("chest_xray.png");
 
-// Copy the pixels out and hand them to an imaging library
-Bgra32[] pixels = new Bgra32[image.Width * image.Height];
-image.CopyPixelsTo(pixels);</code></pre>
+// A JPEG thumbnail that fits inside 256 x 256 pixels
+RenderOptions options = new() { Viewport = new Size(256, 256) };
+dicomFile.SaveImage("chest_xray_thumbnail.jpg", options: options);</code></pre>
     </div>
    </div>
    <div class="col-lg-12">

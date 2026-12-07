@@ -1,312 +1,230 @@
 ---
-title: Chuyển DICOM sang JPG trong C# .NET | Aspose.Medical
+title: Chuyển đổi DICOM sang JPG trong C# .NET | Aspose.Medical
 weight: 7000
-description: Kết xuất hình ảnh DICOM thành dữ liệu pixel trong C# .NET với điều khiển window/level, render overlay và hỗ trợ đa khung. Sử dụng toàn bộ pipeline LUT DICOM với Aspose.Medical API và lưu thành JPG.
+description: Chuyển đổi DICOM sang JPG trong C# chỉ với một lệnh gọi. Thiết lập chất lượng JPEG, cửa sổ hiển thị và kích thước ảnh, chuyển đổi mọi khung hình của tệp đa khung hình và ghi ra tệp hoặc luồng dữ liệu mà không cần bất kỳ thư viện xử lý ảnh nào khác.
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}
 
-{{< blocks/products/pf/upper-banner h1="Chuyển DICOM sang JPG trong .NET C#" h2="Kết xuất hình ảnh DICOM thành dữ liệu pixel thô với hỗ trợ đầy đủ pipeline thang xám bao gồm window/level, Modality LUT, VOI LUT và render overlay. Lưu thành JPG bằng bất kỳ thư viện xử lý ảnh .NET nào." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
+{{< blocks/products/pf/upper-banner h1="Chuyển đổi DICOM sang JPG trong .NET C#" h2="Lưu khung hình DICOM dưới dạng tệp JPEG chỉ với một lệnh gọi. Thư viện tự kết xuất khung hình và mã hóa JPEG, vì vậy dự án không cần thêm thư viện xử lý ảnh nào khác." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
 
 {{< blocks/products/pf/main-container pfName="Aspose.Medical" subTitlepfName="for .NET" >}}
 
-{{< blocks/products/pf/feature-page-section h2="Pipeline Kết xuất Hình ảnh DICOM">}}
+{{< blocks/products/pf/feature-page-section h2="Chuyển đổi DICOM sang JPG trong một lệnh gọi">}}
 
-<p><strong>Aspose.Medical for .NET</strong> kết xuất hình ảnh DICOM qua pipeline thang xám tiêu chuẩn DICOM được định nghĩa trong đặc tả DICOM. Quá trình kết xuất áp dụng một chuỗi các Bảng Tra cứu (LUT) để biến đổi các giá trị pixel lưu trữ thô thành hình ảnh có thể hiển thị:</p>
-
-<ol>
-<li><strong>Modality LUT</strong> &mdash; chuyển đổi các giá trị pixel lưu trữ thành giá trị độc lập với nhà sản xuất bằng cách sử dụng Rescale Slope/Intercept hoặc một LUT Sequence.</li>
-<li><strong>VOI LUT (Value of Interest)</strong> &mdash; áp dụng window/level (Window Center và Window Width) để chọn phạm vi giá trị hiển thị, hỗ trợ các biến đổi Linear, Linear Exact và Sigmoid.</li>
-<li><strong>Presentation LUT</strong> &mdash; ánh xạ các giá trị cuối cùng thành P-Values có thể hiển thị, bao gồm hỗ trợ INVERSE (đảo ngược hình ảnh).</li>
-<li><strong>Output LUT</strong> &mdash; chuyển đổi các giá trị thang xám sang RGB để hiển thị, có thể tùy chọn màu hóa bằng các bản đồ màu tùy chỉnh hoặc bảng Palette Color.</li>
-</ol>
-
-<p>Kết quả kết xuất là một <code>IRawImage</code> &mdash; bộ đệm pixel BGRA32 (8-bit mỗi kênh) với <code>Width</code>, <code>Height</code>, và một mảng <code>Pixels</code>. Bạn có thể lưu dữ liệu pixel này thành JPG bằng bất kỳ thư viện xử lý ảnh .NET nào như <code>System.Drawing</code>, <code>SkiaSharp</code>, hoặc <code>ImageSharp</code>.</p>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Kết xuất DICOM thành Dữ liệu Pixel trong C#">}}
-
-<p>Tải một tệp DICOM và kết xuất một khung thành <code>IRawImage</code> chứa dữ liệu pixel BGRA32:</p>
+<p><strong>Aspose.Medical for .NET</strong> chuyển đổi ảnh DICOM sang tệp JPG chỉ với một phương thức. <code>DicomFile.SaveImage</code> kết xuất khung hình theo cách trình xem hiển thị và tự ghi tệp JPEG. Phương thức này có sẵn từ phiên bản 26.11, giúp loại bỏ <code>System.Drawing</code>, SkiaSharp, ImageSharp và mọi thư viện xử lý ảnh khác khỏi quá trình chuyển đổi.</p>
 
 <div class="codeblock" id="code">
- <h3>Kết xuất hình ảnh DICOM - C#</h3>
+ <h3>Chuyển đổi tệp DICOM sang JPG - C#</h3>
  <pre><code class="cs">using Aspose.Medical.Dicom;
-using Aspose.Medical.Imaging;
 
-// Load a DICOM file
-DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
+DicomFile dicomFile = DicomFile.Open("chest_xray.dcm");
 
-// Render the first frame (index 0) through the full LUT pipeline
-IRawImage image = dicomFile.RenderImage(0);
-
-// Access the rendered pixel data
-int width = image.Width;
-int height = image.Height;
-Bgra32[] pixels = image.Pixels; // BGRA32 pixel buffer</code></pre>
+// Render the first frame and save it as a JPEG file
+dicomFile.SaveImage("chest_xray.jpg");</code></pre>
 </div>
 
-<p>Phương thức <code>RenderImage</code> tự động áp dụng toàn bộ pipeline thang xám sử dụng các giá trị window/level và các tham số LUT được lưu trong tệp DICOM.</p>
+<p>Phần mở rộng của đường dẫn sẽ chọn định dạng. <code>.jpg</code> và <code>.jpeg</code> tạo ra JPEG cơ bản với phần đầu JFIF ở chất lượng 90, tương thích với mọi trình duyệt và trình xem ảnh. Tệp hiện có tại đường dẫn sẽ bị ghi đè.</p>
 
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Lưu hình ảnh đã kết xuất dưới dạng JPG">}}
-
-<p><code>IRawImage</code> cung cấp dữ liệu pixel BGRA32 thô có thể lưu thành JPG bằng bất kỳ thư viện xử lý ảnh .NET nào. Dưới đây là một ví dụ sử dụng <code>System.Drawing</code>:</p>
-
-<div class="codeblock" id="code">
- <h3>Lưu khung DICOM đã kết xuất thành JPG - C#</h3>
- <pre><code class="cs">using System.Drawing;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-using Aspose.Medical.Dicom;
-using Aspose.Medical.Imaging;
-using Aspose.Medical.Imaging.PixelFormats;
-
-DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
-IRawImage image = dicomFile.RenderImage(0);
-
-// Create a Bitmap from the BGRA32 pixel data
-using var bitmap = new Bitmap(image.Width, image.Height, PixelFormat.Format32bppArgb);
-var bitmapData = bitmap.LockBits(
-    new Rectangle(0, 0, image.Width, image.Height),
-    ImageLockMode.WriteOnly,
-    PixelFormat.Format32bppArgb);
-
-// Copy BGRA32 pixels to the bitmap
-MemoryMarshal.AsBytes(image.Pixels.AsSpan())
-    .CopyTo(new Span&lt;byte&gt;(
-        (void*)bitmapData.Scan0,
-        bitmapData.Stride * bitmapData.Height));
-
-bitmap.UnlockBits(bitmapData);
-
-// Save as JPG
-bitmap.Save("ct_scan.jpg", ImageFormat.Jpeg);</code></pre>
-</div>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Window/Level Tùy chỉnh (Windowing)">}}
-
-<p>Window/level (còn gọi là windowing hoặc W/L) là tham số quan trọng nhất cho việc kết xuất hình ảnh DICOM. Nó điều khiển phạm vi giá trị pixel nào được ánh xạ vào dải thang xám có thể nhìn thấy. <strong>Window Center</strong> định nghĩa điểm giữa và <strong>Window Width</strong> định nghĩa dải giá trị hiển thị:</p>
+<p>Trước khi khung hình được mã hóa, trình kết xuất thực hiện các công việc như một trình xem DICOM:</p>
 
 <ul>
-<li><strong>Narrow window</strong> &mdash; độ tương phản cao, hiển thị ít mức xám hơn (hữu ích cho mô mềm).</li>
-<li><strong>Wide window</strong> &mdash; độ tương phản thấp hơn, hiển thị nhiều mức xám hơn (hữu ích cho xương hoặc phổi).</li>
+<li>Giải mã dữ liệu pixel của tệp: không nén, JPEG, JPEG-LS, JPEG 2000, HTJ2K, JPEG XL hoặc RLE.</li>
+<li>Áp dụng Modality LUT hoặc hệ số dốc và hệ số chặn tái tỷ lệ (rescale slope and intercept), sau đó áp dụng cửa sổ được lưu trong tệp.</li>
+<li>Xử lý diễn giải trắc quang: MONOCHROME1 và MONOCHROME2, RGB, YBR và PALETTE COLOR.</li>
+<li>Vẽ các lớp phủ (overlay planes) của tệp.</li>
 </ul>
 
-<div class="codeblock" id="code">
- <h3>Kết xuất với window/level tùy chỉnh - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
-
-// Soft tissue window: center=40, width=400
-var softTissue = new GrayscaleRenderOptions
-{
-    WindowCenter = 40,
-    WindowWidth = 400
-};
-IRawImage softTissueImage = dicomFile.RenderImage(softTissue, 0);
-
-// Bone window: center=400, width=1800
-var bone = new GrayscaleRenderOptions
-{
-    WindowCenter = 400,
-    WindowWidth = 1800
-};
-IRawImage boneImage = dicomFile.RenderImage(bone, 0);
-
-// Lung window: center=-600, width=1500
-var lung = new GrayscaleRenderOptions
-{
-    WindowCenter = -600,
-    WindowWidth = 1500
-};
-IRawImage lungImage = dicomFile.RenderImage(lung, 0);</code></pre>
-</div>
-
-<p>Các thiết lập trước window CT phổ biến:</p>
-
-<table class="table table-bordered">
-<thead>
-<tr>
-<th>Loại Mô</th>
-<th>Window Center</th>
-<th>Window Width</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>Mô mềm</td><td>40</td><td>400</td></tr>
-<tr><td>Phổi</td><td>&minus;600</td><td>1500</td></tr>
-<tr><td>Xương</td><td>400</td><td>1800</td></tr>
-<tr><td>Não</td><td>40</td><td>80</td></tr>
-<tr><td>Gan</td><td>60</td><td>150</td></tr>
-<tr><td>Mediastinum</td><td>50</td><td>350</td></tr>
-</tbody>
-</table>
+<p>Tất cả đều là mã C# được quản lý nằm trong một assembly duy nhất của gói, vì vậy cùng một lệnh gọi hoạt động trên Windows, Linux và trong container.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="Tùy chọn Kết xuất Thang xám">}}
+{{< blocks/products/pf/feature-page-section h2="Thiết lập chất lượng JPEG">}}
 
-<p>Lớp <code>GrayscaleRenderOptions</code> cung cấp khả năng kiểm soát đầy đủ pipeline kết xuất thang xám:</p>
+<p>Để chọn kích thước tệp, hãy truyền một <code>JpegImageEncoder</code> cùng các thiết lập của bạn. Khi bộ mã hóa được chỉ định, nó sẽ quyết định định dạng và phần mở rộng của đường dẫn có thể tùy ý.</p>
+
+<div class="codeblock" id="code">
+ <h3>Lưu khung hình DICOM dưới dạng JPG với chất lượng tùy chọn - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Imaging.Codecs;
+
+DicomFile dicomFile = DicomFile.Open("ultrasound.dcm");
+
+JpegImageEncoder encoder = new()
+{
+    Quality = 80,
+    ChromaSubsampling = JpegChromaSubsampling.Ratio420
+};
+
+dicomFile.SaveImage("ultrasound.jpg", encoder: encoder);</code></pre>
+</div>
 
 <table class="table table-bordered">
 <thead>
 <tr>
 <th>Thuộc tính</th>
-<th>Mô tả</th>
+<th>Giá trị</th>
+<th>Mặc định</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><code>WindowCenter</code></td><td>Trung tâm của phạm vi giá trị được hiển thị (điểm giữa ngang của VOI LUT)</td></tr>
-<tr><td><code>WindowWidth</code></td><td>Độ rộng của phạm vi giá trị được hiển thị (kiểm soát độ tương phản)</td></tr>
-<tr><td><code>RescaleSlope</code></td><td>Hệ số rescale của Modality LUT &mdash; nhân với các giá trị pixel lưu trữ</td></tr>
-<tr><td><code>RescaleIntercept</code></td><td>Hệ số intercept của Modality LUT &mdash; cộng sau khi nhân hệ số</td></tr>
-<tr><td><code>Invert</code></td><td>Đảo ngược hình ảnh thang xám (áp dụng dạng INVERSE của Presentation LUT)</td></tr>
-<tr><td><code>BitDepth</code></td><td>Thông tin độ sâu bit: BitsAllocated, BitsStored, HighBit, IsSigned</td></tr>
+<tr><td><code>Quality</code></td><td>Từ 1 (tệp nhỏ nhất) đến 100 (ảnh đẹp nhất)</td><td>90</td></tr>
+<tr><td><code>ChromaSubsampling</code></td><td><code>Ratio444</code>, <code>Ratio422</code> hoặc <code>Ratio420</code>; áp dụng cho ảnh màu</td><td><code>Ratio444</code></td></tr>
+<tr><td><code>DetectGrayscale</code></td><td>Khi là <code>true</code>, ảnh không có màu sẽ được ghi với một thành phần thay vì ba</td><td><code>true</code></td></tr>
 </tbody>
 </table>
 
-<div class="codeblock" id="code">
- <h3>Kết xuất thang xám đảo ngược - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("xray.dcm");
-
-// Render with inverted grayscale (white-on-black becomes black-on-white)
-var options = new GrayscaleRenderOptions
-{
-    WindowCenter = 2048,
-    WindowWidth = 4096,
-    Invert = true
-};
-
-IRawImage image = dicomFile.RenderImage(options, 0);</code></pre>
-</div>
-
-<p>Sử dụng <code>RenderOptionsFactory.Create(pixelData)</code> để tự động điền các tùy chọn kết xuất từ các thuộc tính dữ liệu pixel của bộ dữ liệu DICOM, bao gồm độ sâu bit, tham số rescale, window/level và cài đặt đảo ngược.</p>
+<p>Hầu hết ảnh DICOM là ảnh thang độ xám. Với <code>DetectGrayscale</code>, bộ mã hóa ghi chúng thành tệp JPEG một thành phần, nhỏ hơn so với cùng bức ảnh được lưu dưới dạng ảnh màu.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="Render Overlay">}}
+{{< blocks/products/pf/feature-page-section h2="Tạo ảnh thu nhỏ và bản xem trước">}}
 
-<p>Các hình ảnh DICOM có thể chứa các mặt overlay &mdash; đồ họa hoặc chú thích văn bản được ghi trực tiếp lên hình ảnh. Lớp <code>RenderOptions</code> điều khiển việc có render overlay hay không và màu sắc chúng hiển thị như thế nào:</p>
+<p>JPG là định dạng phổ biến cho danh sách ca chụp, báo cáo hoặc trang web, và những nơi này hiếm khi cần độ phân giải đầy đủ. <code>RenderOptions.Viewport</code> thu phóng khung hình vừa với kích thước bạn cung cấp và giữ nguyên tỷ lệ khung hình.</p>
 
 <div class="codeblock" id="code">
- <h3>Kết xuất với điều khiển overlay - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("xray_with_overlays.dcm");
+ <h3>Tạo ảnh thu nhỏ JPG của ảnh DICOM - C#</h3>
+ <pre><code class="cs">using System.Drawing;
+using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
+using Aspose.Medical.Imaging.Codecs;
 
-// Render with overlays visible in white (default behavior)
-var withOverlays = new RenderOptions
-{
-    ShowOverlays = true,
-    OverlayColor = Bgra32.White
-};
-IRawImage imageWithOverlays = dicomFile.RenderImage(withOverlays, 0);
+DicomFile dicomFile = DicomFile.Open("mr_knee.dcm");
 
-// Render without overlays for a clean image
-var noOverlays = new RenderOptions
-{
-    ShowOverlays = false
-};
-IRawImage cleanImage = dicomFile.RenderImage(noOverlays, 0);</code></pre>
+// The frame is scaled to fit inside 256 x 256 pixels
+RenderOptions options = new() { Viewport = new Size(256, 256) };
+
+dicomFile.SaveImage("mr_knee_thumbnail.jpg", options: options, encoder: new JpegImageEncoder { Quality = 75 });</code></pre>
 </div>
 
-<p>DICOM hỗ trợ hai loại overlay: overlay <strong>Graphics</strong> (chú thích, đo lường) và overlay <strong>Region of Interest</strong> (ROI). Cả hai loại đều được điều khiển bằng cài đặt <code>ShowOverlays</code>.</p>
+<p>Khung hình 512 x 400 sẽ trở thành ảnh thu nhỏ 256 x 200. Các lớp phủ được thu phóng cùng với ảnh.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="Kết xuất DICOM Đa khung">}}
+{{< blocks/products/pf/feature-page-section h2="Chọn cửa sổ cho ảnh CT và MR">}}
 
-<p>Nhiều tệp DICOM từ CT, MRI và siêu âm chứa nhiều khung (slice). Bạn có thể kiểm tra số lượng khung và kết xuất mỗi khung riêng lẻ:</p>
+<p>Ảnh CT hoặc MR lưu trữ nhiều mức xám hơn mức mà màn hình hoặc tệp JPG có thể hiển thị, vì vậy cửa sổ sẽ quyết định phần nào của dải giá trị được hiển thị. Theo mặc định, trình kết xuất sử dụng cửa sổ được lưu trong tệp. Thiết lập <code>RenderOptions.Window</code> để sử dụng tâm cửa sổ (window center) và độ rộng cửa sổ (window width) của riêng bạn:</p>
 
 <div class="codeblock" id="code">
- <h3>Kết xuất tất cả các khung từ DICOM đa khung - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("ct_series.dcm");
+ <h3>Chuyển đổi lát cắt CT sang JPG với cửa sổ phổi - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
 
-int totalFrames = dicomFile.NumberOfFrames;
-Console.WriteLine($"Total frames: {totalFrames}");
+DicomFile dicomFile = DicomFile.Open("ct_chest.dcm");
 
-// Render all frames to pixel data
-for (int i = 0; i < totalFrames; i++)
+// Lung window: center -600, width 1500, in Hounsfield units
+RenderOptions lung = new() { Window = new VoiWindow(-600, 1500) };
+
+dicomFile.SaveImage("ct_chest_lung.jpg", options: lung);</code></pre>
+</div>
+
+<p>Trang <a href="/medical/net/dicom-to-png/">DICOM sang PNG</a> trình bày các cửa sổ CT phổ biến, cửa sổ được lưu trong tệp và các tùy chọn lớp phủ. Các tùy chọn tương tự cũng hoạt động cho JPG.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="Chuyển đổi mọi khung hình của tệp DICOM đa khung hình">}}
+
+<p>Chuỗi ảnh siêu âm, loạt ảnh chụp mạch và các đối tượng CT, MR nâng cao chứa nhiều khung hình trong một tệp. <code>SaveImages</code> ghi một tệp JPG cho mỗi khung hình và trả về đường dẫn của các tệp:</p>
+
+<div class="codeblock" id="code">
+ <h3>Chuyển đổi tệp DICOM đa khung hình sang các tệp JPG - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+
+DicomFile dicomFile = DicomFile.Open("ultrasound_loop.dcm");
+
+Directory.CreateDirectory("frames");
+
+// 96 frames give frames/loop-01.jpg to frames/loop-96.jpg
+IReadOnlyList&lt;string&gt; files = dicomFile.SaveImages("frames/loop.jpg");
+
+Console.WriteLine($"{files.Count} of {dicomFile.NumberOfFrames} frames saved");</code></pre>
+</div>
+
+<p>Số thứ tự khung hình trong tên tệp bắt đầu từ 1 và được đệm thêm số 0 để các tệp sắp xếp theo đúng thứ tự khung hình. Để chuyển đổi một khung hình đơn lẻ, hãy truyền chỉ số bắt đầu từ 0 của nó: <code>dicomFile.SaveImage("frame_10.jpg", frameIndex: 9)</code>.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="Ghi JPG ra luồng dữ liệu">}}
+
+<p>Một ứng dụng web không cần tệp trên ổ đĩa. <code>SaveImage</code> và <code>SaveImageAsync</code> cũng ghi ra bất kỳ luồng dữ liệu (stream) nào, ví dụ như phần thân của phản hồi HTTP hoặc một blob trên lưu trữ đám mây. Luồng dữ liệu vẫn mở sau lệnh gọi.</p>
+
+<div class="codeblock" id="code">
+ <h3>Ghi bản xem trước JPG của tệp DICOM ra luồng dữ liệu - C#</h3>
+ <pre><code class="cs">using System.Drawing;
+using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
+using Aspose.Medical.Imaging.Codecs;
+
+static async Task WritePreviewAsync(string dicomPath, Stream output, CancellationToken cancellationToken)
 {
-    IRawImage image = dicomFile.RenderImage(i);
-    Console.WriteLine($"Frame {i}: {image.Width}x{image.Height}");
+    DicomFile dicomFile = await DicomFile.OpenAsync(dicomPath, cancellationToken: cancellationToken);
 
-    // Save each frame as JPG using your preferred imaging library
+    RenderOptions options = new() { Viewport = new Size(512, 512) };
+
+    await dicomFile.SaveImageAsync(output, new JpegImageEncoder(), options: options, cancellationToken: cancellationToken);
 }</code></pre>
 </div>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="Các Kiểu Biến đổi VOI LUT">}}
+{{< blocks/products/pf/feature-page-section h2="Nội dung bên trong tệp JPG">}}
 
-<p>Tiêu chuẩn DICOM định nghĩa một số hàm biến đổi VOI LUT để kiểm soát cách áp dụng ánh xạ window/level. Aspose.Medical for .NET hỗ trợ tất cả các kiểu chuẩn.</p>
+<p>JPG là hình ảnh của khung hình để người dùng xem. Nó không phải là bản sao của dữ liệu pixel DICOM:</p>
 
-<table class="table table-bordered">
-<thead>
-<tr>
-<th>Kiểu</th>
-<th>Mô tả</th>
-<th>Trường hợp sử dụng</th>
-</tr>
-</thead>
-<tbody>
-<tr><td><strong>Linear</strong></td><td>Ánh xạ tuyến tính chuẩn với độ dịch lệch từ trung tâm</td><td>Thông dụng nhất, dùng cho hình ảnh CT/MR chung</td></tr>
-<tr><td><strong>Linear Exact</strong></td><td>Ánh xạ tuyến tính không có độ dịch lệch từ trung tâm</td><td>Khi cần ánh xạ giá trị pixel chính xác</td></tr>
-<tr><td><strong>Sigmoid</strong></td><td>Biến đổi dạng đường cong S cho chuyển đổi độ tương phản mượt hơn</td><td>Hiển thị mô mềm, mammography</td></tr>
-<tr><td><strong>VOI LUT Sequence</strong></td><td>LUT tùy chỉnh được định nghĩa dưới dạng bảng tra cứu trong bộ dữ liệu DICOM</td><td>Đường cong hiển thị riêng của nhà cung cấp hoặc riêng cho từng modality</td></tr>
-</tbody>
-</table>
+<ul>
+<li>Ảnh có 8 bit mỗi mẫu. 12 hoặc 16 bit mà ảnh CT, MR hoặc X-quang lưu trữ được rút gọn xuống còn 256 mức của cửa sổ đã chọn.</li>
+<li>Nén JPEG là nén mất dữ liệu ở mọi mức chất lượng.</li>
+<li>Các thuộc tính bệnh nhân và ca chụp của tệp DICOM không được ghi vào tệp JPG.</li>
+<li>Bộ mã hóa JPEG chấp nhận tối đa 65500 pixel mỗi cạnh, vì vậy khung hình lớn hơn cần sử dụng viewport hoặc một định dạng khác.</li>
+</ul>
 
-<p>Engine kết xuất tự động chọn kiểu biến đổi VOI LUT phù hợp dựa trên các thuộc tính của bộ dữ liệu DICOM. Khi sử dụng <code>GrayscaleRenderOptions</code> tùy chỉnh, biến đổi Linear được áp dụng mặc định.</p>
+<p>Sử dụng JPG cho bản xem trước, báo cáo, tài liệu giảng dạy và trang web. Khi mọi pixel của khung hình kết xuất phải giữ nguyên vẹn, hãy lưu dưới dạng <a href="/medical/net/dicom-to-png/">PNG</a>. Khi bản thân các giá trị được lưu trữ là quan trọng, hãy giữ dữ liệu ở định dạng DICOM.</p>
+
+<p>Khi không có giấy phép, thư viện hoạt động ở chế độ đánh giá và vẽ hình mờ lên mọi ảnh. Một <a href="https://purchase.aspose.com/temporary-license">giấy phép tạm thời</a> sẽ gỡ bỏ hình mờ này để dùng thử.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="Các Modality được hỗ trợ">}}
+{{< blocks/products/pf/feature-page-section h2="Tệp JPG hay JPEG bên trong DICOM">}}
 
-<p>Aspose.Medical for .NET hỗ trợ kết xuất hình ảnh DICOM từ mọi modality chẩn đoán y tế phổ biến:</p>
+<p>"DICOM sang JPG" có hai ý nghĩa và chúng cần các lệnh gọi khác nhau:</p>
 
 <table class="table table-bordered">
 <thead>
 <tr>
-<th>Modality</th>
-<th>Mô tả</th>
-<th>Định dạng Điển hình</th>
+<th>Bạn cần</th>
+<th>Kết quả</th>
+<th>Lệnh gọi</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><strong>CT</strong></td><td>Chụp cắt lớp vi tính</td><td>Thang xám, đa khung, 12&ndash;16 bit</td></tr>
-<tr><td><strong>MR</strong></td><td>Cộng hưởng từ</td><td>Thang xám, đa khung, 12&ndash;16 bit</td></tr>
-<tr><td><strong>CR / DX</strong></td><td>Computed / Digital Radiography</td><td>Thang xám, một khung, 10&ndash;16 bit</td></tr>
-<tr><td><strong>US</strong></td><td>Siêu âm</td><td>Thang xám hoặc RGB, đa khung</td></tr>
-<tr><td><strong>MG</strong></td><td>Mammography</td><td>Thang xám, độ phân giải cao, 12&ndash;16 bit</td></tr>
-<tr><td><strong>XA</strong></td><td>X-Ray Angiography</td><td>Thang xám, đa khung</td></tr>
-<tr><td><strong>NM</strong></td><td>Nuclear Medicine</td><td>Thang xám, đa khung</td></tr>
-<tr><td><strong>PT</strong></td><td>PET (Positron Emission Tomography)</td><td>Thang xám, đa khung</td></tr>
+<tr><td>Một bức ảnh cho trình duyệt, báo cáo hoặc email</td><td>Một tệp <code>.jpg</code> không có thuộc tính DICOM</td><td><code>SaveImage</code>, trang này</td></tr>
+<tr><td>Một tệp DICOM nhỏ hơn mà hệ thống PACS vẫn chấp nhận</td><td>Một tệp <code>.dcm</code> với dữ liệu pixel nén JPEG và đầy đủ thuộc tính</td><td><code>Transcode</code>, xem <a href="/medical/net/dicom-transfer-syntax-conversion/">chuyển đổi cú pháp truyền tải</a></td></tr>
 </tbody>
 </table>
 
-<p>Cả các cách diễn giải photometric thang xám (MONOCHROME1/MONOCHROME2) và màu (RGB, YBR_FULL, PALETTE COLOR) đều được hỗ trợ. Engine kết xuất tự động xử lý chuyển đổi không gian màu phù hợp.</p>
+<p><code>SaveImage</code> ghi các định dạng ảnh khác theo cách tương tự: <code>.png</code>, <code>.bmp</code> và <code>.jxl</code> (JPEG XL) được chọn thông qua phần mở rộng của đường dẫn, giống như <code>.jpg</code>.</p>
+
+<p>Đối với chiều ngược lại, ảnh chụp hoặc bản quét JPG được lưu vào tệp DICOM, hãy xem <a href="/medical/net/jpg-to-dicom/">JPG sang DICOM</a>.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
 {{< /blocks/products/pf/main-container >}}
 
 {{< blocks/products/pf/support-learning-resources >}}
-{{< blocks/products/pf/slr-tab tabTitle="Tài nguyên Học tập" tabId="resources" >}}
+{{< blocks/products/pf/slr-tab tabTitle="Tài nguyên học tập" tabId="resources" >}}
 {{< blocks/products/pf/slr-element name="Tài liệu" href="https://docs.aspose.com/medical/net/" >}}
-{{< blocks/products/pf/slr-element name="Mã nguồn" href="https://github.com/aspose-medical/Aspose.Medical-for-.NET" >}}
+{{< blocks/products/pf/slr-element name="Hướng dẫn nhà phát triển" href="https://docs.aspose.com/medical/net/developer-guide/converting-dicom-to-images/" >}}
 {{< blocks/products/pf/slr-element name="Tham chiếu API" href="https://reference.aspose.com/medical/net/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 
-{{< blocks/products/pf/slr-tab tabTitle="Hỗ trợ Sản phẩm" tabId="support" >}}
+{{< blocks/products/pf/slr-tab tabTitle="Hỗ trợ sản phẩm" tabId="support" >}}
 {{< blocks/products/pf/slr-element name="Hỗ trợ miễn phí" href="https://forum.aspose.com/c/medical" >}}
 {{< blocks/products/pf/slr-element name="Hỗ trợ trả phí" href="https://helpdesk.aspose.com/" >}}
 {{< blocks/products/pf/slr-element name="Blog" href="https://blog.aspose.com/category/medical/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 
-{{< blocks/products/pf/slr-tab tabTitle="Tại sao chọn Aspose.Medical cho .NET?" tabId="success-stories" >}}
-{{< blocks/products/pf/slr-element name="Danh sách Khách hàng" href="https://company.aspose.com/customers" >}}
+{{< blocks/products/pf/slr-tab tabTitle="Tại sao chọn Aspose.Medical for .NET?" tabId="success-stories" >}}
+{{< blocks/products/pf/slr-element name="Danh sách khách hàng" href="https://company.aspose.com/customers" >}}
 {{< blocks/products/pf/slr-element name="Câu chuyện thành công" href="https://company.aspose.com/customers/success-stories/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 

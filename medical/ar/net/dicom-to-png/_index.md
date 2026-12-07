@@ -1,182 +1,228 @@
 ---
 title: تحويل DICOM إلى PNG في C# .NET | Aspose.Medical
 weight: 11000
-description: عرض صور DICOM كبيانات بكسل في C# .NET بجودة غير مضغوطة، مع التحكم في نافذة/مستوى، ودعم متعدد الإطارات. استخدم خط أنابيب DICOM LUT الكامل عبر Aspose.Medical API واحفظ إلى PNG.
+description: تحويل DICOM إلى PNG في C#. ملفات PNG غير فاقدة للبيانات للإطار المُصيَّر، بتدرج الرمادي أو بالألوان، مع نافذة CT الخاصة بك، وتفعيل أو إيقاف التراكبات، وملف واحد لكل إطار في الصور متعددة الإطارات.
+aliases:
+  - /net/dicom-to-tiff/
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}
 
-{{< blocks/products/pf/upper-banner h1="تحويل DICOM إلى PNG في .NET C#" h2="عرض صور DICOM إلى بيانات بكسل خام مع دعم كامل لخط أنابيب التدرج الرمادي. الحفاظ على جودة الصورة مع التحكم في نافذة/مستوى، وعرض الطبقات الإضافية، ومعالجة متعددة الإطارات. احفظ إلى PNG غير مضغوط باستخدام أي مكتبة تصوير .NET." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
+{{< blocks/products/pf/upper-banner h1="تحويل DICOM إلى PNG في .NET C#" h2="احفظ إطارات DICOM كملفات PNG غير فاقدة للبيانات باستدعاء واحد. يتحول الإطار ذو التدرج الرمادي إلى ملف PNG بتدرج الرمادي، وتكتب المكتبة الملف دون الحاجة إلى أي مكتبة تصوير أخرى." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
 
 {{< blocks/products/pf/main-container pfName="Aspose.Medical" subTitlepfName="for .NET" >}}
 
-{{< blocks/products/pf/feature-page-section h2="تحويل DICOM إلى PNG">}}
+{{< blocks/products/pf/feature-page-section h2="تحويل DICOM إلى PNG باستدعاء واحد">}}
 
-<p><strong>Aspose.Medical for .NET</strong> يعرض صور DICOM عبر خط أنابيب التدرج الرمادي القياسي لـ DICOM (Modality LUT، VOI LUT، Presentation LUT، Output LUT) لإنتاج بيانات بكسل BGRA32 ذات نافذة صحيحة. PNG هو تنسيق غير مضغوط، مما يجعله الاختيار المفضل عندما يجب الحفاظ على جودة الصورة دون عيوب ضغط &mdash; وهو أمر أساسي للمراجعة التشخيصية، والأرشفة، وحالات البحث.</p>
-
-<p>المخرج المعروض هو <code>IRawImage</code> &mdash; مخزن بكسلات BGRA32 يحتوي على <code>Width</code>، <code>Height</code>، ومصفوفة <code>Pixels</code>. يمكنك حفظ بيانات البكسل هذه إلى PNG باستخدام أي مكتبة تصوير .NET مثل <code>System.Drawing</code> أو <code>SkiaSharp</code> أو <code>ImageSharp</code>.</p>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="عرض DICOM إلى بيانات البكسل في C#">}}
-
-<p>حمّل ملف DICOM، واعرض الإطار المطلوب، وابدأ بالوصول إلى بيانات البكسل:</p>
+<p>تقوم مكتبة <strong>Aspose.Medical for .NET</strong> بتصيير إطار DICOM وكتابته كملف PNG باستخدام أسلوب واحد، <code>DicomFile.SaveImage</code>. يُعد مُرمِّز PNG جزءًا من المكتبة منذ الإصدار 26.11، لذا لا يتطلب التحويل وجود <code>System.Drawing</code> أو SkiaSharp أو ImageSharp.</p>
 
 <div class="codeblock" id="code">
- <h3>عرض صورة DICOM - C#</h3>
+ <h3>تحويل ملف DICOM إلى PNG - C#</h3>
  <pre><code class="cs">using Aspose.Medical.Dicom;
-using Aspose.Medical.Imaging;
 
-// Load a DICOM file
-DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
+DicomFile dicomFile = DicomFile.Open("ct_slice.dcm");
 
-// Render the first frame (index 0) through the full LUT pipeline
-IRawImage image = dicomFile.RenderImage(0);
-
-// Access the rendered pixel data
-int width = image.Width;
-int height = image.Height;
-Bgra32[] pixels = image.Pixels; // BGRA32 pixel buffer</code></pre>
+// Render the first frame and save it as a PNG file
+dicomFile.SaveImage("ct_slice.png");</code></pre>
 </div>
 
-<p>طريقة <code>RenderImage</code> تطبق تلقائيًا قيم النافذة/المستوى ومعلمات LUT المخزنة في مجموعة بيانات DICOM.</p>
+<p>صيغة PNG غير فاقدة للبيانات، لذا يحتفظ الملف بالضبط بوحدات البكسل التي أنتجها المُصيِّر: دون تشوهات الكتل حول البنى الدقيقة، ومع نص تراكب حاد وحواف نظيفة لتحليل الصور. يُكتب الإطار الخالي من الألوان كملف PNG بتدرج الرمادي بعمق 8 بت، بينما يُكتب الإطار الملون، مثل التصوير بالموجات فوق الصوتية دوبلر الملون أو الصورة الفوتوغرافية، كملف PNG بصيغة RGB بعمق 8 بت.</p>
+
+<p>يفك المُصيِّر ترميز بيانات البكسل لأي صيغة نقل (transfer syntax) تدعمها المكتبة، ويطبق Modality LUT والنافذة، ويعالج التفسير الفوتومتري ويرسم التراكبات. توضح الأقسام أدناه كيفية التحكم في كل خطوة من هذه الخطوات.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="حفظ الصورة المعروضة كـ PNG">}}
+{{< blocks/products/pf/feature-page-section h2="تصيير نوافذ CT إلى PNG">}}
 
-<p>توفر <code>IRawImage</code> بيانات بكسل BGRA32 خام يمكن حفظها كـ PNG غير مضغوط باستخدام أي مكتبة تصوير .NET. إليك مثالًا باستخدام <code>System.Drawing</code>:</p>
+<p>تحدد النافذة نطاق القيم التي تصبح مرئية. تعطي شريحة CT واحدة صورًا مختلفة تمامًا باستخدام نافذة الأنسجة الرخوة، ونافذة الرئة، ونافذة العظام، ويقوم <code>RenderOptions.Window</code> بتعيين النافذة لكل ملف تحفظه:</p>
 
 <div class="codeblock" id="code">
- <h3>حفظ إطار DICOM المعروض كـ PNG - C#</h3>
- <pre><code class="cs">using System.Drawing;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-using Aspose.Medical.Dicom;
-using Aspose.Medical.Imaging;
-using Aspose.Medical.Imaging.PixelFormats;
+ <h3>حفظ شريحة CT واحدة بصيغة PNG بثلاث نوافذ - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
 
-DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
-IRawImage image = dicomFile.RenderImage(0);
+DicomFile dicomFile = DicomFile.Open("ct_slice.dcm");
 
-// Create a Bitmap from the BGRA32 pixel data
-using var bitmap = new Bitmap(image.Width, image.Height, PixelFormat.Format32bppArgb);
-var bitmapData = bitmap.LockBits(
-    new Rectangle(0, 0, image.Width, image.Height),
-    ImageLockMode.WriteOnly,
-    PixelFormat.Format32bppArgb);
-
-// Copy BGRA32 pixels to the bitmap
-MemoryMarshal.AsBytes(image.Pixels.AsSpan())
-    .CopyTo(new Span&lt;byte&gt;(
-        (void*)bitmapData.Scan0,
-        bitmapData.Stride * bitmapData.Height));
-
-bitmap.UnlockBits(bitmapData);
-
-// Save as lossless PNG
-bitmap.Save("ct_scan.png", ImageFormat.Png);</code></pre>
+// VoiWindow(center, width), in Hounsfield units for CT
+dicomFile.SaveImage("soft_tissue.png", options: new RenderOptions { Window = new VoiWindow(40, 400) });
+dicomFile.SaveImage("lung.png", options: new RenderOptions { Window = new VoiWindow(-600, 1500) });
+dicomFile.SaveImage("bone.png", options: new RenderOptions { Window = new VoiWindow(400, 1800) });</code></pre>
 </div>
 
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="نافذة/مستوى مخصص">}}
-
-<p>تحكم في نطاق قيم البكسل التي يتم عرضها عن طريق ضبط مركز النافذة وعرض النافذة. إعدادات النافذة المختلفة تكشف عن هياكل تشريحية مختلفة من نفس بيانات DICOM:</p>
-
-<div class="codeblock" id="code">
- <h3>عرض باستخدام نافذة/مستوى مخصص - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
-
-// Soft tissue window
-var softTissue = new GrayscaleRenderOptions
-{
-    WindowCenter = 40,
-    WindowWidth = 400
-};
-IRawImage softTissueImage = dicomFile.RenderImage(softTissue, 0);
-
-// Bone window
-var bone = new GrayscaleRenderOptions
-{
-    WindowCenter = 400,
-    WindowWidth = 1800
-};
-IRawImage boneImage = dicomFile.RenderImage(bone, 0);</code></pre>
-</div>
-
-<p>فئة <code>GrayscaleRenderOptions</code> تكشف أيضًا عن خصائص <code>RescaleSlope</code>، <code>RescaleIntercept</code>، <code>Invert</code>، و<code>BitDepth</code> للتحكم الكامل في خط أنابيب العرض.</p>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="عرض DICOM متعدد الإطارات">}}
-
-<p>غالبًا ما تحتوي ملفات DICOM من CT وMRI والموجات فوق الصوتية على إطارات متعددة (شرائح). عرض جميع الإطارات إلى بيانات بكسل:</p>
-
-<div class="codeblock" id="code">
- <h3>عرض جميع الإطارات من DICOM متعدد الإطارات - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("ct_series.dcm");
-
-int totalFrames = dicomFile.NumberOfFrames;
-
-// Render each frame to pixel data
-for (int i = 0; i < totalFrames; i++)
-{
-    IRawImage image = dicomFile.RenderImage(i);
-    Console.WriteLine($"Frame {i}: {image.Width}x{image.Height}");
-
-    // Save each frame as PNG using your preferred imaging library
-}</code></pre>
-</div>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="التحكم في الطبقة الإضافية">}}
-
-<p>قد تحتوي صور DICOM على طبقات إضافية تحتوي على تعليقات توضيحية أو قياسات أو مناطق اهتمام. تحكم في ظهور الطبقة الإضافية ولونها عند العرض:</p>
-
-<div class="codeblock" id="code">
- <h3>عرض مع وبدون طبقات إضافية - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("xray_with_overlays.dcm");
-
-// Render with overlays visible (default)
-var withOverlays = new RenderOptions
-{
-    ShowOverlays = true,
-    OverlayColor = Bgra32.White
-};
-IRawImage imageWithOverlays = dicomFile.RenderImage(withOverlays, 0);
-
-// Render without overlays for a clean image
-var noOverlays = new RenderOptions { ShowOverlays = false };
-IRawImage cleanImage = dicomFile.RenderImage(noOverlays, 0);</code></pre>
-</div>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="PNG مقابل JPG للصور الطبية">}}
-
-<p>اختيار بين PNG و JPG يعتمد على حالة الاستخدام:</p>
+<p>إعدادات النوافذ التي توفرها برامج الأشعة عادةً لفحوصات CT:</p>
 
 <table class="table table-bordered">
 <thead>
 <tr>
-<th>الخاصية</th>
+<th>النسيج</th>
+<th>مركز النافذة</th>
+<th>عرض النافذة</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>الأنسجة الرخوة</td><td>40</td><td>400</td></tr>
+<tr><td>الرئة</td><td>&minus;600</td><td>1500</td></tr>
+<tr><td>العظام</td><td>400</td><td>1800</td></tr>
+<tr><td>الدماغ</td><td>40</td><td>80</td></tr>
+<tr><td>الكبد</td><td>60</td><td>150</td></tr>
+<tr><td>المنصف</td><td>50</td><td>350</td></tr>
+</tbody>
+</table>
+
+<p>تُطبَّق النافذة بعد Modality LUT، لذا فإن المركز والعرض يكونان بوحدات سمة Window Center الخاصة بالملف. يحدد الوسيط الثالث لـ <code>VoiWindow</code> دالة معيار DICOM: <code>VoiLutFunction.Linear</code> (الافتراضي)، أو <code>LinearExact</code> أو <code>Sigmoid</code>. تغيّر النافذة الصور ذات التدرج الرمادي فقط.</p>
+
+<p>يمكن للملف تخزين عدة نوافذ خاصة به. يختار <code>WindowIndex</code> إحداها حسب موضعها:</p>
+
+<div class="codeblock" id="code">
+ <h3>استخدام النافذة الثانية المخزنة في ملف DICOM - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
+
+DicomFile dicomFile = DicomFile.Open("ct_slice.dcm");
+
+// Zero-based index of the stored Window Center and Window Width pair
+RenderOptions options = new() { WindowIndex = 1 };
+
+dicomFile.SaveImage("second_window.png", options: options);</code></pre>
+</div>
+
+<p>يرمي التصيير استثناء <code>MedicalApiException</code> عندما لا يخزن الملف أي نافذة في ذلك الفهرس. بدون هذه الخيارات، يستخدم المُصيِّر VOI LUT أو النافذة الأولى في الملف. وعندما لا يخزن الملف أيًا منهما، يتم تصيير الصورة التي تحتوي على أكثر من 8 بت مخزنة من أصغر قيمة إلى أكبر قيمة في الإطار.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="إظهار أو إخفاء تراكبات DICOM">}}
+
+<p>تحمل مستويات التراكب التعليقات التوضيحية والقياسات ومناطق الاهتمام. يرسمها المُصيِّر باللون الأبيض افتراضيًا. يمكنك إخفاؤها لتحليل الصور، أو اختيار لون يبرز بوضوح على الصورة:</p>
+
+<div class="codeblock" id="code">
+ <h3>تحويل DICOM إلى PNG مع التراكبات وبدونها - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
+using Aspose.Medical.Imaging.Pixels;
+
+DicomFile dicomFile = DicomFile.Open("xray_with_overlays.dcm");
+
+// A clean image without overlays
+dicomFile.SaveImage("clean.png", options: new RenderOptions { ShowOverlays = false });
+
+// Overlays in yellow: red 255, green 255, blue 0
+dicomFile.SaveImage("annotated.png", options: new RenderOptions { OverlayColor = new Bgra32(255, 255, 0) });</code></pre>
+</div>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="تحويل ملف DICOM متعدد الإطارات إلى ملفات PNG">}}
+
+<p>يكتب <code>SaveImages</code> ملف PNG واحدًا لكل إطار. يأخذ الإصدار غير المتزامن رمز إلغاء (cancellation token)، وهو ما تحتاجه السلاسل الطويلة أو الخدمات:</p>
+
+<div class="codeblock" id="code">
+ <h3>حفظ كل إطار من ملف DICOM بصيغة PNG - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+
+static async Task ExportFramesAsync(string dicomPath, string folder, CancellationToken cancellationToken)
+{
+    DicomFile dicomFile = await DicomFile.OpenAsync(dicomPath, cancellationToken: cancellationToken);
+
+    Directory.CreateDirectory(folder);
+
+    // 120 frames give frame-001.png to frame-120.png
+    IReadOnlyList&lt;string&gt; files = await dicomFile.SaveImagesAsync(Path.Combine(folder, "frame.png"), cancellationToken: cancellationToken);
+
+    Console.WriteLine($"{files.Count} PNG files written to {folder}");
+}</code></pre>
+</div>
+
+<p>تُكتب الملفات إطارًا تلو الآخر. لتحويل إطار واحد، استدعِ <code>SaveImage</code> مع فهرسه الصفري: <code>dicomFile.SaveImage("frame_10.png", frameIndex: 9)</code>.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="مستوى ضغط PNG ونوع اللون">}}
+
+<p>مرّر <code>PngImageEncoder</code> لتغيير طريقة كتابة ملف PNG. تظل وحدات البكسل كما هي في كل مستوى ضغط؛ يختلف حجم الملف والوقت المستغرق فقط.</p>
+
+<div class="codeblock" id="code">
+ <h3>حفظ إطار DICOM بصيغة PNG مع إعدادات المُرمِّز - C#</h3>
+ <pre><code class="cs">using System.IO.Compression;
+using Aspose.Medical.Dicom;
+using Aspose.Medical.Imaging.Codecs;
+
+DicomFile dicomFile = DicomFile.Open("mammogram.dcm");
+
+PngImageEncoder encoder = new()
+{
+    // Optimal is the default; Fastest and NoCompression trade size for speed
+    CompressionLevel = CompressionLevel.SmallestSize,
+
+    // Always write RGB, also for a grayscale frame
+    DetectGrayscale = false
+};
+
+dicomFile.SaveImage("mammogram.png", encoder: encoder);</code></pre>
+</div>
+
+<p>اترك <code>DetectGrayscale</code> على قيمته الافتراضية <code>true</code> للحصول على ملفات PNG أحادية القناة للإطارات ذات التدرج الرمادي. اضبطه على <code>false</code> عندما تتوقع الخطوة التالية في مسار المعالجة إدخال RGB لكل ملف.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="التصيير مرة واحدة، والحفظ بعدة صيغ">}}
+
+<p>يقوم <code>SaveImage</code> بتصيير الإطار عند كل استدعاء. عندما تكون هناك حاجة إلى إطار واحد بعدة صيغ، صيّره مرة واحدة باستخدام <code>RenderImage</code> واحفظ الصورة بالعدد الذي تحتاجه:</p>
+
+<div class="codeblock" id="code">
+ <h3>حفظ إطار مُصيَّر واحد بصيغة PNG وJPG وJPEG XL - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Imaging;
+using Aspose.Medical.Imaging.Codecs;
+using Aspose.Medical.Imaging.Pixels;
+
+DicomFile dicomFile = DicomFile.Open("chest_xray.dcm");
+
+// Render the first frame once
+using PixelImage&lt;Bgra32&gt; image = dicomFile.RenderImage(0);
+
+// Lossless PNG; the format is taken from the extension
+image.Save("chest_xray.png");
+
+// A small JPG preview of the same pixels
+image.Save("chest_xray_preview.jpg", new JpegImageEncoder { Quality = 70 });
+
+// Lossless JPEG XL
+image.Save("chest_xray.jxl", new JpegXlImageEncoder { Lossless = true });</code></pre>
+</div>
+
+<p>يكتب الاستدعاء نفسه ملفات <code>.bmp</code>. كما تتيح الصورة المُصيَّرة وصولًا مباشرًا إلى وحدات البكسل الخاصة بها عبر <code>CopyPixelsTo</code> و<code>AccessPixelRows</code>، للحالات التي يعمل فيها الكود الخاص بك عليها.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="ما يحتويه ملف PNG">}}
+
+<p>ملف PNG هو نسخة غير فاقدة للبيانات من الإطار المُصيَّر، وهو الصورة التي يعرضها العارض بالنافذة المختارة. يحتوي على 8 بت لكل عينة. تخزن صورة CT أو MR أو الأشعة السينية 12 أو 16 بت، ولا تكون القيم الواقعة خارج النافذة موجودة في ملف PNG. كما لا يحتوي الملف على سمات المريض أو الدراسة ولا على شفافية.</p>
+
+<p>لهذا السبب يناسب ملف PNG التقارير والمنشورات وملفات التدريس وصفحات الويب ومدخلات تحليل الصور التي تعمل على صور بعمق 8 بت. وعند الحاجة إلى القيم المخزنة نفسها، مثل القياسات بوحدات Hounsfield، احتفظ بالبيانات في صيغة DICOM. توضح <a href="/medical/net/dicom-transfer-syntax-conversion/">صفحة تحويل صيغة النقل</a> كيفية تصغير حجم ملف DICOM دون فقدان أي بت.</p>
+
+<p>بدون ترخيص، تعمل المكتبة في وضع التقييم وترسم علامة مائية على كل صورة. يزيل <a href="https://purchase.aspose.com/temporary-license">الترخيص المؤقت</a> هذه العلامة لغرض التجربة.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="PNG أم JPG لصور DICOM">}}
+
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>السؤال</th>
 <th>PNG</th>
 <th>JPG</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><strong>الضغط</strong></td><td>غير مضغوط</td><td>مضغوط</td></tr>
-<tr><td><strong>جودة الصورة</strong></td><td>دقيقة للبيكسل &mdash; لا توجد عيوب</td><td>هناك احتمال لوجود عيوب ضغط طفيفة</td></tr>
-<tr><td><strong>حجم الملف</strong></td><td>أكبر (عادةً 2&ndash;10 أضعاف مقارنة بـ JPG)</td><td>أصغر</td></tr>
-<tr><td><strong>الشفافية</strong></td><td>مدعومة (قناة ألفا)</td><td>غير مدعومة</td></tr>
-<tr><td><strong>الأفضل لـ</strong></td><td>المراجعة التشخيصية، الأرشفة، البحث، الطبقات الإضافية</td><td>المشاركة على الويب، الصور المصغرة، المعاينات</td></tr>
-<tr><td><strong>التنظيمية</strong></td><td>مفضلة للعمليات الحرجة من حيث الجودة</td><td>مقبولة للاستخدام غير التشخيصي</td></tr>
+<tr><td>هل يُحفظ الإطار المُصيَّر بكسلًا ببكسل؟</td><td>نعم، صيغة PNG غير فاقدة للبيانات</td><td>لا، صيغة JPEG فاقدة للبيانات في كل مستويات الجودة</td></tr>
+<tr><td>ما حجم الملف؟</td><td>أكبر</td><td>أصغر، ويمكنك اختيار الجودة</td></tr>
+<tr><td>هل يُخزن الإطار ذو التدرج الرمادي بقناة واحدة؟</td><td>نعم</td><td>نعم</td></tr>
+<tr><td>أين يناسب استخدامه؟</td><td>التقارير، المنشورات، تحليل الصور، التراكبات ذات النصوص الدقيقة</td><td>الصور المصغرة، المعاينات، صفحات الويب</td></tr>
 </tbody>
 </table>
 
-<p>يستخدم Aspose.Medical for .NET نفس خط أنابيب العرض لكلا هدفَي الإخراج. بيانات بكسل <code>IRawImage</code> هي نفسها بغض النظر عن تنسيق الهدف &mdash; اختيار التنسيق يؤثر فقط على خطوة الحفظ النهائية التي تقوم بها مكتبة التصوير الخاصة بك.</p>
+<p>تأتي كلتا الصيغتين من المُصيِّر نفسه، لذا تعمل خيارات النافذة والتراكب ومنفذ العرض في هذه الصفحة لكليهما. تغطي <a href="/medical/net/dicom-to-jpg/">صفحة تحويل DICOM إلى JPG</a> إعدادات جودة JPEG والصور المصغرة والكتابة إلى دفق (stream).</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
@@ -184,14 +230,14 @@ IRawImage cleanImage = dicomFile.RenderImage(noOverlays, 0);</code></pre>
 
 {{< blocks/products/pf/support-learning-resources >}}
 {{< blocks/products/pf/slr-tab tabTitle="موارد التعلم" tabId="resources" >}}
-{{< blocks/products/pf/slr-element name="الوثائق" href="https://docs.aspose.com/medical/net/" >}}
-{{< blocks/products/pf/slr-element name="الكود المصدري" href="https://github.com/aspose-medical/Aspose.Medical-for-.NET" >}}
+{{< blocks/products/pf/slr-element name="التوثيق" href="https://docs.aspose.com/medical/net/" >}}
+{{< blocks/products/pf/slr-element name="دليل المطور" href="https://docs.aspose.com/medical/net/developer-guide/converting-dicom-to-images/" >}}
 {{< blocks/products/pf/slr-element name="مراجع API" href="https://reference.aspose.com/medical/net/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 
 {{< blocks/products/pf/slr-tab tabTitle="دعم المنتج" tabId="support" >}}
-{{< blocks/products/pf/slr-element name="دعم مجاني" href="https://forum.aspose.com/c/medical" >}}
-{{< blocks/products/pf/slr-element name="دعم مدفوع" href="https://helpdesk.aspose.com/" >}}
+{{< blocks/products/pf/slr-element name="الدعم المجاني" href="https://forum.aspose.com/c/medical" >}}
+{{< blocks/products/pf/slr-element name="الدعم المدفوع" href="https://helpdesk.aspose.com/" >}}
 {{< blocks/products/pf/slr-element name="المدونة" href="https://blog.aspose.com/category/medical/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 

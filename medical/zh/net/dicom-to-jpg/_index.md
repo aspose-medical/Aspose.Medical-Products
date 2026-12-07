@@ -1,292 +1,210 @@
 ---
 title: 在 C# .NET 中将 DICOM 转换为 JPG | Aspose.Medical
 weight: 7000
-description: 在 C# .NET 中将 DICOM 图像渲染为像素数据，支持窗口/层控制、叠加渲染和多帧。使用 Aspose.Medical API 的完整 DICOM LUT 流程并保存为 JPG。
+description: 在 C# 中通过单次调用将 DICOM 转换为 JPG。支持设置 JPEG 质量、窗宽窗位和图像尺寸，转换多帧文件的每一帧，并直接写入文件或流，无需任何其他图像处理库。
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}
 
-{{< blocks/products/pf/upper-banner h1=".NET C# 中将 DICOM 转换为 JPG" h2="将 DICOM 图像渲染为原始像素数据，完整支持灰度管线，包括窗口/层、Modality LUT、VOI LUT 与叠加渲染。使用任何 .NET 图像库保存为 JPG。" logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
+{{< blocks/products/pf/upper-banner h1="在 .NET C# 中将 DICOM 转换为 JPG" h2="通过单次调用将 DICOM 帧保存为 JPEG 文件。该库自身负责渲染帧并编码 JPEG，因此项目无需引入任何其他图像处理库。" logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
 
 {{< blocks/products/pf/main-container pfName="Aspose.Medical" subTitlepfName="for .NET" >}}
 
-{{< blocks/products/pf/feature-page-section h2="DICOM 图像渲染管线">}}
+{{< blocks/products/pf/feature-page-section h2="单次调用实现 DICOM 转 JPG">}}
 
-<p><strong>Aspose.Medical for .NET</strong> 渲染 DICOM 图像，使用 DICOM 规范中定义的标准灰度管线。渲染过程应用一系列查找表（LUT）将原始存储的像素值转换为可显示的图像：</p>
-
-<ol>
-<li><strong>Modality LUT</strong> &mdash; 使用 Rescale Slope/Intercept 或 LUT 序列将存储的像素值转换为与厂商无关的值。</li>
-<li><strong>VOI LUT (Value of Interest)</strong> &mdash; 应用窗口/层（Window Center 和 Window Width）选择显示的数值范围，支持 Linear、Linear Exact 与 Sigmoid 变换。</li>
-<li><strong>Presentation LUT</strong> &mdash; 将最终数值映射为可显示的 P-Values，支持 INVERSE（图像反转）。</li>
-<li><strong>Output LUT</strong> &mdash; 将灰度值转换为 RGB 以供显示，可使用自定义颜色映射或调色板表进行可选的着色。</li>
-</ol>
-
-<p>渲染输出为 <code>IRawImage</code> — 一个 BGRA32 像素缓冲区（每通道 8 位），包含 <code>Width</code>、<code>Height</code> 和 <code>Pixels</code> 数组。随后可使用任何 .NET 图像库（如 <code>System.Drawing</code>、<code>SkiaSharp</code> 或 <code>ImageSharp</code>）将该像素数据保存为 JPG。</p>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="在 C# 中将 DICOM 渲染为像素数据">}}
-
-<p>加载 DICOM 文件并将帧渲染为包含 BGRA32 像素数据的 <code>IRawImage</code>：</p>
+<p><strong>Aspose.Medical for .NET</strong> 只需一个方法即可将 DICOM 图像转换为 JPG 文件。<code>DicomFile.SaveImage</code> 会按照查看器的显示效果渲染帧并自行写入 JPEG 文件。该方法自 26.11 版本起提供，在转换过程中不再依赖 <code>System.Drawing</code>、SkiaSharp、ImageSharp 及其他任何图像处理库。</p>
 
 <div class="codeblock" id="code">
- <h3>渲染 DICOM 图像 - C#</h3>
+ <h3>将 DICOM 文件转换为 JPG - C#</h3>
  <pre><code class="cs">using Aspose.Medical.Dicom;
-using Aspose.Medical.Imaging;
 
-// Load a DICOM file
-DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
+DicomFile dicomFile = DicomFile.Open("chest_xray.dcm");
 
-// Render the first frame (index 0) through the full LUT pipeline
-IRawImage image = dicomFile.RenderImage(0);
-
-// Access the rendered pixel data
-int width = image.Width;
-int height = image.Height;
-Bgra32[] pixels = image.Pixels; // BGRA32 pixel buffer</code></pre>
+// Render the first frame and save it as a JPEG file
+dicomFile.SaveImage("chest_xray.jpg");</code></pre>
 </div>
 
-<p><code>RenderImage</code> 方法会自动使用 DICOM 文件中存储的窗口/层数值和 LUT 参数，应用完整的灰度管线。</p>
+<p>路径的扩展名决定了输出格式。<code>.jpg</code> 和 <code>.jpeg</code> 会生成带有 JFIF 标头的基准 JPEG（质量为 90），所有浏览器和图像查看器均可读取。若路径下已存在同名文件，则会被覆盖。</p>
 
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="保存渲染图像为 JPG">}}
-
-<p><code>IRawImage</code> 提供原始 BGRA32 像素数据，可使用任何 .NET 图像库保存为 JPG。以下示例使用 <code>System.Drawing</code>：</p>
-
-<div class="codeblock" id="code">
- <h3>将渲染的 DICOM 帧保存为 JPG - C#</h3>
- <pre><code class="cs">using System.Drawing;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-using Aspose.Medical.Dicom;
-using Aspose.Medical.Imaging;
-using Aspose.Medical.Imaging.PixelFormats;
-
-DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
-IRawImage image = dicomFile.RenderImage(0);
-
-// Create a Bitmap from the BGRA32 pixel data
-using var bitmap = new Bitmap(image.Width, image.Height, PixelFormat.Format32bppArgb);
-var bitmapData = bitmap.LockBits(
-    new Rectangle(0, 0, image.Width, image.Height),
-    ImageLockMode.WriteOnly,
-    PixelFormat.Format32bppArgb);
-
-// Copy BGRA32 pixels to the bitmap
-MemoryMarshal.AsBytes(image.Pixels.AsSpan())
-    .CopyTo(new Span&lt;byte&gt;(
-        (void*)bitmapData.Scan0,
-        bitmapData.Stride * bitmapData.Height));
-
-bitmap.UnlockBits(bitmapData);
-
-// Save as JPG
-bitmap.Save("ct_scan.jpg", ImageFormat.Jpeg);</code></pre>
-</div>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="自定义窗口/层（Windowing）">}}
-
-<p>窗口/层（亦称 windowing 或 W/L）是 DICOM 图像渲染中最重要的参数。它控制将哪一范围的像素值映射到可见的灰度范围。<strong>Window Center</strong> 定义中点，<strong>Window Width</strong> 定义显示的数值范围：</p>
+<p>在编码帧之前，渲染器会执行与 DICOM 查看器相同的处理步骤：</p>
 
 <ul>
-<li><strong>Narrow window</strong> &mdash; 高对比度，显示的灰阶较少（适用于软组织）。</li>
-<li><strong>Wide window</strong> &mdash; 低对比度，显示的灰阶更多（适用于骨骼或肺部）。</li>
+<li>解码文件中的像素数据：未压缩、JPEG、JPEG-LS、JPEG 2000、HTJ2K、JPEG XL 或 RLE。</li>
+<li>应用 Modality LUT 或 rescale slope 与 intercept，然后应用文件中存储的窗宽窗位。</li>
+<li>处理光度解释（photometric interpretation）：MONOCHROME1 和 MONOCHROME2、RGB、YBR 以及 PALETTE COLOR。</li>
+<li>绘制文件中的叠加层（overlay planes）。</li>
 </ul>
 
-<div class="codeblock" id="code">
- <h3>使用自定义窗口/层渲染 - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
-
-// Soft tissue window: center=40, width=400
-var softTissue = new GrayscaleRenderOptions
-{
-    WindowCenter = 40,
-    WindowWidth = 400
-};
-IRawImage softTissueImage = dicomFile.RenderImage(softTissue, 0);
-
-// Bone window: center=400, width=1800
-var bone = new GrayscaleRenderOptions
-{
-    WindowCenter = 400,
-    WindowWidth = 1800
-};
-IRawImage boneImage = dicomFile.RenderImage(bone, 0);
-
-// Lung window: center=-600, width=1500
-var lung = new GrayscaleRenderOptions
-{
-    WindowCenter = -600,
-    WindowWidth = 1500
-};
-IRawImage lungImage = dicomFile.RenderImage(lung, 0);</code></pre>
-</div>
-
-<p>常用 CT 窗口预设：</p>
-
-<table class="table table-bordered">
-<thead>
-<tr>
-<th>组织类型</th>
-<th>Window Center</th>
-<th>Window Width</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>软组织</td><td>40</td><td>400</td></tr>
-<tr><td>肺</td><td>&minus;600</td><td>1500</td></tr>
-<tr><td>骨骼</td><td>400</td><td>1800</td></tr>
-<tr><td>脑部</td><td>40</td><td>80</td></tr>
-<tr><td>肝脏</td><td>60</td><td>150</td></tr>
-<tr><td>纵隔</td><td>50</td><td>350</td></tr>
-</tbody>
-</table>
+<p>所有这些均作为托管 C# 代码包含在程序包的单个程序集中，因此相同的调用在 Windows、Linux 和容器中均可正常运行。</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="灰度渲染选项">}}
+{{< blocks/products/pf/feature-page-section h2="设置 JPEG 质量">}}
 
-<p><code>GrayscaleRenderOptions</code> 类提供对灰度渲染管线的完整控制：</p>
+<p>要控制文件大小，可传入带有自定义设置的 <code>JpegImageEncoder</code>。当指定编码器时，由编码器决定输出格式，路径扩展名可自由指定。</p>
+
+<div class="codeblock" id="code">
+ <h3>以指定质量将 DICOM 帧保存为 JPG - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Imaging.Codecs;
+
+DicomFile dicomFile = DicomFile.Open("ultrasound.dcm");
+
+JpegImageEncoder encoder = new()
+{
+    Quality = 80,
+    ChromaSubsampling = JpegChromaSubsampling.Ratio420
+};
+
+dicomFile.SaveImage("ultrasound.jpg", encoder: encoder);</code></pre>
+</div>
 
 <table class="table table-bordered">
 <thead>
 <tr>
 <th>属性</th>
-<th>描述</th>
+<th>取值</th>
+<th>默认值</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><code>WindowCenter</code></td><td>显示数值范围的中心（VOI LUT 的水平中点）</td></tr>
-<tr><td><code>WindowWidth</code></td><td>显示数值范围的宽度（控制对比度）</td></tr>
-<tr><td><code>RescaleSlope</code></td><td>Modality LUT 重缩放斜率 &mdash; 与存储的像素值相乘</td></tr>
-<tr><td><code>RescaleIntercept</code></td><td>Modality LUT 重缩放截距 &mdash; 在斜率相乘后加上</td></tr>
-<tr><td><code>Invert</code></td><td>反转灰度图像（应用 INVERSE Presentation LUT 形状）</td></tr>
-<tr><td><code>BitDepth</code></td><td>位深信息：BitsAllocated、BitsStored、HighBit、IsSigned</td></tr>
+<tr><td><code>Quality</code></td><td>从 1（文件最小）到 100（图像质量最佳）</td><td>90</td></tr>
+<tr><td><code>ChromaSubsampling</code></td><td><code>Ratio444</code>、<code>Ratio422</code> 或 <code>Ratio420</code>；适用于彩色图像</td><td><code>Ratio444</code></td></tr>
+<tr><td><code>DetectGrayscale</code></td><td>当设置为 <code>true</code> 时，无色彩的图像将以单分量而非三分量写入</td><td><code>true</code></td></tr>
 </tbody>
 </table>
 
-<div class="codeblock" id="code">
- <h3>反转灰度渲染 - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("xray.dcm");
-
-// Render with inverted grayscale (white-on-black becomes black-on-white)
-var options = new GrayscaleRenderOptions
-{
-    WindowCenter = 2048,
-    WindowWidth = 4096,
-    Invert = true
-};
-
-IRawImage image = dicomFile.RenderImage(options, 0);</code></pre>
-</div>
-
-<p>使用 <code>RenderOptionsFactory.Create(pixelData)</code> 可自动从 DICOM 数据集的像素数据属性填充渲染选项，包括位深、重缩放参数、窗口/层以及反转设置。</p>
+<p>大多数 DICOM 图像为灰度图像。启用 <code>DetectGrayscale</code> 后，编码器会将其写入为单分量 JPEG 文件，体积比按彩色存储的同一图像更小。</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="叠加渲染">}}
+{{< blocks/products/pf/feature-page-section h2="创建缩略图和预览图">}}
 
-<p>DICOM 图像可以包含叠加层 — 烧录在图像上的图形或文字注释。<code>RenderOptions</code> 类控制是否渲染叠加层以及呈现的颜色：</p>
+<p>JPG 是检查列表、报告或网页中常用的格式，这些场景通常不需要完整分辨率。<code>RenderOptions.Viewport</code> 会将帧缩放到您指定的尺寸范围内，同时保持其宽高比。</p>
 
 <div class="codeblock" id="code">
- <h3>使用叠加控制渲染 - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("xray_with_overlays.dcm");
+ <h3>创建 DICOM 图像的 JPG 缩略图 - C#</h3>
+ <pre><code class="cs">using System.Drawing;
+using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
+using Aspose.Medical.Imaging.Codecs;
 
-// Render with overlays visible in white (default behavior)
-var withOverlays = new RenderOptions
-{
-    ShowOverlays = true,
-    OverlayColor = Bgra32.White
-};
-IRawImage imageWithOverlays = dicomFile.RenderImage(withOverlays, 0);
+DicomFile dicomFile = DicomFile.Open("mr_knee.dcm");
 
-// Render without overlays for a clean image
-var noOverlays = new RenderOptions
-{
-    ShowOverlays = false
-};
-IRawImage cleanImage = dicomFile.RenderImage(noOverlays, 0);</code></pre>
+// The frame is scaled to fit inside 256 x 256 pixels
+RenderOptions options = new() { Viewport = new Size(256, 256) };
+
+dicomFile.SaveImage("mr_knee_thumbnail.jpg", options: options, encoder: new JpegImageEncoder { Quality = 75 });</code></pre>
 </div>
 
-<p>DICOM 支持两种叠加类型：<strong>Graphics</strong> 叠加（注释、测量）和 <strong>Region of Interest</strong>（ROI）叠加。两者均由 <code>ShowOverlays</code> 设置控制。</p>
+<p>512 x 400 的帧会变为 256 x 200 的缩略图。叠加层会随图像一起缩放。</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="多帧 DICOM 渲染">}}
+{{< blocks/products/pf/feature-page-section h2="为 CT 和 MR 图像选择窗宽窗位">}}
 
-<p>许多来自 CT、MRI 和超声的 DICOM 文件包含多个帧（切片）。您可以检查帧数并逐帧渲染：</p>
+<p>CT 或 MR 图像存储的灰度级数超过了屏幕或 JPG 所能显示的范围，因此需要通过窗宽窗位决定可见的灰度区间。默认情况下，渲染器使用文件中存储的窗宽窗位。设置 <code>RenderOptions.Window</code> 可使用自定义的窗位（window center）和窗宽（window width）：</p>
 
 <div class="codeblock" id="code">
- <h3>渲染多帧 DICOM 的所有帧 - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("ct_series.dcm");
+ <h3>使用肺窗将 CT 切片转换为 JPG - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
 
-int totalFrames = dicomFile.NumberOfFrames;
-Console.WriteLine($"Total frames: {totalFrames}");
+DicomFile dicomFile = DicomFile.Open("ct_chest.dcm");
 
-// Render all frames to pixel data
-for (int i = 0; i < totalFrames; i++)
+// Lung window: center -600, width 1500, in Hounsfield units
+RenderOptions lung = new() { Window = new VoiWindow(-600, 1500) };
+
+dicomFile.SaveImage("ct_chest_lung.jpg", options: lung);</code></pre>
+</div>
+
+<p><a href="/medical/net/dicom-to-png/">DICOM 转 PNG 页面</a>介绍了常用的 CT 窗、文件中存储的窗以及叠加层选项。相同的选项也适用于 JPG。</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="转换多帧 DICOM 文件的每一帧">}}
+
+<p>超声动态图像、血管造影序列以及增强型 CT 和 MR 对象会在单个文件中包含多个帧。<code>SaveImages</code> 会为每一帧写入一个 JPG 文件，并返回文件路径列表：</p>
+
+<div class="codeblock" id="code">
+ <h3>将多帧 DICOM 文件转换为 JPG 文件 - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+
+DicomFile dicomFile = DicomFile.Open("ultrasound_loop.dcm");
+
+Directory.CreateDirectory("frames");
+
+// 96 frames give frames/loop-01.jpg to frames/loop-96.jpg
+IReadOnlyList&lt;string&gt; files = dicomFile.SaveImages("frames/loop.jpg");
+
+Console.WriteLine($"{files.Count} of {dicomFile.NumberOfFrames} frames saved");</code></pre>
+</div>
+
+<p>文件名中的帧号从 1 开始并补零，因此文件会按帧顺序排列。要转换单个帧，请传入其从零开始的索引：<code>dicomFile.SaveImage("frame_10.jpg", frameIndex: 9)</code>。</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="将 JPG 写入流">}}
+
+<p>Web 应用程序无需在磁盘上保存文件。<code>SaveImage</code> 和 <code>SaveImageAsync</code> 也可以写入任意流，例如 HTTP 响应体或云存储中的 Blob。调用完成后，流会保持打开状态。</p>
+
+<div class="codeblock" id="code">
+ <h3>将 DICOM 文件的 JPG 预览图写入流 - C#</h3>
+ <pre><code class="cs">using System.Drawing;
+using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
+using Aspose.Medical.Imaging.Codecs;
+
+static async Task WritePreviewAsync(string dicomPath, Stream output, CancellationToken cancellationToken)
 {
-    IRawImage image = dicomFile.RenderImage(i);
-    Console.WriteLine($"Frame {i}: {image.Width}x{image.Height}");
+    DicomFile dicomFile = await DicomFile.OpenAsync(dicomPath, cancellationToken: cancellationToken);
 
-    // Save each frame as JPG using your preferred imaging library
+    RenderOptions options = new() { Viewport = new Size(512, 512) };
+
+    await dicomFile.SaveImageAsync(output, new JpegImageEncoder(), options: options, cancellationToken: cancellationToken);
 }</code></pre>
 </div>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="VOI LUT 变换类型">}}
+{{< blocks/products/pf/feature-page-section h2="JPG 文件包含的内容">}}
 
-<p>DICOM 标准定义了多种 VOI LUT 变换函数，用于控制窗口/层映射的应用方式。Aspose.Medical for .NET 支持所有标准类型：</p>
+<p>JPG 是供人查看的帧图像，而非 DICOM 像素数据的副本：</p>
 
-<table class="table table-bordered">
-<thead>
-<tr>
-<th>类型</th>
-<th>描述</th>
-<th>用例</th>
-</tr>
-</thead>
-<tbody>
-<tr><td><strong>Linear</strong></td><td>带中心偏移的标准线性映射</td><td>最常用，用于通用 CT/MR 成像</td></tr>
-<tr><td><strong>Linear Exact</strong></td><td>无中心偏移的线性映射</td><td>需要精确像素值映射时使用</td></tr>
-<tr><td><strong>Sigmoid</strong></td><td>用于更平滑对比度过渡的 S 曲线变换</td><td>软组织可视化、乳腺摄影</td></tr>
-<tr><td><strong>VOI LUT Sequence</strong></td><td>在 DICOM 数据集中定义的自定义查找表</td><td>特定厂商或特定模态的显示曲线</td></tr>
-</tbody>
-</table>
+<ul>
+<li>每样本为 8 位。CT、MR 或 X 射线图像中存储的 12 位或 16 位数据会被缩减为所选窗宽窗位下的 256 个灰度级。</li>
+<li>无论设置何种质量参数，JPEG 压缩都是有损的。</li>
+<li>DICOM 文件中的患者和检查属性不会写入 JPG 中。</li>
+<li>JPEG 编码器每边最多支持 65500 像素，因此更大的帧需要设置 viewport 或使用其他格式。</li>
+</ul>
 
-<p>渲染引擎会根据 DICOM 数据集属性自动选择合适的 VOI LUT 变换。使用自定义 <code>GrayscaleRenderOptions</code> 时，默认应用 Linear 变换。</p>
+<p>JPG 适用于预览、报告、教学材料和网页。如果需要完整保留渲染帧的每一个像素，请保存为 <a href="/medical/net/dicom-to-png/">PNG</a>。如果原始存储值本身很重要，请将数据保留在 DICOM 格式中。</p>
+
+<p>在没有许可证的情况下，该库将以评估模式运行，并在每张图像上绘制水印。申请<a href="https://purchase.aspose.com/temporary-license">临时许可证</a>即可在试用期间去除水印。</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="支持的模态">}}
+{{< blocks/products/pf/feature-page-section h2="JPG 文件与 DICOM 内部的 JPEG">}}
 
-<p>Aspose.Medical for .NET 支持渲染所有常见医学成像模态的 DICOM 图像：</p>
+<p>“DICOM 转 JPG”有两种含义，它们需要不同的调用：</p>
 
 <table class="table table-bordered">
 <thead>
 <tr>
-<th>模态</th>
-<th>描述</th>
-<th>典型格式</th>
+<th>您的需求</th>
+<th>结果</th>
+<th>调用</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><strong>CT</strong></td><td>计算机断层扫描</td><td>灰度，多帧，12&ndash;16 位</td></tr>
-<tr><td><strong>MR</strong></td><td>磁共振成像</td><td>灰度，多帧，12&ndash;16 位</td></tr>
-<tr><td><strong>CR / DX</strong></td><td>计算机/数字射线摄影</td><td>灰度，单帧，10&ndash;16 位</td></tr>
-<tr><td><strong>US</strong></td><td>超声</td><td>灰度或 RGB， 多帧</td></tr>
-<tr><td><strong>MG</strong></td><td>乳腺摄影</td><td>灰度，高分辨率，12&ndash;16 位</td></tr>
-<tr><td><strong>XA</strong></td><td>X 射线血管造影</td><td>灰度，多帧</td></tr>
-<tr><td><strong>NM</strong></td><td>核医学</td><td>灰度，多帧</td></tr>
-<tr><td><strong>PT</strong></td><td>PET（正电子发射断层扫描）</td><td>灰度，多帧</td></tr>
+<tr><td>用于浏览器、报告或电子邮件的图片</td><td>不含 DICOM 属性的 <code>.jpg</code> 文件</td><td><code>SaveImage</code>，本页介绍</td></tr>
+<tr><td>PACS 仍可接收的更小 DICOM 文件</td><td>包含 JPEG 压缩像素数据及全部属性的 <code>.dcm</code> 文件</td><td><code>Transcode</code>，参见<a href="/medical/net/dicom-transfer-syntax-conversion/">传输语法转换</a></td></tr>
 </tbody>
 </table>
 
-<p>同时支持灰度（MONOCHROME1/MONOCHROME2）和彩色（RGB、YBR_FULL、PALETTE COLOR）光度学解释。渲染引擎会自动处理相应的颜色空间转换。</p>
+<p><code>SaveImage</code> 以相同方式写入其他图像格式：<code>.png</code>、<code>.bmp</code> 和 <code>.jxl</code> (JPEG XL) 与 <code>.jpg</code> 一样，均由路径扩展名决定。</p>
+
+<p>如需反向操作，即将 JPG 照片或扫描件存储到 DICOM 文件中，请参阅 <a href="/medical/net/jpg-to-dicom/">JPG 转 DICOM</a>。</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
@@ -295,7 +213,7 @@ for (int i = 0; i < totalFrames; i++)
 {{< blocks/products/pf/support-learning-resources >}}
 {{< blocks/products/pf/slr-tab tabTitle="学习资源" tabId="resources" >}}
 {{< blocks/products/pf/slr-element name="文档" href="https://docs.aspose.com/medical/net/" >}}
-{{< blocks/products/pf/slr-element name="源代码" href="https://github.com/aspose-medical/Aspose.Medical-for-.NET" >}}
+{{< blocks/products/pf/slr-element name="开发人员指南" href="https://docs.aspose.com/medical/net/developer-guide/converting-dicom-to-images/" >}}
 {{< blocks/products/pf/slr-element name="API 参考" href="https://reference.aspose.com/medical/net/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 

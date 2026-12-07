@@ -1,39 +1,39 @@
 ---
-title: C# .NET DICOM API медицинской визуализации | Aspose.Medical
+title: C# .NET DICOM API для медицинской визуализации | Aspose.Medical
 weight: 1000
 url: /ru/net/
-description: Чистая .NET библиотека для DICOM медицинской визуализации. Чтение, запись, анонимизация, транскодирование и рендеринг DICOM‑файлов, сериализация их в JSON и XML, а также обмен исследованиями через DIMSE и DICOMweb.
+description: Чистая .NET-библиотека для медицинской визуализации DICOM. Чтение, запись, анонимизация, транскодирование и рендеринг файлов DICOM, сериализация в JSON и XML, а также обмен исследованиями по протоколам DIMSE и DICOMweb.
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}
-{{< blocks/products/pf/upper-banner h1=".NET API для DICOM медицинской визуализации" h2="Чтение, запись, анонимизация, транскодирование и рендеринг DICOM‑файлов в .NET C# и обмен исследованиями через DIMSE и DICOMweb без какого‑либо внешнего программного обеспечения или нативных зависимостей." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
+{{< blocks/products/pf/upper-banner h1=".NET API для медицинской визуализации DICOM" h2="Чтение, запись, анонимизация, транскодирование и рендеринг файлов DICOM на .NET C#, а также обмен исследованиями по протоколам DIMSE и DICOMweb без какого-либо внешнего ПО или нативных зависимостей." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
 
 {{< blocks/products/pf/main-container pfName="Aspose.Medical" subTitlepfName="for .NET" >}}
 
 {{< blocks/products/pf/sub-menu logoImageSrc="aspose_medical-for-net.svg" liveDemosLink="" PricingLink="https://purchase.aspose.com/pricing/medical/net" buyLink="https://purchase.aspose.com/buy" docsLink="https://docs.aspose.com/medical/net/" installationsDocsLink="https://docs.aspose.com/medical/net/getting-started/installation/" nugetLink="https://www.nuget.org/packages/Aspose.Medical/" nugetPackageName="Aspose.Medical" mavenRepoLink="" directDownloadLink="https://downloads.aspose.com/medical/net" >}}
 
 {{< blocks/products/pf/tab-content >}}
-<p><strong>Aspose.Medical for .NET</strong> — это чистая .NET библиотека классов для работы с DICOM (Digital Imaging and Communications in Medicine) файлами. Она позволяет разработчикам читать, записывать, изменять, анонимизировать, транскодировать и визуализировать медицинские изображения, сериализовать их в DICOM JSON и DICOM XML, а также обмениваться исследованиями с другими системами через DIMSE и DICOMweb без какого‑либо внешнего ПО или нативных зависимостей.</p>
+<p><strong>Aspose.Medical for .NET</strong> — это чистая библиотека классов .NET для работы с файлами DICOM (Digital Imaging and Communications in Medicine). Она позволяет разработчикам читать, записывать, изменять, анонимизировать, транскодировать и рендерить данные медицинской визуализации, сериализовать их в DICOM JSON и DICOM XML, а также обмениваться исследованиями с другими системами по протоколам DIMSE и DICOMweb без какого-либо внешнего ПО или нативных зависимостей.</p>
 
-<p>Библиотека полностью написана на управляемом C# и работает на .NET 10 под Windows, Linux и macOS. Никаких нативных бинарных файлов и сторонних пакетов NuGet нет, поэтому библиотека развёртывается как единственная сборка в любое .NET приложение, от настольного инструмента до контейнера в облачной системе здравоохранения.</p>
+<p>Библиотека полностью написана на управляемом C# и работает на .NET 10 в Windows, Linux и macOS. Она не содержит нативных бинарных файлов и сторонних пакетов NuGet, поэтому развертывается как единая сборка в любом приложении .NET — от настольного инструмента до контейнера в облачной системе здравоохранения.</p>
 
-<p><strong>Ключевые возможности:</strong>
+<p><strong>Основные возможности:</strong>
 <ul>
-    <li>Чтение и запись DICOM‑файлов из файла, потока или канала, синхронно или асинхронно, с полной поддержкой всех стандартных элементов данных и представлений значений.</li>
-    <li>Управление памятью при работе с большими файлами: загрузка всех элементов, откладывание больших элементов до их использования или пропуск их с чтением только метаданных.</li>
-    <li>Чтение и редактирование любого элемента данных, включая последовательности и частные теги, с обработкой кодировок для не‑ASCII текста.</li>
-    <li>Анонимизация DICOM‑файлов с использованием профилей конфиденциальности DICOM PS 3.15, с опциями сохранения UID, дат, идентификаторов устройств и учреждений, а также характеристик пациента.</li>
-    <li>Транскодирование между синтаксисами передачи: JPEG, JPEG‑LS, JPEG 2000, HTJ2K, JPEG XL и RLE, при этом каждый кодек реализован в .NET.</li>
-    <li>Рендеринг кадров в пиксели BGRA с применением модальности LUT, VOI LUT (окно и уровень) и наложений, добавляемых рендерером.</li>
-    <li>Сериализация наборов данных в модель DICOM JSON (PS3.18) и DICOM XML (PS3.19) и обратно, включая асинхронный поток и подключаемую загрузку больших данных.</li>
-    <li>Общение через DIMSE с клиентом и сервером: C‑ECHO, C‑STORE, C‑FIND, C‑MOVE, C‑GET, N‑services и TLS.</li>
-    <li>Запрос списка работ модальности, отчет MPPS и распределение задач с UPS‑RS workitems, как клиент, так и сервер.</li>
-    <li>Поиск, загрузка и выгрузка исследований на любом DICOMweb‑сервере с типизированным клиентом для QIDO‑RS, WADO‑RS, STOW‑RS, отрисованных изображений, WADO‑URI и сервисов рабочего процесса.</li>
-    <li>Создание собственного DICOMweb‑сервера: QIDO‑RS, WADO‑RS, STOW‑RS и сервисы рабочего процесса на ASP.NET Core или любом другом HTTP‑хосте с подключённым хранилищем.</li>
+    <li>Чтение и запись файлов DICOM из файла, потока или канала (pipe) синхронно или асинхронно с полной поддержкой всех стандартных элементов данных и представлений значений (VR).</li>
+    <li>Управление памятью при работе с большими файлами: загрузка всех элементов, отложенная загрузка крупных элементов до момента их использования или их пропуск с чтением только метаданных.</li>
+    <li>Чтение и редактирование любых элементов данных, включая последовательности и приватные теги, с поддержкой кодировок для символов, отличных от ASCII.</li>
+    <li>Анонимизация файлов DICOM с использованием профилей конфиденциальности DICOM PS 3.15 с возможностью сохранения UID, дат, идентификаторов устройств и учреждений, а также характеристик пациента.</li>
+    <li>Транскодирование между синтаксисами передачи (transfer syntax): JPEG, JPEG-LS, JPEG 2000, HTJ2K, JPEG XL и RLE — все кодеки реализованы на .NET.</li>
+    <li>Рендеринг кадров с применением modality LUT, VOI LUT (окно и уровень) и наложений (overlays), а также сохранение их в виде изображений JPEG, PNG, BMP или JPEG XL одним вызовом.</li>
+    <li>Сериализация наборов данных в модель DICOM JSON (PS3.18) и DICOM XML (PS3.19) и обратно, включая асинхронную потоковую передачу и подключаемую загрузку больших двоичных данных (bulk data).</li>
+    <li>Взаимодействие по протоколу DIMSE с помощью клиента и сервера: C-ECHO, C-STORE, C-FIND, C-MOVE, C-GET, N-сервисы и TLS.</li>
+    <li>Запросы к рабочему списку модальностей (modality worklist), отправка отчетов MPPS и распределение задач с помощью рабочих элементов UPS-RS в качестве клиента и сервера.</li>
+    <li>Поиск, скачивание и загрузка исследований на любой сервер DICOMweb с помощью типизированного клиента для QIDO-RS, WADO-RS, STOW-RS, рендеринга изображений, WADO-URI и сервисов рабочих процессов.</li>
+    <li>Создание собственного сервера DICOMweb: QIDO-RS, WADO-RS, STOW-RS и сервисы рабочих процессов на ASP.NET Core или любом другом HTTP-хосте с вашим хранилищем данных.</li>
 </ul>
 </p>
 
-<p>Aspose.Medical for .NET — автономный. Не требует установки DICOM‑просмотрщика, медицинского программного обеспечения или нативных кодеков. Подходит для ИТ‑систем здравоохранения, интеграции PACS, телемедицинских платформ и любых приложений, которым необходимо надёжно обрабатывать DICOM‑данные.</p>
+<p>Aspose.Medical for .NET полностью автономна. Для работы не требуется установка просмотрщика DICOM, программного обеспечения для медицинской визуализации или нативных кодеков. Библиотека подходит для медицинских ИТ-систем, интеграции с PACS, телемедицинских платформ и любых приложений, которым требуется надежная обработка данных DICOM.</p>
 
 {{< /blocks/products/pf/tab-content >}}
 
@@ -51,10 +51,10 @@ description: Чистая .NET библиотека для DICOM медицин�
    </header>
    <ul>
     <li>
-     Чтение &amp; запись файлов, потоков, каналов
+     Чтение и запись файлов, потоков и каналов
     </li>
     <li>
-     Управление DICOM‑тегами &amp; элементами
+     Управление тегами и элементами DICOM
     </li>
     <li>
      Поддержка многокадровых изображений
@@ -79,10 +79,10 @@ description: Чистая .NET библиотека для DICOM медицин�
      Анонимизация DICOM
     </li>
     <li>
-     Профили конфиденциальности PS 3.15
+     Профили конфиденциальности PS 3.15
     </li>
     <li>
-     Настраиваемые параметры сохранения
+     Настраиваемые параметры сохранения данных
     </li>
    </ul>
   </div>
@@ -91,26 +91,26 @@ description: Чистая .NET библиотека для DICOM медицин�
    <header>
     <i class="fa fa-exchange">
     </i>
-    Визуализация &amp; конверсия
+    Визуализация и конвертация
    </header>
    <ul>
     <li>
-     Рендеринг кадров в пиксели BGRA
+     Преобразование кадров DICOM в изображения JPEG, PNG, BMP и JPEG XL
     </li>
     <li>
-     Применены Modality LUT &amp; VOI LUT
+     Применение Modality LUT и VOI LUT
     </li>
     <li>
-     Поддержка наложения изображений
+     Поддержка наложений на изображения (Overlays)
     </li>
     <li>
-     Конверсия синтаксиса передачи
+     Конвертация синтаксисов передачи
     </li>
     <li>
-     Сжатие JPEG 2000, HTJ2K &amp; JPEG XL
+     Сжатие JPEG 2000, HTJ2K и JPEG XL
     </li>
     <li>
-     Сериализация DICOM JSON &amp; XML
+     Сериализация DICOM JSON и XML
     </li>
    </ul>
    <header>
@@ -120,16 +120,16 @@ description: Чистая .NET библиотека для DICOM медицин�
    </header>
    <ul>
     <li>
-     Клиент &amp; сервер DIMSE
+     Клиент и сервер DIMSE
     </li>
     <li>
      C-ECHO, C-STORE, C-FIND, C-MOVE, C-GET
     </li>
     <li>
-     N-Services &amp; управление ассоциациями
+     N-сервисы и управление ассоциациями
     </li>
     <li>
-     TLS‑соединения
+     TLS-соединения
     </li>
    </ul>
   </div>
@@ -144,7 +144,7 @@ description: Чистая .NET библиотека для DICOM медицин�
   <footer>
    <small>
     <em>
-     for
+     для
     </em>
     .NET
    </small>
@@ -162,20 +162,20 @@ description: Чистая .NET библиотека для DICOM медицин�
    <header>
     <i class="fa fa-cubes">
     </i>
-    Чистая .NET библиотека
+    Чистая .NET-библиотека
    </header>
    <ul>
     <li>
      100% управляемый код C#
     </li>
     <li>
-     Нет нативных зависимостей
+     Без нативных зависимостей
     </li>
     <li>
-     Нет сторонних пакетов
+     Без сторонних пакетов
     </li>
     <li>
-     Автономный деплой
+     Автономное развертывание
     </li>
    </ul>
   </div>
@@ -184,14 +184,14 @@ description: Чистая .NET библиотека для DICOM медицин�
    <header>
     <i class="fa fa-cubes">
     </i>
-    Поддерживаемый фреймворк
+    Поддерживаемая платформа
    </header>
    <ul>
     <li>
      .NET 10
     </li>
     <li>
-     x64 and ARM64
+     x64 и ARM64
     </li>
    </ul>
    <header>
@@ -201,13 +201,13 @@ description: Чистая .NET библиотека для DICOM медицин�
    </header>
    <ul>
     <li>
-     Windows 10, Windows 11, Windows Server 2016 и новее
+     Windows 10, Windows 11, Windows Server 2016 и новее
     </li>
     <li>
-     Linux: Ubuntu 20.04+, Debian 10+, CentOS 8+
+     Linux: Ubuntu 20.04+, Debian 10+, CentOS 8+
     </li>
     <li>
-     macOS 11 и новее
+     macOS 11 и новее
     </li>
    </ul>
   </div>
@@ -222,7 +222,7 @@ description: Чистая .NET библиотека для DICOM медицин�
   <footer>
    <small>
     <em>
-     for
+     для
     </em>
     .NET
    </small>
@@ -272,20 +272,20 @@ description: Чистая .NET библиотека для DICOM медицин�
    <header>
     <i class="fa fa-mail-forward">
     </i>
-    Вывод рендеринга
+    Вывод при рендеринге
    </header>
    <ul>
     <li>
      <b>
-      Пиксели:
+      Файлы изображений:
      </b>
-     32‑битные буферы BGRA для любой библиотеки визуализации
+     JPEG, PNG, BMP, JPEG XL, PNM
     </li>
     <li>
      <b>
-      Встроенный файловый формат изображения:
+      Пиксели:
      </b>
-     PNM
+     32-битные буферы BGRA для собственной обработки
     </li>
    </ul>
    <header>
@@ -295,7 +295,7 @@ description: Чистая .NET библиотека для DICOM медицин�
    </header>
    <ul>
     <li>
-     Пиксельные буферы, декодированные внешней библиотекой визуализации, записываемые в DICOM‑пиксельные данные кадр за кадром
+     Буферы пикселей, декодированные внешней библиотекой изображений, записываются в пиксельные данные DICOM покадрово
     </li>
    </ul>
   </div>
@@ -310,7 +310,7 @@ description: Чистая .NET библиотека для DICOM медицин�
   <footer>
    <small>
     <em>
-     for
+     для
     </em>
     .NET
    </small>
@@ -339,83 +339,83 @@ description: Чистая .NET библиотека для DICOM медицин�
     <em class="fa fa-file-image-o ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Чтение и запись DICOM‑файлов из файлов, потоков или каналов
+     Чтение и запись файлов DICOM из файлов, потоков или каналов
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-tags ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Доступ и манипуляция всеми DICOM‑тегами, последовательностями и приватными элементами
+     Доступ и управление всеми тегами DICOM, последовательностями и приватными элементами
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-shield ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Анонимизация данных пациента с профилями конфиденциальности DICOM PS 3.15
+     Анонимизация данных пациентов с использованием профилей конфиденциальности DICOM PS 3.15
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-exchange ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Транскодирование между синтаксисами передачи, включая HTJ2K и JPEG XL
+     Транскодирование между синтаксисами передачи, включая HTJ2K и JPEG XL
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-picture-o ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Рендеринг кадров в пиксели для просмотрщиков, миниатюр и экспорта изображений
+     Сохранение кадров в виде изображений JPEG или PNG для просмотрщиков, миниатюр и отчетов
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-code ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Сериализация DICOM‑данных в JSON и XML с асинхронным потоком
+     Сериализация данных DICOM в JSON и XML с асинхронной потоковой передачей
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-sitemap ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Обмен исследованиями через DIMSE: C‑ECHO, C‑STORE, C‑FIND, C‑MOVE, C‑GET
+     Обмен исследованиями по протоколу DIMSE: C-ECHO, C-STORE, C-FIND, C-MOVE, C-GET
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-database ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Сохранение низкого потребления памяти при больших файлах за счёт откладывания или пропуска крупных элементов
+     Поддержание низкого потребления памяти на больших файлах за счет отложенной загрузки или пропуска крупных элементов
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-sliders ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Рендеринг многокадровых изображений с модальностью LUT, VOI LUT и наложениями
+     Рендеринг многокадровых изображений с применением modality LUT, VOI LUT и наложений
     </p>
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     Чистая .NET библиотека — ноль зависимостей
+     Чистая .NET-библиотека — без зависимостей
     </h2>
     <p>
-     Aspose.Medical for .NET полностью написан на управляемом C# и поставляется в виде единой сборки без нативных бинарных файлов и сторонних пакетов NuGet. Другие библиотеки медицинской визуализации полагаются на нативные кодеки или внешние инструменты; эта — нет. Все кодеки сжатия изображений (JPEG, JPEG‑LS, JPEG 2000, HTJ2K, JPEG XL, RLE) реализованы в .NET, поэтому библиотека ведёт себя одинаково на Windows, Linux и macOS. Это делает её идеальной для контейнеров, облачных сред и любых развертываний, где установка нативных библиотек невозможна. Пакет ориентирован на .NET 10.
+     Aspose.Medical for .NET полностью написана на управляемом C# и поставляется в виде единой сборки без нативных бинарных файлов и сторонних пакетов NuGet. Другие библиотеки для медицинской визуализации полагаются на нативные кодеки или внешние инструменты, но эта — нет. Все кодеки сжатия изображений (JPEG, JPEG-LS, JPEG 2000, HTJ2K, JPEG XL, RLE) реализованы на .NET, поэтому библиотека работает одинаково в Windows, Linux и macOS. Это делает ее отличным выбором для контейнеров, облачных сред и любых развертываний, где установка нативных библиотек невозможна. Пакет ориентирован на .NET 10.
     </p>
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     Анонимизация DICOM‑файлов для соответствия требованиям конфиденциальности
+     Анонимизация файлов DICOM для соблюдения конфиденциальности
     </h2>
     <p>
-     Конфиденциальность пациента — строгое требование в медицинских приложениях. Aspose.Medical for .NET анонимизирует DICOM‑данные с помощью профилей конфиденциальности DICOM PS 3.15. Вы можете удалить или заменить идентифицирующую информацию о пациенте, сохранив клиническую ценность изображений, и выбирать, какие данные сохраняет профиль: безопасные приватные атрибуты, UID, идентификаторы устройств и учреждений, характеристики пациента и длительную временную информацию. <a href="/medical/net/anonymization/">Страница анонимизации DICOM</a> подробно показывает параметры профилей.
+     Конфиденциальность данных пациентов является строгим требованием в медицинских приложениях. Aspose.Medical for .NET анонимизирует данные DICOM с использованием профилей конфиденциальности DICOM PS 3.15. Вы можете удалять или заменять идентификационную информацию пациента, сохраняя при этом клиническую ценность данных визуализации, а также выбирать, что именно профиль должен сохранять: безопасные приватные атрибуты, UID, идентификаторы устройств и учреждений, характеристики пациента и продольную временную информацию. Подробные параметры профилей описаны на <a href="/medical/net/anonymization/">странице анонимизации DICOM</a>.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      Анонимизация DICOM‑файла — C#
+      Анонимизация файла DICOM - C#
      </h3>
      <pre><code class="cs">// Load the DICOM file
 DicomFile dicomFile = DicomFile.Open("patient_scan.dcm");
@@ -431,24 +431,24 @@ anonymized.Save("anonymized_scan.dcm");</code></pre>
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     Рендеринг DICOM‑кадров в .NET C#
+     Конвертация кадров DICOM в JPEG и PNG на .NET C#
     </h2>
     <p>
-     Aspose.Medical for .NET рендерит DICOM‑кадр в 32‑битное изображение BGRA. Рендерер применяет фотометрическую интерпретацию, Modality LUT и VOI LUT (окно и уровень) из набора данных и рисует наложения, поэтому результат соответствует тому, что показывает просмотрщик. Пиксели становятся вашими: скопируйте их в буфер и передайте любой библиотеке визуализации для сохранения в PNG, JPEG или TIFF. Единственный встроенный в библиотеку кодировщик изображений — PNM. Страницы конвертации показывают полный путь для <a href="/medical/net/dicom-to-png/">PNG</a>, <a href="/medical/net/dicom-to-jpg/">JPEG</a> и <a href="/medical/net/dicom-to-tiff/">TIFF</a>.
+     Aspose.Medical for .NET рендерит кадр DICOM так же, как его отображает просмотрщик. Средство рендеринга применяет фотометрическую интерпретацию, modality LUT и VOI LUT (окно и уровень) из набора данных и отрисовывает наложения. Затем один вызов сохраняет кадр как изображение JPEG, PNG, BMP или JPEG XL в файл или в поток без необходимости использования других библиотек обработки изображений. Вы можете задать собственное окно, масштабировать кадр для создания миниатюры и сохранить каждый кадр многокадрового файла. Отрендеренный кадр также доступен в виде 32-битного пиксельного изображения BGRA для собственной обработки. На страницах конвертации представлены параметры для <a href="/medical/net/dicom-to-jpg/">JPEG</a> и <a href="/medical/net/dicom-to-png/">PNG</a>.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      Рендеринг DICOM‑кадра — C#
+      Сохранение кадра DICOM в форматах PNG и JPEG - C#
      </h3>
      <pre><code class="cs">// Load the DICOM file
 DicomFile dicomFile = DicomFile.Open("chest_xray.dcm");
 
-// Render the first frame; LUTs and overlays are applied by the renderer
-using PixelImage&lt;Bgra32&gt; image = dicomFile.RenderImage(0);
+// Render the first frame and save it; the extension selects the format
+dicomFile.SaveImage("chest_xray.png");
 
-// Copy the pixels out and hand them to an imaging library
-Bgra32[] pixels = new Bgra32[image.Width * image.Height];
-image.CopyPixelsTo(pixels);</code></pre>
+// A JPEG thumbnail that fits inside 256 x 256 pixels
+RenderOptions options = new() { Viewport = new Size(256, 256) };
+dicomFile.SaveImage("chest_xray_thumbnail.jpg", options: options);</code></pre>
     </div>
    </div>
    <div class="col-lg-12">
@@ -456,11 +456,11 @@ image.CopyPixelsTo(pixels);</code></pre>
      Транскодирование между синтаксисами передачи
     </h2>
     <p>
-     Системы визуализации и архивы требуют определённых DICOM‑синтаксисов передачи. Aspose.Medical for .NET выполняет транскодировку между несжатыми форматами, JPEG Baseline, JPEG Extended, JPEG Lossless, JPEG‑LS, JPEG 2000, HTJ2K (High‑Throughput JPEG 2000), JPEG XL и RLE. HTJ2K и JPEG XL — два новейших варианта в стандарте DICOM, и они реализованы в .NET так же, как и все остальные кодеки. Трансодкoding важен для интеграции с PACS, размера архива и совместимости между системами. См. <a href="/medical/net/dicom-transfer-syntax-conversion/">страницу конвертации синтаксисов передачи</a> и <a href="/medical/net/jpeg2000/">страницу JPEG 2000</a>.
+     Системы визуализации и архивы требуют определенных синтаксисов передачи DICOM. Aspose.Medical for .NET выполняет транскодирование между несжатыми форматами, JPEG Baseline, JPEG Extended, JPEG Lossless, JPEG-LS, JPEG 2000, HTJ2K (High-Throughput JPEG 2000), JPEG XL и RLE. HTJ2K и JPEG XL — два новейших стандарта в спецификации DICOM, и здесь они реализованы на .NET, как и любой другой кодек. Транскодирование важно для интеграции с PACS, оптимизации размера архива и обеспечения совместимости между системами. См. <a href="/medical/net/dicom-transfer-syntax-conversion/">страницу конвертации синтаксисов передачи</a> и <a href="/medical/net/jpeg2000/">страницу JPEG 2000</a>.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      Трансодкoding DICOM в HTJ2K — C#
+      Транскодирование DICOM в HTJ2K - C#
      </h3>
      <pre><code class="cs">// Load existing DICOM file
 DicomFile dicomFile = DicomFile.Open("input.dcm");
@@ -477,11 +477,11 @@ transcoded.Save("output.dcm");</code></pre>
      Сериализация DICOM в JSON и XML
     </h2>
     <p>
-     Системы здравоохранения обмениваются данными через веб‑сервисы, поэтому Aspose.Medical for .NET сериализует наборы данных DICOM в модель DICOM JSON (PS3.18) и DICOM XML (PS3.19), а также парсит их обратно в наборы данных. Сериализаторы работают со строками, потоками и каналами, синхронно и асинхронно, и последовательность наборов данных может читаться по одному без загрузки всего документа в память. Ссылки на большие данные разрешаются через подключаемый загрузчик, позволяя хранить крупные пиксельные данные вне документа. См. страницы <a href="/medical/net/dicom-to-json/">DICOM в JSON</a> и <a href="/medical/net/dicom-to-xml/">DICOM в XML</a>.
+     Медицинские системы обмениваются данными через веб-сервисы, поэтому Aspose.Medical for .NET сериализует наборы данных DICOM в модель DICOM JSON (PS3.18) и DICOM XML (PS3.19), а также выполняет обратный парсинг в наборы данных. Сериализаторы работают со строками, потоками и каналами (pipes) синхронно и асинхронно, а последовательность наборов данных можно считывать по одному, не удерживая весь документ в памяти. Ссылки на большие двоичные данные (bulk data) разрешаются через подключаемый загрузчик, поэтому крупные пиксельные данные могут оставаться вне документа. См. страницы <a href="/medical/net/dicom-to-json/">DICOM в JSON</a> и <a href="/medical/net/dicom-to-xml/">DICOM в XML</a>.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      Сериализация DICOM в JSON и XML — C#
+      Сериализация DICOM в JSON и XML - C#
      </h3>
      <pre><code class="cs">// Load the DICOM file
 DicomFile dicomFile = DicomFile.Open("patient_scan.dcm");
@@ -498,14 +498,14 @@ Dataset fromXml = DicomXmlSerializer.Deserialize(xml);</code></pre>
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     Сетевое взаимодействие DICOM через DIMSE
+     Сетевое взаимодействие DICOM по протоколу DIMSE
     </h2>
     <p>
-     Aspose.Medical for .NET напрямую взаимодействует с другими DICOM‑системами. Библиотека предоставляет клиент и сервер DIMSE для C‑ECHO, C‑STORE, C‑FIND, C‑MOVE и C‑GET, а также N‑services, согласование ассоциаций с контекстами представления и ролями, асинхронные окна операций, переговоры идентичности пользователя и TLS. Запросы ставятся в очередь на ассоциацию и обрабатываются зарегистрированными обработчиками, поэтому узел store‑and‑forward, прокси‑запрос или тестовый SCP реализуются всего несколькими классами. <a href="/medical/net/modality-worklist/">Страница списка работ модальности</a> показывает список работ и рабочий процесс MPPS с обеих сторон. <a href="https://docs.aspose.com/medical/net/developer-guide/dicom-networking/">Руководство по сетевому взаимодействию DICOM</a> охватывает полный API.
+     Aspose.Medical for .NET напрямую взаимодействует с другими системами DICOM. Библиотека предоставляет клиент и сервер DIMSE для C-ECHO, C-STORE, C-FIND, C-MOVE и C-GET, а также N-сервисы, согласование ассоциаций с контекстами представления и ролями, окна асинхронных операций, согласование идентификации пользователя и TLS. Запросы ставятся в очередь в рамках ассоциации и обрабатываются зарегистрированными вами обработчиками, поэтому создание узла промежуточного хранения (store-and-forward), прокси-сервера запросов или тестового SCP сводится к написанию нескольких классов. На <a href="/medical/net/modality-worklist/">странице рабочего списка модальностей</a> показан рабочий процесс worklist и MPPS с обеих сторон. Полный API описан в <a href="https://docs.aspose.com/medical/net/developer-guide/dicom-networking/">руководстве по сетевому взаимодействию DICOM</a>.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      Отправка исследования в PACS с помощью C‑STORE — C#
+      Отправка исследования в PACS с помощью C-STORE - C#
      </h3>
      <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("study.dcm");
 
@@ -539,11 +539,11 @@ await client.StopAsync();</code></pre>
      Клиент и сервер DICOMweb
     </h2>
     <p>
-     Облачные сервисы визуализации и современные архивы предоставляют DICOM через HTTP. Клиент DICOMweb в Aspose.Medical for .NET оборачивает каждую стандартную транзакцию в типизированный метод: поиск QIDO‑RS, получение исследований, серий, экземпляров, кадров, отрисованных изображений и миниатюр WADO‑RS, загрузка STOW‑RS, WADO‑URI, а также сервисы списка работ, шагов процедуры и подтверждения хранения. Он работает на вашем собственном <code>HttpClient</code>, поэтому аутентификация и TLS остаются там, где их конфигурирует приложение, а результаты приходят в виде тех же наборов данных и файлов, с которыми работает остальная библиотека. Та же библиотека реализует серверную часть: она обрабатывает протоколы QIDO‑RS, WADO‑RS, STOW‑RS и сервисы рабочего процесса, а ваш код подключает хранилище. См. страницы <a href="/medical/net/dicomweb-client/">клиента DICOMweb</a> и <a href="/medical/net/dicomweb-server/">сервера DICOMweb</a>.
+     Облачные сервисы визуализации и современные архивы предоставляют доступ к DICOM по HTTP. Клиент DICOMweb в Aspose.Medical for .NET инкапсулирует каждую стандартную транзакцию в типизированный метод: поиск QIDO-RS, получение исследований, серий, экземпляров, кадров, отрендеренных изображений и миниатюр через WADO-RS, загрузку STOW-RS, WADO-URI, а также сервисы рабочего списка, шагов процедуры и подтверждения хранения. Он работает поверх вашего собственного <code>HttpClient</code>, поэтому аутентификация и TLS остаются там, где их настраивает ваше приложение, а результаты поступают в виде тех же наборов данных и файлов, с которыми работает остальная часть библиотеки. Та же библиотека реализует и серверную сторону: она обрабатывает протокол QIDO-RS, WADO-RS, STOW-RS и сервисов рабочих процессов, а ваш код подключает хранилище. См. страницы <a href="/medical/net/dicomweb-client/">клиент DICOMweb</a> и <a href="/medical/net/dicomweb-server/">сервер DICOMweb</a>.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      Поиск исследований на DICOMweb‑сервере — C#
+      Поиск исследований на сервере DICOMweb - C#
      </h3>
      <pre><code class="cs">using HttpClient http = new HttpClient();
 
@@ -565,14 +565,14 @@ await foreach (Dataset study in studies)
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     Большие DICOM‑файлы без большой памяти
+     Большие файлы DICOM без больших затрат памяти
     </h2>
     <p>
-     Слайдовые изображения полного размера, длинные серии и многокадровые исследования не помещаются полностью в памяти. Aspose.Medical for .NET позволяет задавать, какая часть файла загружается: читать всё, откладывать элементы, превышающие порог размера, до их обращения, или пропускать их и работать только с метаданными. Чтение из потока или канала и запись тем же способом поддерживают постоянное перемещение данных вместо их накопления. <a href="https://docs.aspose.com/medical/net/developer-guide/open-dicom-file/memory-management/">Руководство по управлению памятью</a> объясняет компромиссы.
+     Полнослайдовые изображения (whole slide images), длинные серии и многокадровые исследования не помещаются в памяти. Aspose.Medical for .NET позволяет решать, какая часть файла загружается: читать все целиком, откладывать загрузку элементов сверх заданного порога размера до обращения к ним или пропускать их и работать только с метаданными. Чтение из потока или канала и запись обратно тем же способом обеспечивают непрерывную передачу данных без их накопления. Компромиссы и подходы описаны в <a href="https://docs.aspose.com/medical/net/developer-guide/open-dicom-file/memory-management/">руководстве по управлению памятью</a>.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      Чтение метаданных без пиксельных данных — C#
+      Чтение метаданных без пиксельных данных - C#
      </h3>
      <pre><code class="cs">// Elements larger than the threshold are not loaded into memory
 DicomFile metadataOnly = DicomFile.Open(
@@ -591,10 +591,10 @@ string? patientName = metadataOnly.Dataset.GetSingleValueOrDefault(Tag.PatientNa
 {{< /blocks/products/pf/main-container >}}
 
 {{< blocks/products/pf/support-learning-resources >}}
-{{< blocks/products/pf/slr-tab tabTitle="Учебные ресурсы" tabId="resources" >}}
+{{< blocks/products/pf/slr-tab tabTitle="Обучающие ресурсы" tabId="resources" >}}
 {{< blocks/products/pf/slr-element name="Документация" href="https://docs.aspose.com/medical/net/" >}}
 {{< blocks/products/pf/slr-element name="Руководство разработчика" href="https://docs.aspose.com/medical/net/developer-guide/" >}}
-{{< blocks/products/pf/slr-element name="Справочники API" href="https://reference.aspose.com/medical/net/" >}}
+{{< blocks/products/pf/slr-element name="Справочник API" href="https://reference.aspose.com/medical/net/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 
 {{< blocks/products/pf/slr-tab tabTitle="Поддержка продукта" tabId="support" >}}

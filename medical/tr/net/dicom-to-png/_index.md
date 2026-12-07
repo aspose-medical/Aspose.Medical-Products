@@ -1,182 +1,228 @@
 ---
-title: C# .NET'te DICOM'i PNG'ye Dönüştür | Aspose.Medical
+title: C# .NET'te DICOM'u PNG'ye Dönüştürme | Aspose.Medical
 weight: 11000
-description: C# .NET'te DICOM görüntülerini piksel verisine, kayıpsız kalite, pencere/seviye kontrolü ve çoklu çerçeve desteğiyle işleyin. Aspose.Medical API ile tam DICOM LUT boru hattını kullanın ve PNG olarak kaydedin.
+description: C#'ta DICOM'u PNG'ye dönüştürün. Kendi CT pencerenizle, açık veya kapalı katmanlarla (overlays) ve çok kareli bir görüntünün her karesi için bir dosya olacak şekilde işlenen karenin gri tonlamalı veya renkli kayıpsız PNG dosyalarını oluşturun.
+aliases:
+  - /net/dicom-to-tiff/
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}
 
-{{< blocks/products/pf/upper-banner h1=".NET C#'ta DICOM'i PNG'ye Dönüştür" h2="DICOM görüntülerini tam gri ton boru hattı desteğiyle ham piksel verisine işleyin. Pencere/seviye kontrolü, overlay işleme ve çoklu çerçeve işleme ile görüntü kalitesini koruyun. Herhangi bir .NET görüntüleme kütüphanesi kullanarak kayıpsız PNG olarak kaydedin." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
+{{< blocks/products/pf/upper-banner h1=".NET C#'ta DICOM'u PNG'ye Dönüştürme" h2="DICOM karelerini tek bir çağrıyla kayıpsız PNG dosyaları olarak kaydedin. Gri tonlamalı bir kare gri tonlamalı PNG olur ve kütüphane başka hiçbir görüntüleme kütüphanesi olmadan dosyayı yazar." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
 
 {{< blocks/products/pf/main-container pfName="Aspose.Medical" subTitlepfName="for .NET" >}}
 
-{{< blocks/products/pf/feature-page-section h2="DICOM'dan PNG'ye Dönüştürme">}}
+{{< blocks/products/pf/feature-page-section h2="Tek Çağrıda DICOM'dan PNG'ye">}}
 
-<p><strong>Aspose.Medical for .NET</strong> DICOM görüntülerini standart DICOM gri ton boru hattı (Modality LUT, VOI LUT, Presentation LUT, Output LUT) aracılığıyla işleyerek doğru pencereleme yapılmış BGRA32 piksel verisi üretir. PNG kayıpsız bir format olduğu için sıkıştırma artefaktları olmadan görüntü kalitesinin korunması gereken durumlarda tercih edilen seçenektir — tanısal inceleme, arşivleme ve araştırma kullanım senaryoları için esastır.</p>
-
-<p>Oluşturulan çıktı bir <code>IRawImage</code> &mdash; <code>Width</code>, <code>Height</code> ve bir <code>Pixels</code> dizisi içeren BGRA32 piksel tamponudur. Bu piksel verisini <code>System.Drawing</code>, <code>SkiaSharp</code> veya <code>ImageSharp</code> gibi herhangi bir .NET görüntüleme kütüphanesi kullanarak PNG olarak kaydedebilirsiniz.</p>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="C#'ta DICOM'i Piksel Verisine İşleyin">}}
-
-<p>Bir DICOM dosyasını yükleyin, istenen çerçeveyi işleyin ve piksel verisine erişin:</p>
+<p><strong>Aspose.Medical for .NET</strong>, bir DICOM karesini işler ve tek bir yöntem olan <code>DicomFile.SaveImage</code> ile PNG dosyası olarak yazar. PNG kodlayıcı 26.11 sürümünden beri kütüphanenin bir parçasıdır; bu nedenle dönüştürme işlemi için <code>System.Drawing</code>, SkiaSharp veya ImageSharp gerekmez.</p>
 
 <div class="codeblock" id="code">
- <h3>DICOM Görüntüsünü İşle - C#</h3>
+ <h3>Bir DICOM dosyasını PNG'ye dönüştürme - C#</h3>
  <pre><code class="cs">using Aspose.Medical.Dicom;
-using Aspose.Medical.Imaging;
 
-// Load a DICOM file
-DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
+DicomFile dicomFile = DicomFile.Open("ct_slice.dcm");
 
-// Render the first frame (index 0) through the full LUT pipeline
-IRawImage image = dicomFile.RenderImage(0);
-
-// Access the rendered pixel data
-int width = image.Width;
-int height = image.Height;
-Bgra32[] pixels = image.Pixels; // BGRA32 pixel buffer</code></pre>
+// Render the first frame and save it as a PNG file
+dicomFile.SaveImage("ct_slice.png");</code></pre>
 </div>
 
-<p><code>RenderImage</code> yöntemi, DICOM veri kümesinde saklanan pencere/seviye değerlerini ve LUT parametrelerini otomatik olarak uygular.</p>
+<p>PNG kayıpsızdır; bu nedenle dosya tam olarak işleyicinin ürettiği pikselleri içerir: ince yapıların etrafında blok bozulmaları olmaz, katman metinleri keskin kalır ve görüntü analizi için temiz kenarlar elde edilir. Renksiz bir kare 8 bit gri tonlamalı PNG olarak, renkli bir kare (örneğin renkli Doppler ultrason veya bir fotoğraf) ise 8 bit RGB PNG olarak yazılır.</p>
+
+<p>İşleyici, kütüphanenin desteklediği herhangi bir transfer syntax'ın piksel verilerini çözer, Modality LUT ve pencereyi uygular, fotometrik yorumlamayı (photometric interpretation) işler ve katmanları çizer. Aşağıdaki bölümlerde bu adımların her birinin nasıl kontrol edileceği gösterilmektedir.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="İşlenmiş Görüntüyü PNG Olarak Kaydet">}}
+{{< blocks/products/pf/feature-page-section h2="CT Pencerelerini PNG Olarak İşleme">}}
 
-<p><code>IRawImage</code>, herhangi bir .NET görüntüleme kütüphanesi kullanılarak kayıpsız PNG olarak kaydedilebilen ham BGRA32 piksel verisi sağlar. İşte <code>System.Drawing</code> kullanılarak bir örnek:</p>
+<p>Pencere, görünür hale gelecek değer aralığını seçer. Tek bir CT kesiti; yumuşak doku, akciğer ve kemik penceresiyle çok farklı görüntüler verir ve <code>RenderOptions.Window</code> kaydettiğiniz her dosya için pencereyi ayarlar:</p>
 
 <div class="codeblock" id="code">
- <h3>İşlenmiş DICOM çerçevesini PNG olarak kaydet - C#</h3>
- <pre><code class="cs">using System.Drawing;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-using Aspose.Medical.Dicom;
-using Aspose.Medical.Imaging;
-using Aspose.Medical.Imaging.PixelFormats;
+ <h3>Bir CT kesitini üç pencereyle PNG olarak kaydetme - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
 
-DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
-IRawImage image = dicomFile.RenderImage(0);
+DicomFile dicomFile = DicomFile.Open("ct_slice.dcm");
 
-// Create a Bitmap from the BGRA32 pixel data
-using var bitmap = new Bitmap(image.Width, image.Height, PixelFormat.Format32bppArgb);
-var bitmapData = bitmap.LockBits(
-    new Rectangle(0, 0, image.Width, image.Height),
-    ImageLockMode.WriteOnly,
-    PixelFormat.Format32bppArgb);
-
-// Copy BGRA32 pixels to the bitmap
-MemoryMarshal.AsBytes(image.Pixels.AsSpan())
-    .CopyTo(new Span&lt;byte&gt;(
-        (void*)bitmapData.Scan0,
-        bitmapData.Stride * bitmapData.Height));
-
-bitmap.UnlockBits(bitmapData);
-
-// Save as lossless PNG
-bitmap.Save("ct_scan.png", ImageFormat.Png);</code></pre>
+// VoiWindow(center, width), in Hounsfield units for CT
+dicomFile.SaveImage("soft_tissue.png", options: new RenderOptions { Window = new VoiWindow(40, 400) });
+dicomFile.SaveImage("lung.png", options: new RenderOptions { Window = new VoiWindow(-600, 1500) });
+dicomFile.SaveImage("bone.png", options: new RenderOptions { Window = new VoiWindow(400, 1800) });</code></pre>
 </div>
 
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Özel Pencere/Seviye">}}
-
-<p>Pencere Merkezi ve Pencere Genişliği ayarlanarak hangi piksel değer aralığının işleneceği kontrol edilir. Farklı pencere ayarları, aynı DICOM verisinden farklı anatomik yapıların ortaya çıkmasını sağlar:</p>
-
-<div class="codeblock" id="code">
- <h3>Özel pencere/seviye ile işleyin - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
-
-// Soft tissue window
-var softTissue = new GrayscaleRenderOptions
-{
-    WindowCenter = 40,
-    WindowWidth = 400
-};
-IRawImage softTissueImage = dicomFile.RenderImage(softTissue, 0);
-
-// Bone window
-var bone = new GrayscaleRenderOptions
-{
-    WindowCenter = 400,
-    WindowWidth = 1800
-};
-IRawImage boneImage = dicomFile.RenderImage(bone, 0);</code></pre>
-</div>
-
-<p><code>GrayscaleRenderOptions</code> sınıfı, render boru hattı üzerinde tam kontrol sağlamak için <code>RescaleSlope</code>, <code>RescaleIntercept</code>, <code>Invert</code> ve <code>BitDepth</code> özelliklerini de sunar.</p>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Çoklu Çerçeve DICOM İşleme">}}
-
-<p>CT, MRI ve ultrason DICOM dosyaları genellikle birden çok çerçeve (dilim) içerir. Tüm çerçeveleri piksel verisine işleyin:</p>
-
-<div class="codeblock" id="code">
- <h3>Çoklu çerçeveli DICOM'dan tüm çerçeveleri işleyin - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("ct_series.dcm");
-
-int totalFrames = dicomFile.NumberOfFrames;
-
-// Render each frame to pixel data
-for (int i = 0; i < totalFrames; i++)
-{
-    IRawImage image = dicomFile.RenderImage(i);
-    Console.WriteLine($"Frame {i}: {image.Width}x{image.Height}");
-
-    // Save each frame as PNG using your preferred imaging library
-}</code></pre>
-</div>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Üst Bilgi Kontrolü">}}
-
-<p>DICOM görüntüleri, açıklamalar, ölçümler veya ilgi bölgeleri içeren overlay (üst bilgi) düzlemlerine sahip olabilir. İşleme sırasında overlay görünürlüğünü ve rengini kontrol edin:</p>
-
-<div class="codeblock" id="code">
- <h3>Overlay'li ve overlay'siz işleyin - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("xray_with_overlays.dcm");
-
-// Render with overlays visible (default)
-var withOverlays = new RenderOptions
-{
-    ShowOverlays = true,
-    OverlayColor = Bgra32.White
-};
-IRawImage imageWithOverlays = dicomFile.RenderImage(withOverlays, 0);
-
-// Render without overlays for a clean image
-var noOverlays = new RenderOptions { ShowOverlays = false };
-IRawImage cleanImage = dicomFile.RenderImage(noOverlays, 0);</code></pre>
-</div>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Tıbbi Görüntülerde PNG vs JPG">}}
-
-<p>PNG ile JPG arasında seçim, kullanım senaryosuna bağlıdır:</p>
+<p>Radyoloji yazılımlarının CT için yaygın olarak sunduğu pencere ayarları:</p>
 
 <table class="table table-bordered">
 <thead>
 <tr>
-<th>Özellik</th>
+<th>Doku</th>
+<th>Window Center</th>
+<th>Window Width</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Yumuşak doku</td><td>40</td><td>400</td></tr>
+<tr><td>Akciğer</td><td>&minus;600</td><td>1500</td></tr>
+<tr><td>Kemik</td><td>400</td><td>1800</td></tr>
+<tr><td>Beyin</td><td>40</td><td>80</td></tr>
+<tr><td>Karaciğer</td><td>60</td><td>150</td></tr>
+<tr><td>Mediyasten</td><td>50</td><td>350</td></tr>
+</tbody>
+</table>
+
+<p>Pencere, Modality LUT'tan sonra uygulanır; bu nedenle merkez ve genişlik, dosyanın Window Center özniteliğinin birimlerindedir. <code>VoiWindow</code>'un üçüncü bir argümanı DICOM standardının işlevini seçer: <code>VoiLutFunction.Linear</code> (varsayılan), <code>LinearExact</code> veya <code>Sigmoid</code>. Pencere yalnızca gri tonlamalı görüntüleri değiştirir.</p>
+
+<p>Bir dosya kendi içinde birden fazla pencere saklayabilir. <code>WindowIndex</code> bunlardan birini konumuna göre seçer:</p>
+
+<div class="codeblock" id="code">
+ <h3>DICOM dosyasında saklanan ikinci pencereyi kullanma - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
+
+DicomFile dicomFile = DicomFile.Open("ct_slice.dcm");
+
+// Zero-based index of the stored Window Center and Window Width pair
+RenderOptions options = new() { WindowIndex = 1 };
+
+dicomFile.SaveImage("second_window.png", options: options);</code></pre>
+</div>
+
+<p>Dosya o dizinde hiçbir pencere saklamıyorsa işleme sırasında <code>MedicalApiException</code> fırlatılır. Bu seçenekler olmadan işleyici, VOI LUT'u veya dosyanın ilk penceresini kullanır. Dosya ikisini de saklamıyorsa, 8'den fazla saklanan bite sahip bir görüntü, karenin en küçük değerinden en büyük değerine kadar işlenir.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="DICOM Katmanlarını (Overlays) Gösterme veya Gizleme">}}
+
+<p>Katman düzlemleri (overlay planes) açıklamaları, ölçümleri ve ilgi alanlarını (ROI) taşır. İşleyici bunları varsayılan olarak beyaz renkte çizer. Görüntü analizi için bunları gizleyin veya görüntü üzerinde öne çıkan bir renk seçin:</p>
+
+<div class="codeblock" id="code">
+ <h3>Katmanlı ve katmansız olarak DICOM'u PNG'ye dönüştürme - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
+using Aspose.Medical.Imaging.Pixels;
+
+DicomFile dicomFile = DicomFile.Open("xray_with_overlays.dcm");
+
+// A clean image without overlays
+dicomFile.SaveImage("clean.png", options: new RenderOptions { ShowOverlays = false });
+
+// Overlays in yellow: red 255, green 255, blue 0
+dicomFile.SaveImage("annotated.png", options: new RenderOptions { OverlayColor = new Bgra32(255, 255, 0) });</code></pre>
+</div>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="Çok Kareli Bir DICOM Dosyasını PNG Dosyalarına Dönüştürme">}}
+
+<p><code>SaveImages</code> her kare için bir PNG yazar. Asenkron sürüm, uzun bir serinin veya bir servisin ihtiyaç duyduğu bir iptal belirteci (cancellation token) alır:</p>
+
+<div class="codeblock" id="code">
+ <h3>Bir DICOM dosyasının her karesini PNG olarak kaydetme - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+
+static async Task ExportFramesAsync(string dicomPath, string folder, CancellationToken cancellationToken)
+{
+    DicomFile dicomFile = await DicomFile.OpenAsync(dicomPath, cancellationToken: cancellationToken);
+
+    Directory.CreateDirectory(folder);
+
+    // 120 frames give frame-001.png to frame-120.png
+    IReadOnlyList&lt;string&gt; files = await dicomFile.SaveImagesAsync(Path.Combine(folder, "frame.png"), cancellationToken: cancellationToken);
+
+    Console.WriteLine($"{files.Count} PNG files written to {folder}");
+}</code></pre>
+</div>
+
+<p>Dosyalar her seferinde bir kare olacak şekilde yazılır. Tek bir kareyi dönüştürmek için sıfır tabanlı diziniyle <code>SaveImage</code> yöntemini çağırın: <code>dicomFile.SaveImage("frame_10.png", frameIndex: 9)</code>.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="PNG Sıkıştırma Düzeyi ve Renk Türü">}}
+
+<p>PNG'nin nasıl yazılacağını değiştirmek için bir <code>PngImageEncoder</code> geçirin. Pikseller her sıkıştırma düzeyinde aynıdır; yalnızca dosya boyutu ve süre değişir.</p>
+
+<div class="codeblock" id="code">
+ <h3>Kodlayıcı ayarlarıyla bir DICOM karesini PNG olarak kaydetme - C#</h3>
+ <pre><code class="cs">using System.IO.Compression;
+using Aspose.Medical.Dicom;
+using Aspose.Medical.Imaging.Codecs;
+
+DicomFile dicomFile = DicomFile.Open("mammogram.dcm");
+
+PngImageEncoder encoder = new()
+{
+    // Optimal is the default; Fastest and NoCompression trade size for speed
+    CompressionLevel = CompressionLevel.SmallestSize,
+
+    // Always write RGB, also for a grayscale frame
+    DetectGrayscale = false
+};
+
+dicomFile.SaveImage("mammogram.png", encoder: encoder);</code></pre>
+</div>
+
+<p>Gri tonlamalı kareler için tek kanallı PNG dosyaları elde etmek üzere <code>DetectGrayscale</code> değerini varsayılan <code>true</code> ayarında bırakın. İşlem hattınızın bir sonraki adımı her dosya için RGB girişi bekliyorsa bunu <code>false</code> olarak ayarlayın.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="Bir Kez İşleyin, Birden Fazla Formatta Kaydedin">}}
+
+<p><code>SaveImage</code> her çağrıda kareyi işler. Tek bir kareye birden fazla formatta ihtiyaç duyulduğunda, kareyi <code>RenderImage</code> ile bir kez işleyin ve görüntüyü istediğiniz sıklıkta kaydedin:</p>
+
+<div class="codeblock" id="code">
+ <h3>İşlenen bir kareyi PNG, JPG ve JPEG XL olarak kaydetme - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Imaging;
+using Aspose.Medical.Imaging.Codecs;
+using Aspose.Medical.Imaging.Pixels;
+
+DicomFile dicomFile = DicomFile.Open("chest_xray.dcm");
+
+// Render the first frame once
+using PixelImage&lt;Bgra32&gt; image = dicomFile.RenderImage(0);
+
+// Lossless PNG; the format is taken from the extension
+image.Save("chest_xray.png");
+
+// A small JPG preview of the same pixels
+image.Save("chest_xray_preview.jpg", new JpegImageEncoder { Quality = 70 });
+
+// Lossless JPEG XL
+image.Save("chest_xray.jxl", new JpegXlImageEncoder { Lossless = true });</code></pre>
+</div>
+
+<p>Aynı çağrı <code>.bmp</code> dosyalarını da yazar. İşlenen görüntü ayrıca, kendi kodunuzun pikseller üzerinde çalışması gereken durumlar için <code>CopyPixelsTo</code> ve <code>AccessPixelRows</code> aracılığıyla piksellerine doğrudan erişim sağlar.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="PNG Dosyası Neler İçerir?">}}
+
+<p>PNG, bir görüntüleyicinin seçilen pencereyle gösterdiği görüntü olan işlenmiş karenin kayıpsız bir kopyasıdır. Örnek başına 8 bite sahiptir. Bir CT, MR veya röntgen görüntüsü 12 veya 16 bit saklar ve pencere dışındaki değerler PNG'de yer almaz. Dosyada ayrıca hasta veya çalışma (study) öznitelikleri ve şeffaflık da bulunmaz.</p>
+
+<p>Bu nedenle PNG; raporlar, yayınlar, eğitim dosyaları, web sayfaları ve 8 bitlik resimler üzerinde çalışan görüntü analizlerinin girdisi için uygundur. Örneğin Hounsfield birimlerindeki ölçümler için saklanan değerlerin kendisi gerektiğinde verileri DICOM'da tutun. <a href="/medical/net/dicom-transfer-syntax-conversion/">Transfer syntax dönüştürme sayfası</a>, tek bir bit bile kaybetmeden bir DICOM dosyasının nasıl küçültüleceğini gösterir.</p>
+
+<p>Lisans olmadan kütüphane değerlendirme modunda çalışır ve her görüntünün üzerine filigran çizer. Bir <a href="https://purchase.aspose.com/temporary-license">geçici lisans</a>, deneme süresince bunu kaldırır.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="DICOM Görüntüleri İçin PNG mi JPG mi?">}}
+
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Soru</th>
 <th>PNG</th>
 <th>JPG</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><strong>Sıkıştırma</strong></td><td>Kayıpsız</td><td>Kayıplı</td></tr>
-<tr><td><strong>Görüntü Kalitesi</strong></td><td>Piksel mükemmelliği &mdash; artefakt yok</td><td>Küçük sıkıştırma artefaktları olabilir</td></tr>
-<tr><td><strong>Dosya Boyutu</strong></td><td>Daha büyük (genellikle JPG'ye göre 2&ndash;10x)</td><td>Daha küçük</td></tr>
-<tr><td><strong>Şeffaflık</strong></td><td>Desteklenir (alfa kanalı)</td><td>Desteklenmez</td></tr>
-<tr><td><strong>En Uygun</strong></td><td>Tanısal inceleme, arşivleme, araştırma, overlay'ler</td><td>Web paylaşımı, küçük resimler, ön izlemeler</td></tr>
-<tr><td><strong>Düzenleyici</strong></td><td>Kalite kritik iş akışları için tercih edilir</td><td>Tanısal olmayan kullanım için kabul edilebilir</td></tr>
+<tr><td>İşlenen kare piksel piksel korunuyor mu?</td><td>Evet, PNG kayıpsızdır</td><td>Hayır, JPEG her kalitede kayıplıdır</td></tr>
+<tr><td>Dosya boyutu ne kadar?</td><td>Daha büyük</td><td>Daha küçük ve kaliteyi siz seçersiniz</td></tr>
+<tr><td>Gri tonlamalı bir kare tek kanalla mı saklanır?</td><td>Evet</td><td>Evet</td></tr>
+<tr><td>Nerede kullanıma uygundur?</td><td>Raporlar, yayınlar, görüntü analizi, ince metinli katmanlar</td><td>Küçük resimler (thumbnails), önizlemeler, web sayfaları</td></tr>
 </tbody>
 </table>
 
-<p>Aspose.Medical for .NET, her iki çıktı hedefi için aynı render boru hattını kullanır. <code>IRawImage</code> piksel verisi hedef formatından bağımsız olarak aynı kalır &mdash; format seçimi yalnızca görüntüleme kütüphaneniz tarafından gerçekleştirilen son kaydetme adımını etkiler.</p>
+<p>Her iki format da aynı işleyiciden gelir; bu nedenle bu sayfadaki pencere, katman ve görünüm penceresi (viewport) seçenekleri her ikisi için de çalışır. <a href="/medical/net/dicom-to-jpg/">DICOM'dan JPG'ye sayfası</a> JPEG kalite ayarlarını, küçük resimleri ve bir akışa (stream) yazmayı kapsar.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
@@ -185,7 +231,7 @@ IRawImage cleanImage = dicomFile.RenderImage(noOverlays, 0);</code></pre>
 {{< blocks/products/pf/support-learning-resources >}}
 {{< blocks/products/pf/slr-tab tabTitle="Öğrenme Kaynakları" tabId="resources" >}}
 {{< blocks/products/pf/slr-element name="Dokümantasyon" href="https://docs.aspose.com/medical/net/" >}}
-{{< blocks/products/pf/slr-element name="Kaynak Kodu" href="https://github.com/aspose-medical/Aspose.Medical-for-.NET" >}}
+{{< blocks/products/pf/slr-element name="Geliştirici Kılavuzu" href="https://docs.aspose.com/medical/net/developer-guide/converting-dicom-to-images/" >}}
 {{< blocks/products/pf/slr-element name="API Referansları" href="https://reference.aspose.com/medical/net/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 

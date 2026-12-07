@@ -1,203 +1,249 @@
 ---
 title: Konvertera DICOM till PNG i C# .NET | Aspose.Medical
 weight: 11000
-description: Rendera DICOM-bilder till pixeldata i C# .NET med förlustfri kvalitet, fönster/nivå-kontroll och stöd för flerbildssekvenser. Använd hela DICOM LUT-pipelinen med Aspose.Medical API och spara till PNG.
+description: Konvertera DICOM till PNG i C#. Förlustfria PNG-filer av den renderade bildrutan, i gråskala eller färg, med ditt eget CT-fönster, överlägg på eller av, och en fil per bildruta för en bild med flera bildrutor.
+aliases:
+  - /net/dicom-to-tiff/
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}
 
-{{< blocks/products/pf/upper-banner h1="Konvertera DICOM till PNG i .NET C#" h2="Rendera DICOM-bilder till rå pixeldata med full stöd för gråskalepipeline. Bevara bildkvaliteten med fönster/nivå-kontroll, overlay-rendering och flerbildsbehandling. Spara till förlustfri PNG med valfritt .NET-bildbibliotek." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
+{{< blocks/products/pf/upper-banner h1="Konvertera DICOM till PNG i .NET C#" h2="Spara DICOM-bildrutor som förlustfria PNG-filer i ett enda anrop. En gråskalebildruta blir en gråskale-PNG, och biblioteket skriver filen utan något annat bildbibliotek." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
 
 {{< blocks/products/pf/main-container pfName="Aspose.Medical" subTitlepfName="for .NET" >}}
 
-{{< blocks/products/pf/feature-page-section h2="DICOM till PNG-konvertering">}}
+{{< blocks/products/pf/feature-page-section h2="DICOM till PNG i ett anrop">}}
 
-<p><strong>Aspose.Medical for .NET</strong> renderar DICOM-bilder genom den standardiserade DICOM-gråskalepipen (Modality LUT, VOI LUT, Presentation LUT, Output LUT) för att producera korrekt fönsterställd BGRA32-pixeldata. PNG är ett förlustfritt format, vilket gör det till det föredragna valet när bildkvaliteten måste bevaras utan komprimeringsartefakter &mdash; viktigt för diagnostisk granskning, arkivering och forskningsändamål.</p>
-
-<p>Det renderade resultatet är ett <code>IRawImage</code> &mdash; en BGRA32-pixelbuffert med <code>Width</code>, <code>Height</code> och en <code>Pixels</code>-array. Du kan spara dessa pixeldata till PNG med valfritt .NET-bildbibliotek såsom <code>System.Drawing</code>, <code>SkiaSharp</code> eller <code>ImageSharp</code>.</p>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Rendera DICOM till pixeldata i C#">}}
-
-<p>Läs in en DICOM-fil, rendera den önskade ramen och få åtkomst till pixeldata:</p>
+<p><strong>Aspose.Medical for .NET</strong> renderar en DICOM-bildruta och skriver den som en PNG-fil med en enda metod, <code>DicomFile.SaveImage</code>. PNG-kodaren ingår i biblioteket sedan version 26.11, så konverteringen kräver varken <code>System.Drawing</code>, SkiaSharp eller ImageSharp.</p>
 
 <div class="codeblock" id="code">
- <h3>Rendera DICOM-bild - C#</h3>
+ <h3>Konvertera en DICOM-fil till PNG - C#</h3>
  <pre><code class="cs">using Aspose.Medical.Dicom;
-using Aspose.Medical.Imaging;
 
-// Load a DICOM file
-DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
+DicomFile dicomFile = DicomFile.Open("ct_slice.dcm");
 
-// Render the first frame (index 0) through the full LUT pipeline
-IRawImage image = dicomFile.RenderImage(0);
-
-// Access the rendered pixel data
-int width = image.Width;
-int height = image.Height;
-Bgra32[] pixels = image.Pixels; // BGRA32 pixel buffer</code></pre>
+// Render the first frame and save it as a PNG file
+dicomFile.SaveImage("ct_slice.png");</code></pre>
 </div>
 
-<p>Metoden <code>RenderImage</code> tillämpar automatiskt fönster/nivå-värden och LUT-parametrar som lagras i DICOM-datasetet.</p>
+<p>PNG är förlustfritt, så filen innehåller exakt de pixlar som renderaren producerade: inga blockartefakter runt fina strukturer, skarp överläggstext och rena kanter för bildanalys. En bildruta utan färg skrivs som en 8-bitars gråskale-PNG, och en färgbildruta, till exempel ett färgdopplerultraljud eller ett fotografi, som en 8-bitars RGB-PNG.</p>
+
+<p>Renderaren avkodar pixeldata för alla överföringssyntaxer som biblioteket stöder, tillämpar Modality LUT och fönstret, hanterar den fotometriska tolkningen och ritar överläggen. Avsnitten nedan visar hur du styr vart och ett av dessa steg.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="Spara renderad bild som PNG">}}
+{{< blocks/products/pf/feature-page-section h2="Rendera CT-fönster till PNG">}}
 
-<p><code>IRawImage</code> ger rå BGRA32-pixeldata som kan sparas till förlustfri PNG med valfritt .NET-bildbibliotek. Här är ett exempel med <code>System.Drawing</code>:</p>
+<p>Fönstret väljer det värdeintervall som blir synligt. Ett och samma CT-snitt ger mycket olika bilder med ett mjukdels-, ett lung- och ett benfönster, och <code>RenderOptions.Window</code> ställer in fönstret för varje fil du sparar:</p>
 
 <div class="codeblock" id="code">
- <h3>Spara renderad DICOM-ram som PNG - C#</h3>
- <pre><code class="cs">using System.Drawing;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-using Aspose.Medical.Dicom;
-using Aspose.Medical.Imaging;
-using Aspose.Medical.Imaging.PixelFormats;
+ <h3>Spara ett CT-snitt som PNG med tre fönster - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
 
-DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
-IRawImage image = dicomFile.RenderImage(0);
+DicomFile dicomFile = DicomFile.Open("ct_slice.dcm");
 
-// Create a Bitmap from the BGRA32 pixel data
-using var bitmap = new Bitmap(image.Width, image.Height, PixelFormat.Format32bppArgb);
-var bitmapData = bitmap.LockBits(
-    new Rectangle(0, 0, image.Width, image.Height),
-    ImageLockMode.WriteOnly,
-    PixelFormat.Format32bppArgb);
-
-// Copy BGRA32 pixels to the bitmap
-MemoryMarshal.AsBytes(image.Pixels.AsSpan())
-    .CopyTo(new Span&lt;byte&gt;(
-        (void*)bitmapData.Scan0,
-        bitmapData.Stride * bitmapData.Height));
-
-bitmap.UnlockBits(bitmapData);
-
-// Save as lossless PNG
-bitmap.Save("ct_scan.png", ImageFormat.Png);</code></pre>
+// VoiWindow(center, width), in Hounsfield units for CT
+dicomFile.SaveImage("soft_tissue.png", options: new RenderOptions { Window = new VoiWindow(40, 400) });
+dicomFile.SaveImage("lung.png", options: new RenderOptions { Window = new VoiWindow(-600, 1500) });
+dicomFile.SaveImage("bone.png", options: new RenderOptions { Window = new VoiWindow(400, 1800) });</code></pre>
 </div>
 
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Anpassat fönster/nivå">}}
-
-<p>Styr vilket intervall av pixelvärden som renderas genom att sätta Window Center och Window Width. Olika fönsterinställningar visar olika anatomiska strukturer från samma DICOM-data:</p>
-
-<div class="codeblock" id="code">
- <h3>Rendera med anpassat fönster/nivå - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
-
-// Soft tissue window
-var softTissue = new GrayscaleRenderOptions
-{
-    WindowCenter = 40,
-    WindowWidth = 400
-};
-IRawImage softTissueImage = dicomFile.RenderImage(softTissue, 0);
-
-// Bone window
-var bone = new GrayscaleRenderOptions
-{
-    WindowCenter = 400,
-    WindowWidth = 1800
-};
-IRawImage boneImage = dicomFile.RenderImage(bone, 0);</code></pre>
-</div>
-
-<p>Klassen <code>GrayscaleRenderOptions</code> exponerar även egenskaperna <code>RescaleSlope</code>, <code>RescaleIntercept</code>, <code>Invert</code> och <code>BitDepth</code> för full kontroll över renderingspipen.</p>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Rendering av flerbilds-DICOM">}}
-
-<p>DICOM-filer från CT, MRI och ultraljud innehåller ofta flera ramar (skivor). Rendera alla ramar till pixeldata:</p>
-
-<div class="codeblock" id="code">
- <h3>Rendera alla ramar från flerbilds-DICOM - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("ct_series.dcm");
-
-int totalFrames = dicomFile.NumberOfFrames;
-
-// Render each frame to pixel data
-for (int i = 0; i < totalFrames; i++)
-{
-    IRawImage image = dicomFile.RenderImage(i);
-    Console.WriteLine($"Frame {i}: {image.Width}x{image.Height}");
-
-    // Save each frame as PNG using your preferred imaging library
-}</code></pre>
-</div>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Overlay‑kontroll">}}
-
-<p>DICOM-bilder kan innehålla overlay-plantor med anteckningar, mätningar eller intresseområden. Styr overlay‑synlighet och färg vid rendering:</p>
-
-<div class="codeblock" id="code">
- <h3>Rendera med och utan overlay - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("xray_with_overlays.dcm");
-
-// Render with overlays visible (default)
-var withOverlays = new RenderOptions
-{
-    ShowOverlays = true,
-    OverlayColor = Bgra32.White
-};
-IRawImage imageWithOverlays = dicomFile.RenderImage(withOverlays, 0);
-
-// Render without overlays for a clean image
-var noOverlays = new RenderOptions { ShowOverlays = false };
-IRawImage cleanImage = dicomFile.RenderImage(noOverlays, 0);</code></pre>
-</div>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="PNG vs JPG för medicinska bilder">}}
-
-<p>Valet mellan PNG och JPG beror på användningsfallet:</p>
+<p>Fönsterinställningar som radiologiprogramvara vanligtvis erbjuder för CT:</p>
 
 <table class="table table-bordered">
 <thead>
 <tr>
-<th>Egenskap</th>
+<th>Vävnad</th>
+<th>Window Center</th>
+<th>Window Width</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Mjukdelar</td><td>40</td><td>400</td></tr>
+<tr><td>Lunga</td><td>&minus;600</td><td>1500</td></tr>
+<tr><td>Ben</td><td>400</td><td>1800</td></tr>
+<tr><td>Hjärna</td><td>40</td><td>80</td></tr>
+<tr><td>Lever</td><td>60</td><td>150</td></tr>
+<tr><td>Mediastinum</td><td>50</td><td>350</td></tr>
+</tbody>
+</table>
+
+<p>Fönstret tillämpas efter Modality LUT, så mittpunkt och bredd anges i samma enheter som filens Window Center-attribut. Ett tredje argument till <code>VoiWindow</code> väljer funktionen i DICOM-standarden: <code>VoiLutFunction.Linear</code> (standard), <code>LinearExact</code> eller <code>Sigmoid</code>. Fönstret ändrar endast gråskalebilder.</p>
+
+<p>En fil kan lagra flera egna fönster. <code>WindowIndex</code> väljer ett av dem utifrån dess position:</p>
+
+<div class="codeblock" id="code">
+ <h3>Använd det andra fönstret som lagras i DICOM-filen - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
+
+DicomFile dicomFile = DicomFile.Open("ct_slice.dcm");
+
+// Zero-based index of the stored Window Center and Window Width pair
+RenderOptions options = new() { WindowIndex = 1 };
+
+dicomFile.SaveImage("second_window.png", options: options);</code></pre>
+</div>
+
+<p>Renderingen kastar <code>MedicalApiException</code> om filen inte lagrar något fönster vid det indexet. Utan dessa alternativ använder renderaren VOI LUT eller det första fönstret i filen. När filen inte lagrar någotdera renderas en bild med fler än 8 lagrade bitar från bildrutans lägsta till högsta värde.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="Visa eller dölj DICOM-överlägg">}}
+
+<p>Överläggsplan bär anteckningar, mätningar och intresseområden. Renderaren ritar dem i vitt som standard. Dölj dem för bildanalys, eller välj en färg som syns tydligt på bilden:</p>
+
+<div class="codeblock" id="code">
+ <h3>Konvertera DICOM till PNG med och utan överlägg - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
+using Aspose.Medical.Imaging.Pixels;
+
+DicomFile dicomFile = DicomFile.Open("xray_with_overlays.dcm");
+
+// A clean image without overlays
+dicomFile.SaveImage("clean.png", options: new RenderOptions { ShowOverlays = false });
+
+// Overlays in yellow: red 255, green 255, blue 0
+dicomFile.SaveImage("annotated.png", options: new RenderOptions { OverlayColor = new Bgra32(255, 255, 0) });</code></pre>
+</div>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="Konvertera en DICOM-fil med flera bildrutor till PNG-filer">}}
+
+<p><code>SaveImages</code> skriver en PNG per bildruta. Den asynkrona versionen tar en cancellation token, vilket behövs för en lång serie eller en tjänst:</p>
+
+<div class="codeblock" id="code">
+ <h3>Spara varje bildruta i en DICOM-fil som PNG - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+
+static async Task ExportFramesAsync(string dicomPath, string folder, CancellationToken cancellationToken)
+{
+    DicomFile dicomFile = await DicomFile.OpenAsync(dicomPath, cancellationToken: cancellationToken);
+
+    Directory.CreateDirectory(folder);
+
+    // 120 frames give frame-001.png to frame-120.png
+    IReadOnlyList&lt;string&gt; files = await dicomFile.SaveImagesAsync(Path.Combine(folder, "frame.png"), cancellationToken: cancellationToken);
+
+    Console.WriteLine($"{files.Count} PNG files written to {folder}");
+}</code></pre>
+</div>
+
+<p>Filerna skrivs en bildruta i taget. För att konvertera en enskild bildruta anropar du <code>SaveImage</code> med dess nollbaserade index: <code>dicomFile.SaveImage("frame_10.png", frameIndex: 9)</code>.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="PNG-komprimeringsnivå och färgtyp">}}
+
+<p>Skicka med en <code>PngImageEncoder</code> för att ändra hur PNG-filen skrivs. Pixlarna är desamma vid varje komprimeringsnivå; endast filstorleken och tiden skiljer sig åt.</p>
+
+<div class="codeblock" id="code">
+ <h3>Spara en DICOM-bildruta som PNG med kodarinställningar - C#</h3>
+ <pre><code class="cs">using System.IO.Compression;
+using Aspose.Medical.Dicom;
+using Aspose.Medical.Imaging.Codecs;
+
+DicomFile dicomFile = DicomFile.Open("mammogram.dcm");
+
+PngImageEncoder encoder = new()
+{
+    // Optimal is the default; Fastest and NoCompression trade size for speed
+    CompressionLevel = CompressionLevel.SmallestSize,
+
+    // Always write RGB, also for a grayscale frame
+    DetectGrayscale = false
+};
+
+dicomFile.SaveImage("mammogram.png", encoder: encoder);</code></pre>
+</div>
+
+<p>Lämna <code>DetectGrayscale</code> på standardvärdet <code>true</code> för att få enkanaliga PNG-filer för gråskalebildrutor. Ställ in det på <code>false</code> när nästa steg i din pipeline förväntar sig RGB-indata för varje fil.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="Rendera en gång, spara i flera format">}}
+
+<p><code>SaveImage</code> renderar bildrutan vid varje anrop. När en bildruta behövs i flera format renderar du den en gång med <code>RenderImage</code> och sparar bilden så många gånger du behöver:</p>
+
+<div class="codeblock" id="code">
+ <h3>Spara en renderad bildruta som PNG, JPG och JPEG XL - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Imaging;
+using Aspose.Medical.Imaging.Codecs;
+using Aspose.Medical.Imaging.Pixels;
+
+DicomFile dicomFile = DicomFile.Open("chest_xray.dcm");
+
+// Render the first frame once
+using PixelImage&lt;Bgra32&gt; image = dicomFile.RenderImage(0);
+
+// Lossless PNG; the format is taken from the extension
+image.Save("chest_xray.png");
+
+// A small JPG preview of the same pixels
+image.Save("chest_xray_preview.jpg", new JpegImageEncoder { Quality = 70 });
+
+// Lossless JPEG XL
+image.Save("chest_xray.jxl", new JpegXlImageEncoder { Lossless = true });</code></pre>
+</div>
+
+<p>Samma anrop skriver <code>.bmp</code>-filer. Den renderade bilden ger också direkt åtkomst till sina pixlar via <code>CopyPixelsTo</code> och <code>AccessPixelRows</code>, för de fall där din egen kod arbetar med dem.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="Vad PNG-filen innehåller">}}
+
+<p>PNG-filen är en förlustfri kopia av den renderade bildrutan, det vill säga den bild som en visare visar med det valda fönstret. Den har 8 bitar per sampel. En CT-, MR- eller röntgenbild lagrar 12 eller 16 bitar, och värdena utanför fönstret finns inte med i PNG-filen. Filen saknar också patient- eller studieattribut och har ingen transparens.</p>
+
+<p>Av den anledningen passar PNG för rapporter, publikationer, utbildningsmaterial, webbsidor och som indata för bildanalys som arbetar med 8-bitarsbilder. När de lagrade värdena i sig behövs, till exempel för mätningar i Hounsfield-enheter, bör du behålla data i DICOM. På <a href="/medical/net/dicom-transfer-syntax-conversion/">sidan för konvertering av överföringssyntax</a> visas hur du gör en DICOM-fil mindre utan att förlora en enda bit.</p>
+
+<p>Utan licens körs biblioteket i utvärderingsläge och ritar en vattenstämpel på varje bild. En <a href="https://purchase.aspose.com/temporary-license">tillfällig licens</a> tar bort den under en testperiod.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="PNG eller JPG för DICOM-bilder">}}
+
+<table class="table table-bordered">
+<thead>
+<tr>
+<th>Fråga</th>
 <th>PNG</th>
 <th>JPG</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><strong>Kompression</strong></td><td>Förlustfri</td><td>Med förlust</td></tr>
-<tr><td><strong>Bildkvalitet</strong></td><td>Pixelperfekt &mdash; inga artefakter</td><td>Mindre komprimeringsartefakter möjliga</td></tr>
-<tr><td><strong>Filstorlek</strong></td><td>Större (vanligtvis 2&ndash;10× vs JPG)</td><td>Mindre</td></tr>
-<tr><td><strong>Transparens</strong></td><td>Stöds (alfa‑kanal)</td><td>Stöds ej</td></tr>
-<tr><td><strong>Bäst för</strong></td><td>Diagnostisk granskning, arkivering, forskning, overlay</td><td>Webbdelning, miniatyrbilder, förhandsgranskningar</td></tr>
-<tr><td><strong>Regulatorisk</strong></td><td>Föredras för kvalitetkritiska arbetsflöden</td><td>Acceptabelt för icke-diagnostisk användning</td></tr>
+<tr><td>Behålls den renderade bildrutan pixel för pixel?</td><td>Ja, PNG är förlustfritt</td><td>Nej, JPEG är förlustgivande vid varje kvalitetsnivå</td></tr>
+<tr><td>Hur stor är filen?</td><td>Större</td><td>Mindre, och du väljer kvaliteten</td></tr>
+<tr><td>Lagras en gråskalebildruta med en kanal?</td><td>Ja</td><td>Ja</td></tr>
+<tr><td>Var passar det bäst?</td><td>Rapporter, publikationer, bildanalys, överlägg med fin text</td><td>Miniatyrer, förhandsvisningar, webbsidor</td></tr>
 </tbody>
 </table>
 
-<p>Aspose.Medical for .NET använder samma renderingspipeline för båda målformaten. <code>IRawImage</code>-pixeldata är identiska oavsett målformat &mdash; val av format påverkar endast det sista sparsteget som utförs av ditt bildbibliotek.</p>
+<p>Båda formaten kommer från samma renderare, så alternativen för fönster, överlägg och visningsområde på den här sidan fungerar för båda. <a href="/medical/net/dicom-to-jpg/">Sidan för DICOM till JPG</a> täcker JPEG-kvalitetsinställningar, miniatyrer och skrivning till en ström.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
 {{< /blocks/products/pf/main-container >}}
 
 {{< blocks/products/pf/support-learning-resources >}}
-{{< blocks/products/pf/slr-tab tabTitle="Lärresurser" tabId="resources" >}}
+{{< blocks/products/pf/slr-tab tabTitle="Utbildningsresurser" tabId="resources" >}}
 {{< blocks/products/pf/slr-element name="Dokumentation" href="https://docs.aspose.com/medical/net/" >}}
-{{< blocks/products/pf/slr-element name="Källkod" href="https://github.com/aspose-medical/Aspose.Medical-for-.NET" >}}
-{{< blocks/products/pf/slr-element name="API‑referenser" href="https://reference.aspose.com/medical/net/" >}}
+{{< blocks/products/pf/slr-element name="Utvecklarguide" href="https://docs.aspose.com/medical/net/developer-guide/converting-dicom-to-images/" >}}
+{{< blocks/products/pf/slr-element name="API-referenser" href="https://reference.aspose.com/medical/net/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 
 {{< blocks/products/pf/slr-tab tabTitle="Produktsupport" tabId="support" >}}
-{{< blocks/products/pf/slr-element name="Gratis support" href="https://forum.aspose.com/c/medical" >}}
+{{< blocks/products/pf/slr-element name="Kostnadsfri support" href="https://forum.aspose.com/c/medical" >}}
 {{< blocks/products/pf/slr-element name="Betald support" href="https://helpdesk.aspose.com/" >}}
 {{< blocks/products/pf/slr-element name="Blogg" href="https://blog.aspose.com/category/medical/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 
-{{< blocks/products/pf/slr-tab tabTitle="Varför Aspose.Medical för .NET?" tabId="success-stories" >}}
+{{< blocks/products/pf/slr-tab tabTitle="Varför Aspose.Medical for .NET?" tabId="success-stories" >}}
 {{< blocks/products/pf/slr-element name="Kundlista" href="https://company.aspose.com/customers" >}}
-{{< blocks/products/pf/slr-element name="Framgångshistorier" href="https://company.aspose.com/customers/success-stories/" >}}
+{{< blocks/products/pf/slr-element name="Kundberättelser" href="https://company.aspose.com/customers/success-stories/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 
 {{< /blocks/products/pf/support-learning-resources >}}

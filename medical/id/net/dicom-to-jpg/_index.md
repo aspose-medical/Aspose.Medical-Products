@@ -1,292 +1,210 @@
 ---
-title: Konversi DICOM ke JPG dalam C# .NET | Aspose.Medical
+title: Konversi DICOM ke JPG di C# .NET | Aspose.Medical
 weight: 7000
-description: Render gambar DICOM ke data piksel dalam C# .NET dengan kontrol window/level, rendering overlay, dan dukungan multi-frame. Gunakan pipeline LUT DICOM lengkap dengan API Aspose.Medical dan simpan ke JPG.
+description: Konversi DICOM ke JPG di C# dengan satu panggilan. Atur kualitas JPEG, window, dan ukuran gambar, konversi setiap frame dari file multi-frame, serta tulis ke file atau stream tanpa pustaka pencitraan lainnya.
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}
 
-{{< blocks/products/pf/upper-banner h1="Konversi DICOM ke JPG dalam .NET C#" h2="Render gambar DICOM ke data piksel mentah dengan dukungan pipeline grayscale penuh termasuk window/level, Modality LUT, VOI LUT, dan rendering overlay. Simpan ke JPG menggunakan perpustakaan imaging .NET apa pun." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
+{{< blocks/products/pf/upper-banner h1="Konversi DICOM ke JPG di .NET C#" h2="Simpan frame DICOM sebagai file JPEG dalam satu panggilan. Pustaka ini me-render frame dan mengenkode JPEG sendiri, sehingga proyek tidak memerlukan pustaka pencitraan lainnya." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
 
 {{< blocks/products/pf/main-container pfName="Aspose.Medical" subTitlepfName="for .NET" >}}
 
-{{< blocks/products/pf/feature-page-section h2="Pipeline Rendering Gambar DICOM">}}
+{{< blocks/products/pf/feature-page-section h2="DICOM ke JPG dalam Satu Panggilan">}}
 
-<p><strong>Aspose.Medical for .NET</strong> merender gambar DICOM melalui pipeline grayscale standar DICOM yang didefinisikan dalam spesifikasi DICOM. Proses rendering menerapkan rangkaian Look-Up Tables (LUTs) untuk mengubah nilai piksel mentah yang disimpan menjadi gambar yang dapat ditampilkan:</p>
-
-<ol>
-<li><strong>Modality LUT</strong> &mdash; mengonversi nilai piksel yang disimpan menjadi nilai independen produsen menggunakan Rescale Slope/Intercept atau LUT Sequence.</li>
-<li><strong>VOI LUT (Value of Interest)</strong> &mdash; menerapkan window/level (Window Center dan Window Width) untuk memilih rentang nilai yang akan ditampilkan, dengan dukungan untuk transformasi Linear, Linear Exact, dan Sigmoid.</li>
-<li><strong>Presentation LUT</strong> &mdash; memetakan nilai akhir ke P-Values yang dapat ditampilkan, termasuk dukungan untuk INVERSE (pembalikan gambar).</li>
-<li><strong>Output LUT</strong> &mdash; mengonversi nilai grayscale ke RGB untuk tampilan, dengan pewarnaan opsional menggunakan peta warna khusus atau tabel Palette Color.</li>
-</ol>
-
-<p>Output yang dirender adalah <code>IRawImage</code> &mdash; sebuah buffer piksel BGRA32 (8-bit per saluran) dengan <code>Width</code>, <code>Height</code>, dan array <code>Pixels</code>. Anda kemudian dapat menyimpan data piksel ini ke JPG menggunakan perpustakaan imaging .NET apa pun seperti <code>System.Drawing</code>, <code>SkiaSharp</code>, atau <code>ImageSharp</code>.</p>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Render DICOM ke Data Piksel dalam C#">}}
-
-<p>Muat file DICOM dan render sebuah frame ke <code>IRawImage</code> yang berisi data piksel BGRA32:</p>
+<p><strong>Aspose.Medical for .NET</strong> mengonversi gambar DICOM ke file JPG dengan satu metode. <code>DicomFile.SaveImage</code> me-render frame sebagaimana viewer menampilkannya dan menulis file JPEG itu sendiri. Metode ini tersedia sejak versi 26.11, dan menghilangkan ketergantungan pada <code>System.Drawing</code>, SkiaSharp, ImageSharp, dan setiap pustaka pencitraan lainnya dari proses konversi.</p>
 
 <div class="codeblock" id="code">
- <h3>Render gambar DICOM - C#</h3>
+ <h3>Konversi file DICOM ke JPG - C#</h3>
  <pre><code class="cs">using Aspose.Medical.Dicom;
-using Aspose.Medical.Imaging;
 
-// Load a DICOM file
-DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
+DicomFile dicomFile = DicomFile.Open("chest_xray.dcm");
 
-// Render the first frame (index 0) through the full LUT pipeline
-IRawImage image = dicomFile.RenderImage(0);
-
-// Access the rendered pixel data
-int width = image.Width;
-int height = image.Height;
-Bgra32[] pixels = image.Pixels; // BGRA32 pixel buffer</code></pre>
+// Render the first frame and save it as a JPEG file
+dicomFile.SaveImage("chest_xray.jpg");</code></pre>
 </div>
 
-<p>Metode <code>RenderImage</code> secara otomatis menerapkan pipeline grayscale penuh menggunakan nilai window/level dan parameter LUT yang disimpan dalam file DICOM.</p>
+<p>Ekstensi jalur menentukan formatnya. <code>.jpg</code> dan <code>.jpeg</code> menghasilkan baseline JPEG dengan header JFIF pada kualitas 90, yang dapat dibaca oleh setiap browser dan penampil gambar. File yang sudah ada pada jalur tersebut akan ditimpa.</p>
 
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Simpan Gambar yang Dirender sebagai JPG">}}
-
-<p><code>IRawImage</code> menyediakan data piksel BGRA32 mentah yang dapat disimpan ke JPG menggunakan perpustakaan imaging .NET apa pun. Berikut contoh menggunakan <code>System.Drawing</code>:</p>
-
-<div class="codeblock" id="code">
- <h3>Simpan frame DICOM yang dirender sebagai JPG - C#</h3>
- <pre><code class="cs">using System.Drawing;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
-using Aspose.Medical.Dicom;
-using Aspose.Medical.Imaging;
-using Aspose.Medical.Imaging.PixelFormats;
-
-DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
-IRawImage image = dicomFile.RenderImage(0);
-
-// Create a Bitmap from the BGRA32 pixel data
-using var bitmap = new Bitmap(image.Width, image.Height, PixelFormat.Format32bppArgb);
-var bitmapData = bitmap.LockBits(
-    new Rectangle(0, 0, image.Width, image.Height),
-    ImageLockMode.WriteOnly,
-    PixelFormat.Format32bppArgb);
-
-// Copy BGRA32 pixels to the bitmap
-MemoryMarshal.AsBytes(image.Pixels.AsSpan())
-    .CopyTo(new Span&lt;byte&gt;(
-        (void*)bitmapData.Scan0,
-        bitmapData.Stride * bitmapData.Height));
-
-bitmap.UnlockBits(bitmapData);
-
-// Save as JPG
-bitmap.Save("ct_scan.jpg", ImageFormat.Jpeg);</code></pre>
-</div>
-
-{{< /blocks/products/pf/feature-page-section >}}
-
-{{< blocks/products/pf/feature-page-section h2="Window/Level Kustom (Windowing)">}}
-
-<p>Window/level (juga disebut windowing atau W/L) adalah parameter paling penting untuk rendering gambar DICOM. Ini mengontrol rentang nilai piksel mana yang dipetakan ke rentang grayscale yang terlihat. <strong>Window Center</strong> menentukan titik tengah dan <strong>Window Width</strong> menentukan rentang nilai yang ditampilkan:</p>
+<p>Sebelum frame dienkode, renderer melakukan pekerjaan yang dilakukan oleh DICOM viewer:</p>
 
 <ul>
-<li><strong>Narrow window</strong> &mdash; kontras tinggi, lebih sedikit level abu-abu yang ditampilkan (berguna untuk jaringan lunak).</li>
-<li><strong>Wide window</strong> &mdash; kontras rendah, lebih banyak level abu-abu yang ditampilkan (berguna untuk tulang atau paru).</li>
+<li>Mendekode data piksel dari file: uncompressed, JPEG, JPEG-LS, JPEG 2000, HTJ2K, JPEG XL, atau RLE.</li>
+<li>Menerapkan Modality LUT atau rescale slope dan intercept, lalu menerapkan window yang tersimpan di dalam file.</li>
+<li>Menangani interpretasi fotometrik: MONOCHROME1 dan MONOCHROME2, RGB, YBR, serta PALETTE COLOR.</li>
+<li>Menggambar overlay plane dari file.</li>
 </ul>
 
-<div class="codeblock" id="code">
- <h3>Render dengan window/level kustom - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("ct_scan.dcm");
-
-// Soft tissue window: center=40, width=400
-var softTissue = new GrayscaleRenderOptions
-{
-    WindowCenter = 40,
-    WindowWidth = 400
-};
-IRawImage softTissueImage = dicomFile.RenderImage(softTissue, 0);
-
-// Bone window: center=400, width=1800
-var bone = new GrayscaleRenderOptions
-{
-    WindowCenter = 400,
-    WindowWidth = 1800
-};
-IRawImage boneImage = dicomFile.RenderImage(bone, 0);
-
-// Lung window: center=-600, width=1500
-var lung = new GrayscaleRenderOptions
-{
-    WindowCenter = -600,
-    WindowWidth = 1500
-};
-IRawImage lungImage = dicomFile.RenderImage(lung, 0);</code></pre>
-</div>
-
-<p>Preset window CT umum:</p>
-
-<table class="table table-bordered">
-<thead>
-<tr>
-<th>Tipe Jaringan</th>
-<th>Window Center</th>
-<th>Window Width</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>Jaringan Lunak</td><td>40</td><td>400</td></tr>
-<tr><td>Paru</td><td>&minus;600</td><td>1500</td></tr>
-<tr><td>Tulang</td><td>400</td><td>1800</td></tr>
-<tr><td>Otak</td><td>40</td><td>80</td></tr>
-<tr><td>Hati</td><td>60</td><td>150</td></tr>
-<tr><td>Mediastinum</td><td>50</td><td>350</td></tr>
-</tbody>
-</table>
+<p>Semua ini adalah kode C# terkelola di dalam satu assembly paket, sehingga panggilan yang sama berfungsi di Windows, Linux, dan di dalam container.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="Opsi Render Grayscale">}}
+{{< blocks/products/pf/feature-page-section h2="Atur Kualitas JPEG">}}
 
-<p>Kelas <code>GrayscaleRenderOptions</code> menyediakan kontrol penuh atas pipeline rendering grayscale:</p>
+<p>Untuk memilih ukuran file, teruskan <code>JpegImageEncoder</code> dengan pengaturan Anda. Saat encoder diberikan, encoder tersebut menentukan formatnya dan ekstensi jalur dapat dipilih secara bebas.</p>
+
+<div class="codeblock" id="code">
+ <h3>Simpan frame DICOM sebagai JPG dengan kualitas yang dipilih - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Imaging.Codecs;
+
+DicomFile dicomFile = DicomFile.Open("ultrasound.dcm");
+
+JpegImageEncoder encoder = new()
+{
+    Quality = 80,
+    ChromaSubsampling = JpegChromaSubsampling.Ratio420
+};
+
+dicomFile.SaveImage("ultrasound.jpg", encoder: encoder);</code></pre>
+</div>
 
 <table class="table table-bordered">
 <thead>
 <tr>
 <th>Properti</th>
-<th>Deskripsi</th>
+<th>Nilai</th>
+<th>Default</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><code>WindowCenter</code></td><td>Pusat rentang nilai yang ditampilkan (titik tengah horizontal VOI LUT)</td></tr>
-<tr><td><code>WindowWidth</code></td><td>Lebar rentang nilai yang ditampilkan (mengontrol kontras)</td></tr>
-<tr><td><code>RescaleSlope</code></td><td>Rescale slope Modality LUT &mdash; dikalikan dengan nilai piksel yang disimpan</td></tr>
-<tr><td><code>RescaleIntercept</code></td><td>Rescale intercept Modality LUT &mdash; ditambahkan setelah perkalian slope</td></tr>
-<tr><td><code>Invert</code></td><td>Membalik gambar grayscale (menerapkan bentuk INVERSE Presentation LUT)</td></tr>
-<tr><td><code>BitDepth</code></td><td>Informasi kedalaman bit: BitsAllocated, BitsStored, HighBit, IsSigned</td></tr>
+<tr><td><code>Quality</code></td><td>Dari 1 (file terkecil) hingga 100 (gambar terbaik)</td><td>90</td></tr>
+<tr><td><code>ChromaSubsampling</code></td><td><code>Ratio444</code>, <code>Ratio422</code>, atau <code>Ratio420</code>; berlaku untuk gambar berwarna</td><td><code>Ratio444</code></td></tr>
+<tr><td><code>DetectGrayscale</code></td><td>Jika <code>true</code>, gambar tanpa warna ditulis dengan satu komponen alih-alih tiga</td><td><code>true</code></td></tr>
 </tbody>
 </table>
 
-<div class="codeblock" id="code">
- <h3>Rendering grayscale terbalik - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("xray.dcm");
-
-// Render with inverted grayscale (white-on-black becomes black-on-white)
-var options = new GrayscaleRenderOptions
-{
-    WindowCenter = 2048,
-    WindowWidth = 4096,
-    Invert = true
-};
-
-IRawImage image = dicomFile.RenderImage(options, 0);</code></pre>
-</div>
-
-<p>Gunakan <code>RenderOptionsFactory.Create(pixelData)</code> untuk secara otomatis mengisi opsi render dari atribut data piksel dataset DICOM, termasuk kedalaman bit, parameter rescale, window/level, dan pengaturan inversi.</p>
+<p>Sebagian besar gambar DICOM berskala abu-abu (grayscale). Dengan <code>DetectGrayscale</code>, encoder menulisnya sebagai file JPEG satu komponen, yang ukurannya lebih kecil daripada gambar yang sama jika disimpan sebagai gambar berwarna.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="Rendering Overlay">}}
+{{< blocks/products/pf/feature-page-section h2="Buat Thumbnail dan Pratinjau">}}
 
-<p>Gambar DICOM dapat berisi overlay plane — grafik atau anotasi teks yang tertanam pada gambar. Kelas <code>RenderOptions</code> mengontrol apakah overlay dirender dan warna apa yang ditampilkan:</p>
+<p>JPG adalah format umum untuk daftar studi, laporan, atau halaman web, dan tempat-tempat ini jarang membutuhkan resolusi penuh. <code>RenderOptions.Viewport</code> menskalakan frame agar pas di dalam ukuran yang Anda berikan sambil mempertahankan rasio aspeknya.</p>
 
 <div class="codeblock" id="code">
- <h3>Render dengan kontrol overlay - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("xray_with_overlays.dcm");
+ <h3>Buat thumbnail JPG dari gambar DICOM - C#</h3>
+ <pre><code class="cs">using System.Drawing;
+using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
+using Aspose.Medical.Imaging.Codecs;
 
-// Render with overlays visible in white (default behavior)
-var withOverlays = new RenderOptions
-{
-    ShowOverlays = true,
-    OverlayColor = Bgra32.White
-};
-IRawImage imageWithOverlays = dicomFile.RenderImage(withOverlays, 0);
+DicomFile dicomFile = DicomFile.Open("mr_knee.dcm");
 
-// Render without overlays for a clean image
-var noOverlays = new RenderOptions
-{
-    ShowOverlays = false
-};
-IRawImage cleanImage = dicomFile.RenderImage(noOverlays, 0);</code></pre>
+// The frame is scaled to fit inside 256 x 256 pixels
+RenderOptions options = new() { Viewport = new Size(256, 256) };
+
+dicomFile.SaveImage("mr_knee_thumbnail.jpg", options: options, encoder: new JpegImageEncoder { Quality = 75 });</code></pre>
 </div>
 
-<p>DICOM mendukung dua jenis overlay: overlay <strong>Graphics</strong> (anotasi, pengukuran) dan overlay <strong>Region of Interest</strong> (ROI). Kedua jenis dikontrol oleh pengaturan <code>ShowOverlays</code>.</p>
+<p>Frame berukuran 512 x 400 menjadi thumbnail berukuran 256 x 200. Overlay diskalakan bersama dengan gambar.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="Rendering DICOM Multi-Frame">}}
+{{< blocks/products/pf/feature-page-section h2="Pilih Window untuk Gambar CT dan MR">}}
 
-<p>Banyak file DICOM dari CT, MRI, dan ultrasonik berisi banyak frame (iris). Anda dapat memeriksa jumlah frame dan merender masing-masing secara terpisah:</p>
+<p>Gambar CT atau MR menyimpan lebih banyak tingkat keabuan daripada yang dapat ditampilkan oleh layar atau JPG, sehingga window menentukan bagian rentang mana yang menjadi terlihat. Secara default, renderer menggunakan window yang tersimpan di dalam file. Atur <code>RenderOptions.Window</code> untuk menggunakan window center dan window width Anda sendiri:</p>
 
 <div class="codeblock" id="code">
- <h3>Render semua frame dari DICOM multi-frame - C#</h3>
- <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("ct_series.dcm");
+ <h3>Konversi irisan CT ke JPG dengan lung window - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
 
-int totalFrames = dicomFile.NumberOfFrames;
-Console.WriteLine($"Total frames: {totalFrames}");
+DicomFile dicomFile = DicomFile.Open("ct_chest.dcm");
 
-// Render all frames to pixel data
-for (int i = 0; i < totalFrames; i++)
+// Lung window: center -600, width 1500, in Hounsfield units
+RenderOptions lung = new() { Window = new VoiWindow(-600, 1500) };
+
+dicomFile.SaveImage("ct_chest_lung.jpg", options: lung);</code></pre>
+</div>
+
+<p>Halaman <a href="/medical/net/dicom-to-png/">DICOM ke PNG</a> menampilkan window CT umum, window yang tersimpan di dalam file, dan opsi overlay. Opsi yang sama juga berlaku untuk JPG.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="Konversi Setiap Frame dari File DICOM Multi-Frame">}}
+
+<p>Loop ultrasound, angiografi, serta objek CT dan MR yang disempurnakan menyimpan banyak frame dalam satu file. <code>SaveImages</code> menulis satu JPG per frame dan mengembalikan jalur file-file tersebut:</p>
+
+<div class="codeblock" id="code">
+ <h3>Konversi file DICOM multi-frame ke file JPG - C#</h3>
+ <pre><code class="cs">using Aspose.Medical.Dicom;
+
+DicomFile dicomFile = DicomFile.Open("ultrasound_loop.dcm");
+
+Directory.CreateDirectory("frames");
+
+// 96 frames give frames/loop-01.jpg to frames/loop-96.jpg
+IReadOnlyList&lt;string&gt; files = dicomFile.SaveImages("frames/loop.jpg");
+
+Console.WriteLine($"{files.Count} of {dicomFile.NumberOfFrames} frames saved");</code></pre>
+</div>
+
+<p>Nomor frame dalam nama file dimulai dari 1 dan diisi dengan angka nol di depan, sehingga file diurutkan sesuai urutan frame. Untuk mengonversi satu frame, teruskan indeks berbasis nolnya: <code>dicomFile.SaveImage("frame_10.jpg", frameIndex: 9)</code>.</p>
+
+{{< /blocks/products/pf/feature-page-section >}}
+
+{{< blocks/products/pf/feature-page-section h2="Tulis JPG ke Stream">}}
+
+<p>Aplikasi web tidak memerlukan file di disk. <code>SaveImage</code> dan <code>SaveImageAsync</code> juga menulis ke stream mana pun, misalnya isi respons HTTP atau blob di penyimpanan cloud. Stream tetap terbuka setelah panggilan.</p>
+
+<div class="codeblock" id="code">
+ <h3>Tulis pratinjau JPG dari file DICOM ke stream - C#</h3>
+ <pre><code class="cs">using System.Drawing;
+using Aspose.Medical.Dicom;
+using Aspose.Medical.Dicom.Imaging.Options;
+using Aspose.Medical.Imaging.Codecs;
+
+static async Task WritePreviewAsync(string dicomPath, Stream output, CancellationToken cancellationToken)
 {
-    IRawImage image = dicomFile.RenderImage(i);
-    Console.WriteLine($"Frame {i}: {image.Width}x{image.Height}");
+    DicomFile dicomFile = await DicomFile.OpenAsync(dicomPath, cancellationToken: cancellationToken);
 
-    // Save each frame as JPG using your preferred imaging library
+    RenderOptions options = new() { Viewport = new Size(512, 512) };
+
+    await dicomFile.SaveImageAsync(output, new JpegImageEncoder(), options: options, cancellationToken: cancellationToken);
 }</code></pre>
 </div>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="Jenis Transformasi VOI LUT">}}
+{{< blocks/products/pf/feature-page-section h2="Apa yang Terkandung dalam File JPG">}}
 
-<p>Standar DICOM mendefinisikan beberapa fungsi transformasi VOI LUT yang mengontrol cara penerapan pemetaan window/level. Aspose.Medical untuk .NET mendukung semua tipe standar:</p>
+<p>JPG adalah gambar dari frame untuk dilihat oleh pengguna. Ini bukan salinan data piksel DICOM:</p>
 
-<table class="table table-bordered">
-<thead>
-<tr>
-<th>Jenis</th>
-<th>Deskripsi</th>
-<th>Kasus Penggunaan</th>
-</tr>
-</thead>
-<tbody>
-<tr><td><strong>Linear</strong></td><td>Pemetaan linear standar dengan offset dari pusat</td><td>Paling umum, digunakan untuk pencitraan CT/MR umum</td></tr>
-<tr><td><strong>Linear Exact</strong></td><td>Pemetaan linear tanpa offset dari pusat</td><td>Ketika pemetaan nilai piksel yang tepat diperlukan</td></tr>
-<tr><td><strong>Sigmoid</strong></td><td>Transformasi kurva S untuk transisi kontras yang lebih halus</td><td>Visualisasi jaringan lunak, mammografi</td></tr>
-<tr><td><strong>VOI LUT Sequence</strong></td><td>LUT khusus yang didefinisikan sebagai tabel pencarian dalam dataset DICOM</td><td>Kurva tampilan khusus vendor atau modality</td></tr>
-</tbody>
-</table>
+<ul>
+<li>Memiliki 8 bit per sampel. 12 atau 16 bit yang disimpan oleh gambar CT, MR, atau sinar-X dikurangi menjadi 256 tingkat dari window yang dipilih.</li>
+<li>Kompresi JPEG bersifat lossy pada setiap pengaturan kualitas.</li>
+<li>Atribut pasien dan studi dari file DICOM tidak ditulis ke dalam JPG.</li>
+<li>Encoder JPEG menerima maksimal 65500 piksel di setiap sisi, sehingga frame yang lebih besar memerlukan viewport atau format lain.</li>
+</ul>
 
-<p>Mesin rendering secara otomatis memilih transformasi VOI LUT yang tepat berdasarkan atribut dataset DICOM. Saat menggunakan <code>GrayscaleRenderOptions</code> kustom, transformasi Linear diterapkan secara default.</p>
+<p>Gunakan JPG untuk pratinjau, laporan, materi pengajaran, dan halaman web. Jika setiap piksel dari frame yang di-render harus tetap apa adanya, simpan sebagai <a href="/medical/net/dicom-to-png/">PNG</a>. Jika nilai yang tersimpan itu sendiri penting, simpan data dalam format DICOM.</p>
+
+<p>Tanpa lisensi, pustaka bekerja dalam mode evaluasi dan menggambar watermark pada setiap gambar. <a href="https://purchase.aspose.com/temporary-license">Lisensi sementara</a> menghilangkannya untuk masa uji coba.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
-{{< blocks/products/pf/feature-page-section h2="Modality yang Didukung">}}
+{{< blocks/products/pf/feature-page-section h2="File JPG atau JPEG di Dalam DICOM">}}
 
-<p>Aspose.Medical untuk .NET mendukung rendering gambar DICOM dari semua modality pencitraan medis umum:</p>
+<p>"DICOM ke JPG" memiliki dua arti, dan keduanya memerlukan panggilan yang berbeda:</p>
 
 <table class="table table-bordered">
 <thead>
 <tr>
-<th>Modality</th>
-<th>Deskripsi</th>
-<th>Format Umum</th>
+<th>Anda membutuhkan</th>
+<th>Hasil</th>
+<th>Panggilan</th>
 </tr>
 </thead>
 <tbody>
-<tr><td><strong>CT</strong></td><td>Tomografi Terkomputasi</td><td>Grayscale, multi-frame, 12&ndash;16 bit</td></tr>
-<tr><td><strong>MR</strong></td><td>Resonansi Magnetik</td><td>Grayscale, multi-frame, 12&ndash;16 bit</td></tr>
-<tr><td><strong>CR / DX</strong></td><td>Radiografi Komputasi / Digital</td><td>Grayscale, single frame, 10&ndash;16 bit</td></tr>
-<tr><td><strong>US</strong></td><td>Ultrasonik</td><td>Grayscale atau RGB, multi-frame</td></tr>
-<tr><td><strong>MG</strong></td><td>Mammografi</td><td>Grayscale, high resolution, 12&ndash;16 bit</td></tr>
-<tr><td><strong>XA</strong></td><td>Angiografi Sinar-X</td><td>Grayscale, multi-frame</td></tr>
-<tr><td><strong>NM</strong></td><td>Medis Nuklir</td><td>Grayscale, multi-frame</td></tr>
-<tr><td><strong>PT</strong></td><td>PET (Tomografi Emisi Positron)</td><td>Grayscale, multi-frame</td></tr>
+<tr><td>Gambar untuk browser, laporan, atau email</td><td>File <code>.jpg</code> tanpa atribut DICOM</td><td><code>SaveImage</code>, halaman ini</td></tr>
+<tr><td>File DICOM yang lebih kecil yang masih diterima oleh PACS</td><td>File <code>.dcm</code> dengan data piksel terkompresi JPEG dan semua atribut</td><td><code>Transcode</code>, lihat <a href="/medical/net/dicom-transfer-syntax-conversion/">konversi transfer syntax</a></td></tr>
 </tbody>
 </table>
 
-<p>Kedua interpretasi fotometrik grayscale (MONOCHROME1/MONOCHROME2) dan warna (RGB, YBR_FULL, PALETTE COLOR) didukung. Mesin rendering secara otomatis menangani konversi ruang warna yang tepat.</p>
+<p><code>SaveImage</code> menulis format gambar lain dengan cara yang sama: <code>.png</code>, <code>.bmp</code>, dan <code>.jxl</code> (JPEG XL) dipilih berdasarkan ekstensi jalur, seperti <code>.jpg</code>.</p>
+
+<p>Untuk arah sebaliknya, foto atau pindaian JPG yang disimpan dalam file DICOM, lihat <a href="/medical/net/jpg-to-dicom/">JPG ke DICOM</a>.</p>
 
 {{< /blocks/products/pf/feature-page-section >}}
 
@@ -295,7 +213,7 @@ for (int i = 0; i < totalFrames; i++)
 {{< blocks/products/pf/support-learning-resources >}}
 {{< blocks/products/pf/slr-tab tabTitle="Sumber Belajar" tabId="resources" >}}
 {{< blocks/products/pf/slr-element name="Dokumentasi" href="https://docs.aspose.com/medical/net/" >}}
-{{< blocks/products/pf/slr-element name="Kode Sumber" href="https://github.com/aspose-medical/Aspose.Medical-for-.NET" >}}
+{{< blocks/products/pf/slr-element name="Panduan Pengembang" href="https://docs.aspose.com/medical/net/developer-guide/converting-dicom-to-images/" >}}
 {{< blocks/products/pf/slr-element name="Referensi API" href="https://reference.aspose.com/medical/net/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 
@@ -305,9 +223,9 @@ for (int i = 0; i < totalFrames; i++)
 {{< blocks/products/pf/slr-element name="Blog" href="https://blog.aspose.com/category/medical/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 
-{{< blocks/products/pf/slr-tab tabTitle="Mengapa Aspose.Medical untuk .NET?" tabId="success-stories" >}}
+{{< blocks/products/pf/slr-tab tabTitle="Mengapa Aspose.Medical for .NET?" tabId="success-stories" >}}
 {{< blocks/products/pf/slr-element name="Daftar Pelanggan" href="https://company.aspose.com/customers" >}}
-{{< blocks/products/pf/slr-element name="Cerita Sukses" href="https://company.aspose.com/customers/success-stories/" >}}
+{{< blocks/products/pf/slr-element name="Kisah Sukses" href="https://company.aspose.com/customers/success-stories/" >}}
 {{< /blocks/products/pf/slr-tab >}}
 
 {{< /blocks/products/pf/support-learning-resources >}}

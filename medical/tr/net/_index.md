@@ -1,39 +1,39 @@
 ---
-title: C# .NET DICOM Medikal Görüntüleme API | Aspose.Medical
+title: C# .NET DICOM Tıbbi Görüntüleme API'si | Aspose.Medical
 weight: 1000
 url: /tr/net/
-description: DICOM medikal görüntüleme için saf .NET kütüphanesi. DICOM dosyalarını okuyun, yazın, anonimleştirin, dönüştürün ve render edin, JSON ve XML'ye serileştirin ve çalışmaları DIMSE ve DICOMweb üzerinden değiş tokuş edin.
+description: DICOM tıbbi görüntüleme için saf .NET kütüphanesi. DICOM dosyalarını okuyun, yazın, anonimleştirin, kodlamasını dönüştürün ve işleyin, JSON ve XML'e serileştirin ve DIMSE ile DICOMweb üzerinden tetkik alışverişi yapın.
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}
-{{< blocks/products/pf/upper-banner h1=".NET API for DICOM Medikal Görüntüleme" h2=".NET C# içinde DICOM dosyalarını okuyun, yazın, anonimleştirin, dönüştürün ve render edin, ve çalışmaları DIMSE ve DICOMweb üzerinden değiş tokuş edin, hiçbir harici yazılım veya yerel bağımlılık olmadan." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
+{{< blocks/products/pf/upper-banner h1="DICOM Tıbbi Görüntüleme için .NET API" h2=".NET C# ortamında herhangi bir harici yazılım veya yerel bağımlılık olmadan DICOM dosyalarını okuyun, yazın, anonimleştirin, kodlamasını dönüştürün ve işleyin, ayrıca DIMSE ve DICOMweb üzerinden tetkik alışverişi yapın." logoImageSrc="/medical/images/aspose_medical-brand.svg" pfName="Aspose.Medical" subTitlepfName="for .NET" downloadUrl="https://downloads.aspose.com/medical/net" >}}
 
 {{< blocks/products/pf/main-container pfName="Aspose.Medical" subTitlepfName="for .NET" >}}
 
 {{< blocks/products/pf/sub-menu logoImageSrc="aspose_medical-for-net.svg" liveDemosLink="" PricingLink="https://purchase.aspose.com/pricing/medical/net" buyLink="https://purchase.aspose.com/buy" docsLink="https://docs.aspose.com/medical/net/" installationsDocsLink="https://docs.aspose.com/medical/net/getting-started/installation/" nugetLink="https://www.nuget.org/packages/Aspose.Medical/" nugetPackageName="Aspose.Medical" mavenRepoLink="" directDownloadLink="https://downloads.aspose.com/medical/net" >}}
 
 {{< blocks/products/pf/tab-content >}}
-<p><strong>Aspose.Medical for .NET</strong> DICOM (Digital Imaging and Communications in Medicine) dosyalarıyla çalışmak için saf bir .NET sınıf kütüphanesidir. Geliştiricilerin medikal görüntü verilerini okumasına, yazmasına, değiştirmesine, anonimleştirmesine, dönüştürmesine ve render etmesine, DICOM JSON ve DICOM XML'ye serileştirmesine ve DIMSE ile DICOMweb üzerinden diğer sistemlerle çalışmaları değiş tokuş etmesine olanak tanır; hiçbir harici yazılım veya yerel bağımlılık gerektirmez.</p>
+<p><strong>Aspose.Medical for .NET</strong>, DICOM (Digital Imaging and Communications in Medicine) dosyalarıyla çalışmak için geliştirilmiş saf bir .NET sınıf kütüphanesidir. Geliştiricilerin herhangi bir harici yazılım veya yerel bağımlılık olmadan tıbbi görüntüleme verilerini okumasına, yazmasına, değiştirmesine, anonimleştirmesine, kodlamasını dönüştürmesine ve işlemesine, DICOM JSON ve DICOM XML formatlarına serileştirmesine ve DIMSE ile DICOMweb üzerinden diğer sistemlerle tetkik alışverişi yapmasına olanak tanır.</p>
 
-<p>Kütüphane tamamen yönetilen C# ile yazılmıştır ve Windows, Linux ve macOS üzerinde .NET 10 üzerinde çalışır. Yerel ikili dosyalar ve üçüncü taraf NuGet paketleri yoktur, bu yüzden kütüphane herhangi bir .NET uygulamasına tek bir derleme olarak dağıtılabilir, bir masaüstü aracından bulut sağlık sistemi içindeki bir konteynıra kadar.</p>
+<p>Kütüphane tamamen yönetilen (managed) C# ile yazılmıştır ve Windows, Linux ve macOS üzerinde .NET 10'da çalışır. Yerel ikili dosyalar ve üçüncü taraf NuGet paketleri içermez; bu sayede kütüphane, masaüstü araçlarından bulut sağlık sistemlerindeki konteynerlere kadar her türlü .NET uygulamasına tek bir derleme (assembly) olarak dağıtılabilir.</p>
 
 <p><strong>Temel Özellikler:</strong>
 <ul>
-    <li>Dosyadan, akıştan veya borudan DICOM dosyalarını senkron veya asenkron olarak okuyun ve yazın, tüm standart veri öğeleri ve değer temsilleri için tam destek sağlar.</li>
-    <li>Büyük dosyalarda belleği kontrol edin: her öğeyi yükleyin, büyük öğeleri kullanılana kadar erteleyin ya da atlayarak sadece üst veriyi (metadata) okuyun.</li>
-    <li>Sıralamalar ve özel etiketler dahil olmak üzere herhangi bir veri öğesini okuyun ve düzenleyin; ASCII dışı metinler için karakter seti işleme desteği sağlar.</li>
-    <li>DICOM PS 3.15 gizlilik profilleriyle DICOM dosyalarını anonimleştirin; UIDs, tarihler, cihaz ve kurum tanımlayıcıları ve hasta özelliklerini koruma seçenekleri sunar.</li>
-    <li>Transfer sözdizimleri arasında dönüştürme yapın: JPEG, JPEG-LS, JPEG 2000, HTJ2K, JPEG XL ve RLE; tüm codec'ler .NET içinde uygulanmıştır.</li>
-    <li>Çerçeveleri, modalite LUT, VOI LUT (pencere ve seviye) ve render tarafından uygulanan kaplamalarla BGRA piksellere render edin.</li>
-    <li>Veri kümelerini DICOM JSON Modeli (PS3.18) ve DICOM XML (PS3.19) formatına ve geri serileştirin; asenkron akış ve takılabilir toplu veri yüklemeyi içerir.</li>
-    <li>DIMSE üzerinden bir istemci ve sunucu ile iletişim kurun: C-ECHO, C-STORE, C-FIND, C-MOVE, C-GET, N-servisleri ve TLS.</li>
-    <li>Modalite iş listesine sorgu gönderin, MPPS raporlayın ve UPS-RS iş öğeleriyle işi dağıtın; istemci ve sunucu olarak.</li>
-    <li>QIDO-RS, WADO-RS, STOW-RS, render edilmiş görüntüler, WADO-URI ve iş akışı hizmetleri için tiplenmiş bir istemciyle herhangi bir DICOMweb sunucusunda çalışmaları arayın, indirin ve yükleyin.</li>
-    <li>Kendi DICOMweb sunucunuzu oluşturun: QIDO-RS, WADO-RS, STOW-RS ve iş akışı hizmetlerini ASP.NET Core ya da başka bir HTTP host üzerinde, depolamanızı arka planda tutarak.</li>
+    <li>Tüm standart veri öğeleri ve değer gösterimleri (value representations) için tam destekle bir dosyadan, akıştan (stream) veya borudan (pipe) senkron veya asenkron olarak DICOM dosyalarını okuyun ve yazın.</li>
+    <li>Büyük dosyalarda belleği kontrol edin: her öğeyi yükleyin, büyük öğeleri kullanılana kadar erteleyin veya bunları atlayıp yalnızca meta verileri okuyun.</li>
+    <li>ASCII dışı metinler için karakter seti yönetimiyle, diziler (sequences) ve özel etiketler (private tags) dahil olmak üzere herhangi bir veri öğesini okuyun ve düzenleyin.</li>
+    <li>UID'leri, tarihleri, cihaz ve kurum tanımlayıcılarını ve hasta özelliklerini koruma seçenekleriyle DICOM PS 3.15 gizlilik profillerini kullanarak DICOM dosyalarını anonimleştirin.</li>
+    <li>Tamamı .NET'te uygulanan kodeklerle aktarım sözdizimleri (transfer syntaxes) arasında dönüştürme yapın: JPEG, JPEG-LS, JPEG 2000, HTJ2K, JPEG XL ve RLE.</li>
+    <li>Modality LUT, VOI LUT (pencere ve seviye) ve katmanlar (overlays) uygulanmış kareleri işleyin ve tek bir çağrıyla JPEG, PNG, BMP veya JPEG XL görüntüleri olarak kaydedin.</li>
+    <li>Asenkron akış ve takılabilir toplu veri yükleme (pluggable bulk data loading) dahil olmak üzere veri kümelerini DICOM JSON Model (PS3.18) ve DICOM XML (PS3.19) formatlarına ve bu formatlardan geri serileştirin.</li>
+    <li>İstemci ve sunucu ile DIMSE üzerinden iletişim kurun: C-ECHO, C-STORE, C-FIND, C-MOVE, C-GET, N-services ve TLS.</li>
+    <li>İstemci ve sunucu olarak modalite iş listesini (modality worklist) sorgulayın, MPPS raporlayın ve UPS-RS iş öğeleriyle (workitems) iş dağıtın.</li>
+    <li>QIDO-RS, WADO-RS, STOW-RS, işlenmiş görüntüler, WADO-URI ve iş akışı hizmetleri için tiplendirilmiş bir istemciyle herhangi bir DICOMweb sunucusunda tetkik arayın, indirin ve yükleyin.</li>
+    <li>Kendi DICOMweb sunucunuzu oluşturun: ASP.NET Core veya başka bir HTTP sunucusu üzerinde, arkasında kendi depolama alanınızla QIDO-RS, WADO-RS, STOW-RS ve iş akışı hizmetleri.</li>
 </ul>
 </p>
 
-<p>Aspose.Medical for .NET kendi içinde tamdır. Hiçbir DICOM görüntüleyiciye, medikal görüntüleme yazılımına ve yerel codec'lere ihtiyaç duymaz. Sağlık bilişim sistemlerine, PACS entegrasyonuna, telemedicine platformlarına ve DICOM verilerini güvenilir şekilde işlemek zorunda olan her uygulamaya uygundur.</p>
+<p>Aspose.Medical for .NET kendi kendine yeten bir yapıdadır. Herhangi bir DICOM görüntüleyici, tıbbi görüntüleme yazılımı veya yerel kodek kurulumu gerektirmez. Sağlık BT sistemleri, PACS entegrasyonu, teletıp platformları ve DICOM verilerini güvenilir bir şekilde işlemesi gereken tüm uygulamalar için uygundur.</p>
 
 {{< /blocks/products/pf/tab-content >}}
 
@@ -51,22 +51,22 @@ description: DICOM medikal görüntüleme için saf .NET kütüphanesi. DICOM do
    </header>
    <ul>
     <li>
-     Dosyaları, Akışları ve Boruları Oku &amp; Yaz
+     Dosya, Akış ve Boru Okuma &amp; Yazma
     </li>
     <li>
-     DICOM Etiketlerini &amp; Öğelerini Yönet
+     DICOM Etiketlerini &amp; Öğelerini Yönetme
     </li>
     <li>
-     Çoklu Çerçeve Görüntü Desteği
+     Çok Kareli Görüntü Desteği
     </li>
     <li>
-     Özel Etiket Yönetimi
+     Özel Etiket (Private Tag) Yönetimi
     </li>
     <li>
      Karakter Kodlama Desteği
     </li>
     <li>
-     Büyük Dosyalar için Bellek Kontrolü
+     Büyük Dosyalar İçin Bellek Kontrolü
     </li>
    </ul>
    <header>
@@ -82,7 +82,7 @@ description: DICOM medikal görüntüleme için saf .NET kütüphanesi. DICOM do
      PS 3.15 Gizlilik Profilleri
     </li>
     <li>
-     Yapılandırılabilir Tutma Seçenekleri
+     Yapılandırılabilir Koruma Seçenekleri
     </li>
    </ul>
   </div>
@@ -95,16 +95,16 @@ description: DICOM medikal görüntüleme için saf .NET kütüphanesi. DICOM do
    </header>
    <ul>
     <li>
-     Çerçeve Render'ı BGRA Piksellere
+     DICOM Karelerini JPEG, PNG, BMP ve JPEG XL Görüntülerine Dönüştürme
     </li>
     <li>
-     Modalite LUT &amp; VOI LUT Uygulandı
+     Modality LUT &amp; VOI LUT Uygulaması
     </li>
     <li>
-     Görüntü Kaplama Desteği
+     Görüntü Katmanı (Overlay) Desteği
     </li>
     <li>
-     Transfer Sözdizimi Dönüşümü
+     Aktarım Sözdizimi (Transfer Syntax) Dönüştürme
     </li>
     <li>
      JPEG 2000, HTJ2K &amp; JPEG XL Sıkıştırma
@@ -126,7 +126,7 @@ description: DICOM medikal görüntüleme için saf .NET kütüphanesi. DICOM do
      C-ECHO, C-STORE, C-FIND, C-MOVE, C-GET
     </li>
     <li>
-     N-Servisler &amp; İlişki Kontrolü
+     N-Services &amp; İlişki (Association) Kontrolü
     </li>
     <li>
      TLS Bağlantıları
@@ -166,16 +166,16 @@ description: DICOM medikal görüntüleme için saf .NET kütüphanesi. DICOM do
    </header>
    <ul>
     <li>
-     %100 Yönetilen C# Kodu
+     %100 Yönetilen (Managed) C# Kodu
     </li>
     <li>
      Yerel Bağımlılık Yok
     </li>
     <li>
-     Üçüncü Parti Paket Yok
+     Üçüncü Taraf Paket Yok
     </li>
     <li>
-     Kendinde Barındıran Dağıtım
+     Kendi Kendine Yeten Dağıtım
     </li>
    </ul>
   </div>
@@ -201,13 +201,13 @@ description: DICOM medikal görüntüleme için saf .NET kütüphanesi. DICOM do
    </header>
    <ul>
     <li>
-     Windows 10, Windows 11, Windows Server 2016 ve sonrası
+     Windows 10, Windows 11, Windows Server 2016 ve üzeri
     </li>
     <li>
      Linux: Ubuntu 20.04+, Debian 10+, CentOS 8+
     </li>
     <li>
-     macOS 11 ve sonrası
+     macOS 11 ve üzeri
     </li>
    </ul>
   </div>
@@ -240,18 +240,18 @@ description: DICOM medikal görüntüleme için saf .NET kütüphanesi. DICOM do
    <header>
     <i class="fa fa-arrows-v">
     </i>
-    Oku ve Yaz
+    Okuma ve Yazma
    </header>
    <ul>
     <li>
      <b>
-      Medikal Görüntüleme:
+      Tıbbi Görüntüleme:
      </b>
      DICOM (.dcm)
     </li>
     <li>
      <b>
-      Veri Değişimi:
+      Veri Alışverişi:
      </b>
      DICOM JSON (PS3.18), DICOM XML (PS3.19)
     </li>
@@ -259,7 +259,7 @@ description: DICOM medikal görüntüleme için saf .NET kütüphanesi. DICOM do
    <header>
     <i class="fa fa-compress">
     </i>
-    Piksel Veri Sıkıştırması
+    Piksel Verisi Sıkıştırma
    </header>
    <ul>
     <li>
@@ -272,20 +272,20 @@ description: DICOM medikal görüntüleme için saf .NET kütüphanesi. DICOM do
    <header>
     <i class="fa fa-mail-forward">
     </i>
-    Render Çıktısı
+    İşleme Çıktısı
    </header>
    <ul>
     <li>
      <b>
-      Pikseller:
+      Görüntü dosyaları:
      </b>
-     Herhangi bir görüntüleme kütüphanesi için BGRA 32-bit tamponlar
+     JPEG, PNG, BMP, JPEG XL, PNM
     </li>
     <li>
      <b>
-      Dahili görüntü dosyası:
+      Pikseller:
      </b>
-     PNM
+     Kendi işlemeniz için BGRA 32-bit arabellekler
     </li>
    </ul>
    <header>
@@ -295,7 +295,7 @@ description: DICOM medikal görüntüleme için saf .NET kütüphanesi. DICOM do
    </header>
    <ul>
     <li>
-     Harici bir görüntüleme kütüphanesi tarafından çözülen piksel tamponları, DICOM piksel verisi çerçeve çerçeve yazılır
+     Harici bir görüntüleme kütüphanesi tarafından kodu çözülmüş ve kare kare DICOM piksel verisine yazılmış piksel arabellekleri
     </li>
    </ul>
   </div>
@@ -339,83 +339,83 @@ description: DICOM medikal görüntüleme için saf .NET kütüphanesi. DICOM do
     <em class="fa fa-file-image-o ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     DICOM dosyalarını dosyalardan, akışlardan veya borulardan okuyun ve yazın
+     Dosyalardan, akışlardan veya borulardan DICOM dosyalarını okuyun ve yazın
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-tags ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Tüm DICOM etiketlerine, sıralamalara ve özel öğelere erişin ve bunları manipüle edin
+     Tüm DICOM etiketlerine, dizilere ve özel öğelere erişin ve bunları düzenleyin
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-shield ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Hasta verilerini DICOM PS 3.15 gizlilik profilleriyle anonimleştirin
+     DICOM PS 3.15 gizlilik profilleriyle hasta verilerini anonimleştirin
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-exchange ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     HTJ2K ve JPEG XL dahil olmak üzere transfer sözdizimleri arasında dönüştürme yapın
+     HTJ2K ve JPEG XL dahil aktarım sözdizimleri arasında dönüştürme yapın
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-picture-o ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Görüntüleyiciler, küçük resimler ve görüntü dışa aktarma için çerçeveleri piksellere render edin
+     Görüntüleyiciler, küçük resimler ve raporlar için kareleri JPEG veya PNG görüntüsü olarak kaydedin
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-code ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     DICOM verilerini JSON ve XML'ye serileştirin; asenkron akış ile
+     Asenkron akışla DICOM verilerini JSON ve XML'e serileştirin
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-sitemap ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Çalışmaları DIMSE üzerinden değiş tokuş edin: C-ECHO, C-STORE, C-FIND, C-MOVE, C-GET
+     DIMSE üzerinden tetkik alışverişi yapın: C-ECHO, C-STORE, C-FIND, C-MOVE, C-GET
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-database ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Büyük öğeleri erteleyerek veya atlayarak büyük dosyalarda belleği düz tutun
+     Büyük öğeleri erteleyerek veya atlayarak büyük dosyalarda bellek kullanımını sabit tutun
     </p>
    </div>
    <div class="col-lg-4">
     <em class="fa fa-sliders ico-blue fa-2x col-lg-2">
     </em>
     <p class="col-lg-10">
-     Modalite LUT, VOI LUT ve kaplamalarla çoklu çerçeve görüntüleri render edin
+     Modality LUT, VOI LUT ve katmanlarla çok kareli görüntüleri işleyin
     </p>
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     Saf .NET Kütüphane - Sıfır Bağımlılık
+     Saf .NET Kütüphanesi - Sıfır Bağımlılık
     </h2>
     <p>
-     Aspose.Medical for .NET tamamen yönetilen C# ile yazılmıştır ve tek bir derleme olarak, yerel ikili dosyalar ve üçüncü taraf NuGet paketleri olmadan dağıtılır. Diğer medikal görüntüleme kütüphaneleri yerel codec'lere veya harici araçlara dayanır; bu kütüphane bunu yapmaz. Tüm görüntü sıkıştırma codec'leri (JPEG, JPEG-LS, JPEG 2000, HTJ2K, JPEG XL, RLE) .NET içinde uygulanmıştır, bu yüzden kütüphane Windows, Linux ve macOS'ta aynı şekilde davranır. Bu, konteynerler, bulut ortamları ve yerel kütüphanelerin kurulamadığı tüm dağıtımlar için iyi bir uyum sağlar. Paket .NET 10'ı hedefler.
+     Aspose.Medical for .NET tamamen yönetilen C# ile yazılmıştır ve yerel ikili dosyalar ile üçüncü taraf NuGet paketleri olmadan tek bir derleme (assembly) olarak sunulur. Diğer tıbbi görüntüleme kütüphaneleri yerel kodeklere veya harici araçlara dayanır; bu kütüphane ise dayanmaz. Tüm görüntü sıkıştırma kodekleri (JPEG, JPEG-LS, JPEG 2000, HTJ2K, JPEG XL, RLE) .NET'te uygulanmıştır; bu nedenle kütüphane Windows, Linux ve macOS üzerinde aynı şekilde çalışır. Bu da onu konteynerler, bulut ortamları ve yerel kütüphanelerin kurulmasının mümkün olmadığı her türlü dağıtım için ideal kılar. Paket .NET 10'u hedefler.
     </p>
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     Gizlilik Uyumluluğu için DICOM Dosyalarını Anonimleştir
+     Gizlilik Uyumluluğu İçin DICOM Dosyalarını Anonimleştirme
     </h2>
     <p>
-     Hasta gizliliği sağlık uygulamalarında zorunlu bir gereksinimdir. Aspose.Medical for .NET, DICOM PS 3.15 gizlilik profilleriyle DICOM verilerini anonimleştirir. Hasta tanımlayıcı bilgilerini kaldırabilir veya değiştirebilirken görüntü verisinin klinik değerini korursunuz ve bir profilin neyi tutacağını seçebilirsiniz: güvenli özel öznitelikler, UID'ler, cihaz ve kurum tanımlayıcıları, hasta özellikleri ve uzun vadeli zamansal bilgiler. <a href="/medical/net/anonymization/">DICOM anonimleştirme sayfası</a> profil seçeneklerini ayrıntılı olarak gösterir.
+     Hasta gizliliği, sağlık uygulamalarında kesin bir gerekliliktir. Aspose.Medical for .NET, DICOM verilerini DICOM PS 3.15 gizlilik profilleriyle anonimleştirir. Görüntüleme verilerinin klinik değerini korurken hastayı tanımlayan bilgileri kaldırabilir veya değiştirebilir ve bir profilin neleri koruyacağını seçebilirsiniz: güvenli özel öznitelikler, UID'ler, cihaz ve kurum tanımlayıcıları, hasta özellikleri ve boylamsal zamansal bilgiler. <a href="/medical/net/anonymization/">DICOM anonimleştirme sayfası</a> profil seçeneklerini ayrıntılı olarak gösterir.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      DICOM dosyasını anonimleştir - C#
+      DICOM dosyasını anonimleştirme - C#
      </h3>
      <pre><code class="cs">// Load the DICOM file
 DicomFile dicomFile = DicomFile.Open("patient_scan.dcm");
@@ -431,36 +431,36 @@ anonymized.Save("anonymized_scan.dcm");</code></pre>
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     .NET C# içinde DICOM Çerçevelerini Render Et
+     .NET C# ile DICOM Karelerini JPEG ve PNG'ye Dönüştürme
     </h2>
     <p>
-     Aspose.Medical for .NET, bir DICOM çerçevesini 32-bit BGRA piksel görüntüsüne render eder. Render, veri kümesinden fotometrik yorumlamayı, modalite LUT ve VOI LUT (pencere ve seviye) uygular ve kaplamaları çizer, böylece sonuç bir görüntüleyicinin gösterdiğiyle eşleşir. Pikseller daha sonra size aittir: bir tampon içine kopyalayın ve herhangi bir görüntüleme kütüphanesine PNG, JPEG veya TIFF olarak kaydetmek için geçirin. Kütüphaneye dahil tek görüntü kodlayıcı PNM'dir. Dönüştürme sayfaları <a href="/medical/net/dicom-to-png/">PNG</a>, <a href="/medical/net/dicom-to-jpg/">JPEG</a> ve <a href="/medical/net/dicom-to-tiff/">TIFF</a> için tam yolu gösterir.
+     Aspose.Medical for .NET, bir DICOM karesini bir görüntüleyicinin gösterdiği şekilde işler. İşleyici, veri kümesinden fotometrik yorumlamayı, modality LUT'u ve VOI LUT'u (pencere ve seviye) uygular ve katmanları çizer. Ardından tek bir çağrı, başka bir görüntüleme kütüphanesine ihtiyaç duymadan kareyi bir dosyaya veya akışa JPEG, PNG, BMP veya JPEG XL görüntüsü olarak kaydeder. Kendi pencerenizi ayarlayabilir, kareyi küçük resim için ölçeklendirebilir ve çok kareli bir dosyanın her karesini kaydedebilirsiniz. İşlenen kare ayrıca kendi işlemeniz için 32-bit BGRA piksel görüntüsü olarak da kullanılabilir. Dönüştürme sayfaları <a href="/medical/net/dicom-to-jpg/">JPEG</a> ve <a href="/medical/net/dicom-to-png/">PNG</a> seçeneklerini gösterir.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      Bir DICOM çerçevesini render et - C#
+      Bir DICOM karesini PNG ve JPEG olarak kaydetme - C#
      </h3>
      <pre><code class="cs">// Load the DICOM file
 DicomFile dicomFile = DicomFile.Open("chest_xray.dcm");
 
-// Render the first frame; LUTs and overlays are applied by the renderer
-using PixelImage&lt;Bgra32&gt; image = dicomFile.RenderImage(0);
+// Render the first frame and save it; the extension selects the format
+dicomFile.SaveImage("chest_xray.png");
 
-// Copy the pixels out and hand them to an imaging library
-Bgra32[] pixels = new Bgra32[image.Width * image.Height];
-image.CopyPixelsTo(pixels);</code></pre>
+// A JPEG thumbnail that fits inside 256 x 256 pixels
+RenderOptions options = new() { Viewport = new Size(256, 256) };
+dicomFile.SaveImage("chest_xray_thumbnail.jpg", options: options);</code></pre>
     </div>
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     Transfer Sözdizimleri Arasında Dönüştür
+     Aktarım Sözdizimleri Arasında Dönüştürme
     </h2>
     <p>
-     Görüntüleme sistemleri ve arşivler belirli DICOM transfer sözdizimlerine ihtiyaç duyar. Aspose.Medical for .NET, sıkıştırılmamış formatlar, JPEG Baseline, JPEG Extended, JPEG Lossless, JPEG-LS, JPEG 2000, HTJ2K (High-Throughput JPEG 2000), JPEG XL ve RLE arasında dönüştürme yapar. HTJ2K ve JPEG XL, DICOM standardındaki en yeni iki seçenektir ve burada diğer codec'ler gibi .NET içinde uygulanmıştır. Dönüştürme, PACS entegrasyonu, arşiv boyutu ve sistemler arası uyumluluk için önemlidir. <a href="/medical/net/dicom-transfer-syntax-conversion/">Transfer sözdizimi dönüşüm sayfasına</a> ve <a href="/medical/net/jpeg2000/">JPEG 2000 sayfasına</a> bakın.
+     Görüntüleme sistemleri ve arşivler belirli DICOM aktarım sözdizimleri gerektirir. Aspose.Medical for .NET; sıkıştırılmamış formatlar, JPEG Baseline, JPEG Extended, JPEG Lossless, JPEG-LS, JPEG 2000, HTJ2K (High-Throughput JPEG 2000), JPEG XL ve RLE arasında dönüştürme yapar. HTJ2K ve JPEG XL, DICOM standardındaki en yeni iki seçenektir ve burada diğer tüm kodekler gibi .NET'te uygulanmıştır. Kodlama dönüştürme (transcoding), PACS entegrasyonu, arşiv boyutu ve sistemler arası uyumluluk açısından önemlidir. <a href="/medical/net/dicom-transfer-syntax-conversion/">Aktarım sözdizimi dönüştürme sayfasına</a> ve <a href="/medical/net/jpeg2000/">JPEG 2000 sayfasına</a> bakın.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      DICOM'u HTJ2K'ye Dönüştür - C#
+      DICOM'u HTJ2K'ya dönüştürme - C#
      </h3>
      <pre><code class="cs">// Load existing DICOM file
 DicomFile dicomFile = DicomFile.Open("input.dcm");
@@ -474,14 +474,14 @@ transcoded.Save("output.dcm");</code></pre>
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     DICOM'u JSON ve XML'e Serileştirme
+     DICOM'dan JSON ve XML'e Serileştirme
     </h2>
     <p>
-     Sağlık sistemleri veri değişimini web servisleri üzerinden yapar, bu yüzden Aspose.Medical for .NET, DICOM veri kümelerini DICOM JSON Modeli (PS3.18) ve DICOM XML (PS3.19)'e serileştirir ve her ikisini de veri kümelerine geri okur. Serileştiriciler, string, akış ve borularda senkron ve asenkron çalışır ve bir dizi veri kümesi, tüm belgeyi bellekte tutmadan birer birer okunabilir. Toplu veri referansları takılabilir bir yükleyiciyle çözülür, böylece büyük piksel verileri belgenin dışına kalabilir. <a href="/medical/net/dicom-to-json/">DICOM'dan JSON'a</a> ve <a href="/medical/net/dicom-to-xml/">DICOM'dan XML'e</a> sayfalarına bakın.
+     Sağlık sistemleri web hizmetleri üzerinden veri alışverişi yapar; bu nedenle Aspose.Medical for .NET, DICOM veri kümelerini DICOM JSON Model (PS3.18) ve DICOM XML (PS3.19) formatlarına serileştirir ve her ikisini de tekrar veri kümelerine ayrıştırır. Serileştiriciler dizeler, akışlar ve borular üzerinde senkron ve asenkron olarak çalışır ve bir veri kümesi dizisi, tüm belgeyi bellekte tutmadan tek tek okunabilir. Toplu veri referansları takılabilir bir yükleyici (pluggable loader) aracılığıyla çözümlenir, böylece büyük piksel verileri belgenin dışında kalabilir. <a href="/medical/net/dicom-to-json/">DICOM'dan JSON'a</a> ve <a href="/medical/net/dicom-to-xml/">DICOM'dan XML'e</a> sayfalarına bakın.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      DICOM'u JSON ve XML'e Serileştir - C#
+      DICOM'u JSON ve XML'e serileştirme - C#
      </h3>
      <pre><code class="cs">// Load the DICOM file
 DicomFile dicomFile = DicomFile.Open("patient_scan.dcm");
@@ -501,11 +501,11 @@ Dataset fromXml = DicomXmlSerializer.Deserialize(xml);</code></pre>
      DIMSE Üzerinden DICOM Ağ İletişimi
     </h2>
     <p>
-     Aspose.Medical for .NET, diğer DICOM sistemleriyle doğrudan iletişim kurar. Kütüphane, C-ECHO, C-STORE, C-FIND, C-MOVE ve C-GET için bir DIMSE istemcisi ve sunucusu sağlar; N-servisleri, sunum bağlamları ve roller ile ilişki pazarlığı, asenkron işlem pencereleri, kullanıcı kimliği pazarlığı ve TLS içerir. İstekler bir ilişki üzerinde kuyruğa alınır ve kaydettirdiğiniz işleyiciler tarafından yanıtlanır; böylece bir store-and-forward düğümü, bir sorgu vekili veya bir test SCP birkaç sınıfla oluşturulabilir. <a href="/medical/net/modality-worklist/">Modalite iş listesi sayfası</a> iş listesini ve MPPS iş akışını her iki tarafta gösterir. <a href="https://docs.aspose.com/medical/net/developer-guide/dicom-networking/">DICOM ağ iletişimi rehberi</a> tam API'yi kapsar.
+     Aspose.Medical for .NET diğer DICOM sistemleriyle doğrudan iletişim kurar. Kütüphane; C-ECHO, C-STORE, C-FIND, C-MOVE ve C-GET için N-services, sunum bağlamları ve rollerle ilişki (association) müzakeresi, asenkron işlem pencereleri, kullanıcı kimliği müzakeresi ve TLS ile birlikte bir DIMSE istemcisi ve DIMSE sunucusu sağlar. İstekler bir ilişki üzerinde kuyruğa alınır ve kaydettiğiniz işleyiciler (handlers) tarafından yanıtlanır; böylece bir depola-ve-ilet düğümü, sorgu proxy'si veya test SCP'si yalnızca birkaç sınıfla oluşturulabilir. <a href="/medical/net/modality-worklist/">Modalite iş listesi sayfası</a> her iki taraftaki iş listesi ve MPPS iş akışını gösterir. <a href="https://docs.aspose.com/medical/net/developer-guide/dicom-networking/">DICOM ağ iletişimi kılavuzu</a> tüm API'yi kapsar.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      C-STORE ile bir çalışmayı PACS'e gönder - C#
+      C-STORE ile bir tetkiki PACS'a gönderme - C#
      </h3>
      <pre><code class="cs">DicomFile dicomFile = DicomFile.Open("study.dcm");
 
@@ -536,14 +536,14 @@ await client.StopAsync();</code></pre>
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     DICOMweb İstemci ve Sunucu
+     DICOMweb İstemcisi ve Sunucusu
     </h2>
     <p>
-     Bulut görüntüleme hizmetleri ve modern arşivler DICOM'u HTTP üzerinden sunar. Aspose.Medical for .NET'teki DICOMweb istemcisi, her standart işlemi tiplenmiş bir yöntemle sarar: QIDO-RS araması, WADO-RS ile çalışma, seri, örnek, çerçeve, render edilmiş görüntüler ve küçük resimlerin alınması, STOW-RS yüklemesi, WADO-URI ve iş listesi, prosedür adımı ve depolama taahhüt hizmetleri. Kendi <code>HttpClient</code> kodunuzda çalışır, böylece kimlik doğrulama ve TLS, uygulamanızın yapılandırdığı yerde kalır ve sonuçlar kütüphanenin diğer bölümleriyle aynı veri kümeleri ve dosyalar olarak gelir. Aynı kütüphane sunucu tarafını uygular: QIDO-RS, WADO-RS, STOW-RS protokolünü ve iş akışı hizmetlerini işler, ve kodunuz depolamayı bağlar. <a href="/medical/net/dicomweb-client/">DICOMweb istemci</a> ve <a href="/medical/net/dicomweb-server/">DICOMweb sunucu</a> sayfalarına bakın.
+     Bulut görüntüleme hizmetleri ve modern arşivler DICOM'u HTTP üzerinden sunar. Aspose.Medical for .NET'teki DICOMweb istemcisi her standart işlemi tiplendirilmiş bir yöntemle sarmalar: QIDO-RS arama, tetkiklerin, serilerin, örneklerin, karelerin, işlenmiş görüntülerin ve küçük resimlerin WADO-RS ile alınması, STOW-RS yükleme, WADO-URI ve iş listesi, prosedür adımı ve depolama taahhüdü hizmetleri. Kendi <code>HttpClient</code>'ınız üzerinde çalışır, böylece kimlik doğrulama ve TLS uygulamanızın yapılandırdığı yerde kalır ve sonuçlar kütüphanenin geri kalanının çalıştığı aynı veri kümeleri ve dosyalar olarak gelir. Aynı kütüphane sunucu tarafını da uygular: QIDO-RS, WADO-RS, STOW-RS ve iş akışı hizmetlerinin protokolünü yönetir ve kodunuz depolama alanını bağlar. <a href="/medical/net/dicomweb-client/">DICOMweb istemcisi</a> ve <a href="/medical/net/dicomweb-server/">DICOMweb sunucusu</a> sayfalarına bakın.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      DICOMweb sunucusunda çalışmalar ara - C#
+      Bir DICOMweb sunucusunda tetkik arama - C#
      </h3>
      <pre><code class="cs">using HttpClient http = new HttpClient();
 
@@ -565,14 +565,14 @@ await foreach (Dataset study in studies)
    </div>
    <div class="col-lg-12">
     <h2 class="h2title">
-     Büyük Bellek Kullanımı Olmadan Büyük DICOM Dosyaları
+     Büyük Bellek Kullanmadan Büyük DICOM Dosyaları
     </h2>
     <p>
-     Tam kaydırma görüntüleri, uzun seriler ve çoklu çerçeve çalışmaları bellekte rahat sığmaz. Aspose.Medical for .NET, bir dosyanın ne kadarının yükleneceğine karar vermenizi sağlar: her şeyi okuyun, belirli bir boyut eşiğinin üzerindeki öğeleri kullanılana kadar erteleyin veya atlayın ve sadece üst veriyi (metadata) işleyin. Bir akış ya da borudan okuma ve aynı şekilde geri yazma, verinin birikmesi yerine akmasını sağlar. <a href="https://docs.aspose.com/medical/net/developer-guide/open-dicom-file/memory-management/">Bellek yönetimi rehberi</a>, seçimlerin artı ve eksilerini açıklar.
+     Tam slayt görüntüleri, uzun seriler ve çok kareli tetkikler belleğe kolayca sığmaz. Aspose.Medical for .NET, bir dosyanın ne kadarının yükleneceğine karar vermenizi sağlar: her şeyi okuyun, bir boyut eşiğinin üzerindeki öğeleri erişilene kadar erteleyin veya bunları atlayıp yalnızca meta verilerle çalışın. Bir akıştan veya borudan okuyup aynı şekilde geri yazmak, verilerin birikmek yerine hareket halinde kalmasını sağlar. <a href="https://docs.aspose.com/medical/net/developer-guide/open-dicom-file/memory-management/">Bellek yönetimi kılavuzu</a> bu dengeleri açıklar.
     </p>
     <div class="codeblock" id="code">
      <h3>
-      Piksel verisi olmadan üst veriyi oku - C#
+      Piksel verisi olmadan meta verileri okuma - C#
      </h3>
      <pre><code class="cs">// Elements larger than the threshold are not loaded into memory
 DicomFile metadataOnly = DicomFile.Open(

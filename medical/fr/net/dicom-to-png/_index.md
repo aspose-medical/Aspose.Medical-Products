@@ -3,7 +3,7 @@ title: Convertir DICOM en PNG en C# .NET | Aspose.Medical
 weight: 11000
 description: Convertir DICOM en PNG en C#. Fichiers PNG sans perte de la trame rendue, en niveaux de gris ou en couleur, avec votre propre fenêtre CT, les superpositions activées ou désactivées, et un fichier par trame d'une image multi-trame.
 aliases:
-  - /net/dicom-to-tiff/
+  - /fr/net/dicom-to-tiff/
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}

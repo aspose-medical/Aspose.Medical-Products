@@ -3,7 +3,7 @@ title: C# .NET में DICOM को PNG में बदलें | Aspose.Med
 weight: 11000
 description: C# में DICOM को PNG में बदलें। अपनी CT विंडो, ओवरले ऑन या ऑफ, और मल्टी-फ्रेम इमेज के प्रति फ्रेम एक फ़ाइल के साथ रेंडर किए गए फ्रेम की लॉसलेस PNG फ़ाइलें, ग्रेस्केल या रंगीन।
 aliases:
-  - /net/dicom-to-tiff/
+  - /hi/net/dicom-to-tiff/
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}

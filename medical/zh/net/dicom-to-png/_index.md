@@ -3,7 +3,7 @@ title: 在 C# .NET 中将 DICOM 转换为 PNG | Aspose.Medical
 weight: 11000
 description: 在 C# 中将 DICOM 转换为 PNG。生成渲染帧的无损 PNG 文件（灰度或彩色），支持自定义 CT 窗宽窗位、开启或关闭叠加层，以及为多帧图像的每一帧生成单独文件。
 aliases:
-  - /net/dicom-to-tiff/
+  - /zh/net/dicom-to-tiff/
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}

@@ -3,7 +3,7 @@ title: Konversi DICOM ke PNG di C# .NET | Aspose.Medical
 weight: 11000
 description: Konversi DICOM ke PNG di C#. File PNG lossless dari frame yang dirender, grayscale atau berwarna, dengan jendela CT Anda sendiri, overlay aktif atau nonaktif, dan satu file per frame dari gambar multi-frame.
 aliases:
-  - /net/dicom-to-tiff/
+  - /id/net/dicom-to-tiff/
 ---
 
 {{< blocks/products/pf/main-wrap-class >}}
